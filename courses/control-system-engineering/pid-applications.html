@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PID control applications · Control System Engineering</title>
+<meta name="description" content="Animated PID control simulations of three classic laboratory rigs: ball and beam, magnetic levitation and an inverted pendulum on a cart.">
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code']})"></script>
+</head>
+<body>
+<!--
+  PID CONTROL APPLICATIONS (Control System Engineering, EEE2510)
+  Each rig is one <section class="lsec labexp indsim" id="..."> block below:
+    * the problem in <p class="aim">, the model in <div class="notes"> (LaTeX between $ ... $ works),
+    * <div class="sim" data-sim="ball-beam|maglev|cart-pendulum"></div> becomes the animated simulation
+      (the maths and sliders are in assets/js/sims.js, near the end of the file),
+    * "Things to try" and "Questions to think through" are plain lists you can edit.
+  Full guide: HOW-TO-ADD-TEACHING-CONTENT.md, section 23.
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links"><a href="../control-system-engineering.html">Course home</a><a href="../control-system-engineering.html#lessons">Lessons</a><a href="#ball-beam">Ball and beam</a><a href="#maglev">Maglev</a><a href="#cart-pendulum">Pendulum</a><a href="#references">References</a><a href="../../index.html#teaching">All courses</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="../control-system-engineering.html">← Control System Engineering</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Control System Engineering · EEE2510 · Simulation lab</div>
+    <h1>PID control applications</h1>
+    <p>Three laboratory rigs that every control engineer meets: a ball rolling on a tilting beam, a steel ball held in the air by an electromagnet, and a pendulum balanced upright on a moving cart. All three are unstable or only marginally stable without feedback, and all three can be held with a PID controller. Each one is animated in your browser from its physical equations, so you can tune the gains and watch what happens.</p>
+  </div>
+</div></div>
+<main class="wrap lesson-layout">
+  <aside class="lside"><details open><summary>Simulations</summary>
+    <ol><li><a href="#ball-beam"><span class="n">1</span>Ball and beam</a></li><li><a href="#maglev"><span class="n">2</span>Magnetic levitation</a></li><li><a href="#cart-pendulum"><span class="n">3</span>Inverted pendulum on a cart</a></li><li><a href="#pid-notes"><span class="n">★</span>The PID used here</a></li><li><a href="#references"><span class="n">★</span>References</a></li></ol>
+  </details></aside>
+  <script>if(innerWidth<900)document.querySelector(".lside details").open=false</script>
+  <div class="lmain">
+    <div class="objectives card"><h3>How to use this page</h3><ul>
+      <li>Read the problem and the model first. Before you press Play, predict what the default gains will do.</li>
+      <li>Change one gain at a time, then press Reset and Play. The readout checks your gains against the linear model.</li>
+      <li>Use the disturbance button (push, tap) while the simulation runs to see how well the loop rejects a sudden upset.</li>
+      <li>These rigs follow Lesson 10 (P, PI and PID controllers), Lesson 11 (stability) and Lesson 12 (root locus).</li>
+    </ul></div>
+    <p class="note"><span class="lab-example">Example values</span> The masses, lengths and magnet constant are example values chosen for teaching, of the same size as typical laboratory rigs. They are not data from a particular product.</p>
+
+    <!-- ===================== 1. BALL AND BEAM ===================== -->
+    <section class="lsec labexp indsim" id="ball-beam">
+      <div class="exp-tag">Simulation 1 · Lessons 8, 10 and 12 · positioning systems</div>
+      <h2>Ball and beam</h2>
+      <p class="aim"><b>Problem.</b> A ball rolls freely along a beam. A servo motor tilts the beam. Measure the ball position and choose the beam angle so that the ball moves to a set-point and stays there, even when it is pushed.</p>
+      <div class="notes">
+        <p>For a solid ball of mass $m$ and radius $R$ rolling without slipping (moment of inertia $J_b = \tfrac25 mR^2$), the motion along the beam is</p>
+        <p class="eq">$$\left(\frac{J_b}{R^2} + m\right)\ddot r = m g \sin\theta - m r\dot\theta^2 \quad\Rightarrow\quad \ddot r \approx \frac57\,g\,\sin\theta$$</p>
+        <p>The mass cancels, so the ball's size does not matter. For small angles, $\sin\theta \approx \theta$ and the plant from beam angle to ball position is a double integrator:</p>
+        <p class="eq">$$G(s) = \frac{R(s)}{\Theta(s)} = \frac{5g/7}{s^2} = \frac{7.0}{s^2}$$</p>
+        <p>Both poles are at $s = 0$. With P control only, the closed loop is $s^2 + 7K_p = 0$: poles on the $j\omega$ axis, so the ball oscillates for ever. The derivative term adds damping: with PD control the characteristic equation is $s^2 + 7K_d s + 7K_p = 0$, so $\omega_n = \sqrt{7K_p}$ and $\zeta = 7K_d / (2\omega_n)$. The simulation also includes the servo (a 40 ms lag), the ±15° tilt limit and the $\sin\theta$ nonlinearity.</p>
+      </div>
+      <h3 class="simhead">Interactive simulation</h3>
+      <div class="sim" id="sim-ball-beam" data-sim="ball-beam"></div>
+      <div class="card questions trythis"><h3>Things to try</h3><ol>
+        <li>Set $K_d = 0$ and press Play. The ball swings back and forth around the set-point: P control alone gives no damping.</li>
+        <li>Put $K_d$ back and find the gains that give $\zeta \approx 0.7$ with $\omega_n \approx 2.5$ rad/s. Check your answer in the readout.</li>
+        <li>Make $K_p$ large (say 4). The response gets faster but the beam angle hits its ±15° limit. What does the limit do to the overshoot?</li>
+        <li>Press <b>Push the ball</b> while it is resting at the set-point. How long does the loop take to recover, with and without $K_i$?</li>
+        <li>Raise $K_i$ to 1 or more. The loop starts to oscillate again. Use the root locus idea from Lesson 12 to explain why: an integrator adds a third pole at the origin.</li>
+      </ol></div>
+      <div class="card questions"><h3>Questions to think through</h3><ol>
+        <li>The plant already has two integrators. Why is the integral term not needed to remove the steady-state error for a constant set-point?</li>
+        <li>What real effect (not in this model) would make the ball settle off the set-point, so that $K_i$ becomes useful?</li>
+        <li>Why does the controller use the rate of change of the ball position, and not of the error, for the derivative term?</li>
+      </ol></div>
+    </section>
+
+    <!-- ===================== 2. MAGNETIC LEVITATION ===================== -->
+    <section class="lsec labexp indsim" id="maglev">
+      <div class="exp-tag">Simulation 2 · Lessons 10, 11 and 12 · maglev trains, magnetic bearings</div>
+      <h2>Magnetic levitation</h2>
+      <p class="aim"><b>Problem.</b> An electromagnet above a steel ball must hold it at a fixed gap. An optical sensor measures the gap and the controller sets the coil current. Without control the ball either falls or jumps up to the magnet.</p>
+      <div class="notes">
+        <p>Taking the gap $x$ as positive downwards, gravity pulls the ball down and the magnet pulls it up with a force that grows with the current $i$ and falls with the gap:</p>
+        <p class="eq">$$m\ddot x = m g - k\,\frac{i^2}{x^2}$$</p>
+        <p>At the operating point ($x_0 = 10$ mm, $i_0 = 1$ A, $m = 50$ g) the forces balance, which fixes $k = mg x_0^2/i_0^2$. Linearising about this point:</p>
+        <p class="eq">$$\delta\ddot x = \frac{2g}{x_0}\,\delta x - \frac{2g}{i_0}\,\delta i \quad\Rightarrow\quad G(s) = \frac{\delta X(s)}{\delta I(s)} = \frac{-19.6}{s^2 - 1962}$$</p>
+        <p>The poles are at $s = \pm 44.3$ rad/s: one is in the right half plane, so the ball is unstable in open loop and very fast. The controller adds a feed-forward current that balances gravity at the set-point, plus a PID correction on the error $e = x - x_{ref}$ (more current when the gap is too large). With PD control the characteristic equation is $s^2 + 19.6K_d s + (19.6K_p - 1962) = 0$ in SI units, so the loop is stable only when $K_p > 100$ A/m, that is 0.1 A/mm.</p>
+      </div>
+      <h3 class="simhead">Interactive simulation</h3>
+      <div class="sim" id="sim-maglev" data-sim="maglev"></div>
+      <div class="card questions trythis"><h3>Things to try</h3><ol>
+        <li>Lower $K_p$ below 0.1 A/mm and press Play. Whatever $K_d$ is, the magnet cannot beat the "negative spring" of the magnetic force and the ball is lost.</li>
+        <li>Set $K_d = 0$. The ball oscillates and the oscillation grows: a proportional controller cannot stabilise this plant on its own.</li>
+        <li>Add sensor noise of 0.05 to 0.1 mm. The gap stays steady, but the coil current becomes very noisy. Reduce $K_d$ and watch the trade-off between damping and noise.</li>
+        <li>Move the set-point to 6 mm or 14 mm. The linear model changes with the gap, so the same gains give a different response.</li>
+        <li>Press <b>Tap the ball</b>. Compare the recovery with $K_i = 0$ and $K_i = 5$.</li>
+      </ol></div>
+      <div class="card questions"><h3>Questions to think through</h3><ol>
+        <li>Sketch the root locus of $G(s)$ with a PD controller $K_d(s + K_p/K_d)$. Where must the zero be for the locus to enter the left half plane?</li>
+        <li>Why is the simulation run at a quarter of real speed? Estimate the settling time from $\omega_n$ and $\zeta$ in the readout.</li>
+        <li>Where else is magnetic levitation used, and why do those systems need fast sensors and current amplifiers?</li>
+      </ol></div>
+    </section>
+
+    <!-- ===================== 3. INVERTED PENDULUM ON A CART ===================== -->
+    <section class="lsec labexp indsim" id="cart-pendulum">
+      <div class="exp-tag">Simulation 3 · Lessons 10, 11 and 16 · balancing robots, rockets, Segways</div>
+      <h2>Inverted pendulum on a cart</h2>
+      <p class="aim"><b>Problem.</b> A pendulum is hinged on a cart that runs on a 3 m track. A motor pushes the cart. Keep the pendulum upright by moving the cart, and, as a second step, bring the cart to a target position without dropping the pendulum.</p>
+      <div class="notes">
+        <p>With the angle $\theta$ measured from upright, cart mass $M = 0.5$ kg, pendulum mass $m = 0.2$ kg, pivot-to-centre length $l = 0.3$ m, pendulum inertia $I = 0.006$ kg·m² and cart friction $b = 0.1$ N·s/m, the equations of motion are</p>
+        <p class="eq">$$(M + m)\ddot x + b\dot x + m l\ddot\theta\cos\theta - m l\dot\theta^2\sin\theta = F$$</p>
+        <p class="eq">$$(I + m l^2)\ddot\theta - m g l\sin\theta + m l\ddot x\cos\theta = 0$$</p>
+        <p>The simulation solves these nonlinear equations directly. Linearised about upright, the transfer function from force to angle is</p>
+        <p class="eq">$$\frac{\Theta(s)}{F(s)} = \frac{-4.55\,s}{s^3 + 0.182 s^2 - 31.2 s - 4.46}$$</p>
+        <p>with an open-loop pole at $s \approx +5.6$ rad/s: the pendulum falls in a fraction of a second. (The minus sign says that pushing the cart forward tips the pendulum backward.) The PID controller sets $F = K_p\theta + K_i\!\int\!\theta\,dt + K_d\dot\theta$: when the pendulum leans one way, the cart is driven that way to get back under it. These are the parameter values used in the Control Tutorials for MATLAB and Simulink inverted pendulum example.</p>
+      </div>
+      <h3 class="simhead">Interactive simulation</h3>
+      <div class="sim" id="sim-cart-pendulum" data-sim="cart-pendulum"></div>
+      <div class="card questions trythis"><h3>Things to try</h3><ol>
+        <li>Press Play with the default gains. The pendulum is caught within a second, but the cart keeps rolling until it reaches the end of the track. One PID on the angle cannot also hold the cart position.</li>
+        <li>Tick <b>Outer loop on cart position</b> and press Play. Watch the cart first move a little the wrong way, so that the pendulum leans towards the target, and then walk to $x = 0.5$ m.</li>
+        <li>Set $K_d = 0$. Is there any $K_p$ that keeps the pendulum up? Explain with the open-loop pole at $+5.6$ rad/s.</li>
+        <li>Find the smallest $K_p$ that still balances the pendulum from 6°. Then try 15°: the force limit of 40 N now matters.</li>
+        <li>Press <b>Tap the pendulum</b> while it is balanced, with and without the outer loop.</li>
+      </ol></div>
+      <div class="card questions"><h3>Questions to think through</h3><ol>
+        <li>The transfer function $\Theta(s)/F(s)$ has a zero at $s = 0$. What does that tell you about the angle response to a constant force?</li>
+        <li>Why does moving the cart to a new position require it to move the wrong way first?</li>
+        <li>How many sensors would a state-feedback controller (Lesson 18) need for this rig, and what would it gain over the two PID loops?</li>
+      </ol></div>
+    </section>
+
+    <section class="lsec" id="pid-notes"><h2>The PID used here</h2>
+      <div class="notes">
+        <p>All three rigs use the same PID form, the one used in most industrial controllers:</p>
+        <p class="eq">$$u(t) = K_p\,e(t) + K_i\!\int_0^t e\,d\tau - K_d\,\frac{dy_f}{dt}$$</p>
+        <ul>
+          <li><b>Derivative on the measurement.</b> The derivative acts on the measured output $y$, not on the error, so a step in the set-point does not give a large spike ("derivative kick").</li>
+          <li><b>Derivative filter.</b> The measurement is passed through a short first-order filter before it is differentiated, to limit noise.</li>
+          <li><b>Anti-windup.</b> When the actuator is at its limit (beam angle, coil current, motor force), the integral stops growing, so the loop does not overshoot badly when it comes off the limit.</li>
+        </ul>
+        <p>Compare with the PID simulation in <a href="10-p-pi-pid-controllers.html#try-it">Lesson 10</a> and the <a href="industrial-simulations.html#tuning">PID tuning workbench</a>.</p>
+      </div>
+    </section>
+
+    <section class="lsec" id="references"><h2>References</h2>
+      <ol class="refs">
+        <li>Åström, K. J. and Murray, R. M. (2021). <i>Feedback Systems: An Introduction for Scientists and Engineers</i>, 2nd ed. Princeton, NJ: Princeton University Press.</li>
+        <li>Franklin, G. F., Powell, J. D. and Emami-Naeini, A. (2019). <i>Feedback Control of Dynamic Systems</i>, 8th ed. New York: Pearson.</li>
+        <li>Hauser, J., Sastry, S. and Kokotović, P. (1992). Nonlinear control via approximate input–output linearization: the ball and beam example. <i>IEEE Transactions on Automatic Control</i>, 37(3), 392–398.</li>
+        <li>Messner, W., Tilbury, D. and others. <i>Control Tutorials for MATLAB and Simulink</i>: Inverted Pendulum, System Modeling. University of Michigan, Carnegie Mellon University and University of Detroit Mercy. ctms.engin.umich.edu.</li>
+        <li>Nise, N. S. (2015). <i>Control Systems Engineering</i>, 7th ed. Hoboken, NJ: John Wiley &amp; Sons.</li>
+        <li>Ogata, K. (2010). <i>Modern Control Engineering</i>, 5th ed. Upper Saddle River, NJ: Prentice Hall.</li>
+      </ol>
+      <p class="note">The simulations are computed in your browser with small fixed time steps (2 ms for the ball and beam, 1 ms for the pendulum and 0.2 ms for the magnet) from the nonlinear equations above. The readouts use the linearised models.</p>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../index.html#teaching">Teaching</a></div></footer>
+<script src="../../assets/js/site.js"></script>
+<script src="../../assets/js/sims.js"></script>
+</body>
+</html>
