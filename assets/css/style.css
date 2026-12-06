@@ -654,3 +654,18 @@ ul.lessons li.soon em{font-style:normal;font-size:.9em}
   .fbox .feq .katex-display{margin:2px 0}
   .fsheet a{color:#000}
 }
+
+/* Analysis simulations (Routh table) and "Things to try" boxes, guide section 23 */
+.sim .routh-wrap{overflow-x:auto;margin:0 0 14px}
+.sim .routh-eq{font-size:14.5px;margin:0 0 8px;color:var(--ink)}
+.sim table.routh{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+.sim table.routh th,.sim table.routh td{padding:4px 12px;border-bottom:1px solid var(--line);text-align:right;color:var(--ink)}
+.sim table.routh th{text-align:left;color:var(--muted);font-weight:600}
+.sim table.routh td.first{font-weight:600;background:rgba(127,127,127,.10)}
+.sim table.routh td.first.neg{color:#d64545}
+.sim table.routh td.rnote{text-align:left;color:var(--muted);font-size:12.5px;border-bottom-color:transparent;white-space:nowrap}
+.sim label input[type=checkbox]{accent-color:var(--accent);margin-right:4px}
+.trythis{margin:-6px 0 22px}
+.trythis h3{font-size:17px;margin-bottom:6px}
+.trythis ol{margin:0;padding-left:22px}
+.trythis li{margin:4px 0}
