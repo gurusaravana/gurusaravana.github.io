@@ -436,3 +436,30 @@ The page `courses/control-system-engineering/formula-sheet.html` collects the ke
 - **Print / save as PDF** prints whatever is shown, in two compact columns on A4, with the menu and colours removed. Choose "Save as PDF" in the print window to get a file to share with students.
 
 If you change a formula in a lesson, change it here too.
+
+## 23. More live simulations and the PID applications page (Control System Engineering)
+
+Seven lessons now have a **Try it** section with a live simulation and a "Things to try" box:
+
+| Lesson | Simulation | Line to paste |
+|---|---|---|
+| 9 Steady-state errors | System type, test input and error constants | `<div class="sim" data-sim="steady-state-error"></div>` |
+| 11 Routh criterion | Live Routh table for a gain K, poles and step response | `<div class="sim" data-sim="routh"></div>` |
+| 12 Root locus | Root locus with a K slider, ζ line for a target overshoot | `<div class="sim" data-sim="root-locus"></div>` |
+| 14 Nyquist | Nyquist plot, Z = N + P, gain and phase margins | `<div class="sim" data-sim="nyquist"></div>` |
+| 15 Compensation | Lead and lag compensator: Bode plot and step response | `<div class="sim" data-sim="lead-lag"></div>` |
+| 17 State equation | Phase portrait of x′ = Ax, eigenvalues and φ(1) = e^A | `<div class="sim" data-sim="state-space"></div>` |
+| 18 Controllability | Kalman tests and pole placement by state feedback | `<div class="sim" data-sim="state-feedback"></div>` |
+
+A new page, **PID applications** (`courses/control-system-engineering/pid-applications.html`), has three animated rigs, each with the problem, the model, "Things to try" and questions:
+
+- Ball and beam: `<div class="sim" data-sim="ball-beam"></div>`
+- Magnetic levitation: `<div class="sim" data-sim="maglev"></div>`
+- Inverted pendulum on a cart (with an optional outer loop on the cart position): `<div class="sim" data-sim="cart-pendulum"></div>`
+
+How it works:
+
+- All ten simulations live in `assets/js/sims.js`, after the comment "Analysis simulations added for Lessons 9, 11, ...". Any page that loads `sims.js` can show them by pasting the line above.
+- The example systems in each drop-down list are the worked examples from the lesson notes. To add one, copy a line in the `PR = { ... }` (or `PL = { ... }`) list of that simulation. Polynomials are written highest power first, so `[1, 3, 2]` means s² + 3s + 2, and `pmulAll([[1, 0], [1, 2]])` means s(s + 2). Then add a matching `['key', 'label']` entry to the `select(...)` call just below it.
+- The "Things to try" boxes are ordinary lists (`<div class="card questions trythis">`) in the lesson pages: edit the text directly.
+- The PID rigs use a PID with derivative on the measurement, a derivative filter and anti-windup (explained on the page). Physical values (masses, lengths, gains) are at the top of each `SIMS['ball-beam']`, `SIMS['maglev']` and `SIMS['cart-pendulum']` block.
