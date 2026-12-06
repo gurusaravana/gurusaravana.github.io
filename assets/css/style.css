@@ -669,3 +669,56 @@ ul.lessons li.soon em{font-style:normal;font-size:.9em}
 .trythis h3{font-size:17px;margin-bottom:6px}
 .trythis ol{margin:0;padding-left:22px}
 .trythis li{margin:4px 0}
+
+/* ================= Course bar (second header row on course pages) =================
+   Made by tools/course_nav.py. Menus are <details> so they work without JavaScript. */
+html:has(header.has-cbar){scroll-padding-top:124px}
+header.has-cbar ~ * .labexp,header.has-cbar ~ * .notes h3[id],header.has-cbar ~ * .notes h4[id],header.has-cbar ~ * .diagram[id]{scroll-margin-top:124px}
+header.has-cbar ~ * .lside{top:124px;max-height:calc(100vh - 140px)}
+.cbar{border-top:1px solid var(--line)}
+.cbar .wrap{display:flex;align-items:center;gap:10px;height:48px;position:relative}
+.cbar-main{display:flex;align-items:center;gap:4px;min-width:0}
+.cbar-main > a,.cbar .dd > summary{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;cursor:pointer;text-decoration:none;list-style:none;user-select:none;border:1px solid transparent;transition:background .15s,border-color .15s}
+.cbar .dd > summary::-webkit-details-marker{display:none}
+.cbar-main > a:hover,.cbar .dd > summary:hover,.cbar .dd[open] > summary{background:var(--accent-soft);text-decoration:none}
+.cbar-main > a.on,.cbar .dd.on > summary{border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent);background:var(--accent-soft)}
+.cbar .code{font:600 11px var(--mono);letter-spacing:.03em;padding:2px 6px;border-radius:6px;background:var(--accent);color:#fff}
+.cbar .chev{transition:transform .2s;opacity:.7}.cbar .dd[open] .chev{transform:rotate(180deg)}
+.cbar .dd{position:relative}.cbar .dd.wide{position:static}
+.cbar .ddpanel{position:absolute;top:calc(100% + 6px);left:0;z-index:30;min-width:290px;padding:8px;border-radius:18px;background:var(--bg);border:1px solid var(--line);box-shadow:0 18px 48px rgba(15,23,42,.18);display:flex;flex-direction:column;gap:2px}
+.cbar .dd.wide .ddpanel{top:46px;left:0;right:0;padding:14px}
+.cbar .ddpanel > a{display:flex;flex-direction:column;padding:9px 12px;border-radius:12px;color:var(--ink);text-decoration:none;line-height:1.3}
+.cbar .ddpanel > a b{font-weight:600;font-size:14px}
+.cbar .ddpanel > a small{color:var(--muted);font-size:12.5px;margin-top:2px}
+.cbar .ddpanel > a:hover,.cbar .ddmod li a:hover{background:var(--accent-soft)}
+.cbar .ddpanel > a.on,.cbar .ddmod li a.on{background:var(--accent);color:#fff}.cbar .ddpanel > a.on small{color:rgba(255,255,255,.85)}
+.cbar .ddmods{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 14px}
+.cbar .ddmod .modname{font:600 11.5px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:2px 8px 6px;line-height:1.35}
+.cbar .ddmod ol{list-style:none;margin:0;padding:0}
+.cbar .ddmod li a{display:flex;gap:8px;padding:6px 8px;border-radius:10px;color:var(--ink);font-size:13.5px;line-height:1.35;text-decoration:none}
+.cbar .ddmod .n{font:500 12px var(--mono);opacity:.7;min-width:18px;padding-top:1px}
+.cbar .onpage{margin-left:auto}.cbar .onpage .ddpanel{left:auto;right:0;min-width:220px}
+.cbar .onpage > summary{color:var(--muted)}
+.cbar .pager{margin-left:auto;display:flex;align-items:center;gap:6px;flex:none}
+.cbar .pager .pos{font:500 12.5px var(--mono);color:var(--muted);white-space:nowrap}
+.cbar .step{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);color:var(--ink);font-size:18px;line-height:1;text-decoration:none;background:var(--surface)}
+.cbar .step:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.cbar .step.off{opacity:.35}
+[data-skin="glass"] .cbar{border-top-color:rgba(255,255,255,.5)}
+[data-skin="glass"][data-theme="dark"] .cbar{border-top-color:rgba(255,255,255,.08)}
+[data-skin="glass"] .cbar .ddpanel{background:#f8f9ff;border-color:rgba(255,255,255,.8);box-shadow:0 18px 48px rgba(31,38,135,.2)}
+[data-skin="glass"][data-theme="dark"] .cbar .ddpanel{background:#11163a;border-color:rgba(255,255,255,.12)}
+[data-skin="glass"] .cbar .code,[data-skin="glass"] .cbar .ddpanel > a.on,[data-skin="glass"] .cbar .ddmod li a.on{background:linear-gradient(135deg,#4f46e5,#db2777);color:#fff}
+@media (max-width:1000px){.cbar .ddmods{grid-template-columns:repeat(2,1fr)}.cbar .pager .pos{display:none}}
+@media (max-width:800px){
+ .cbar .wrap{gap:6px}
+ .cbar-main{overflow-x:auto;scrollbar-width:none;flex:1;padding-right:8px}
+ .cbar-main::-webkit-scrollbar{display:none}
+ .cbar .dd,.cbar .dd.wide{position:static}
+ .cbar .ddpanel,.cbar .dd.wide .ddpanel,.cbar .onpage .ddpanel{position:fixed;top:112px;left:10px;right:10px;min-width:0;max-height:calc(100vh - 130px);overflow:auto}
+ .cbar .ddmods{grid-template-columns:1fr}
+ header.has-cbar nav.links a:first-child{display:none}
+ .cbar .onpage > summary{padding:0 10px;font-size:0;gap:0}.cbar .onpage > summary::before{content:"☰";font-size:16px}
+ .cbar-main > a.home{padding:0 10px}.cbar-main > a.home{font-size:0;gap:0}.cbar-main > a.home .code{font-size:11px}
+}
+@media print{.cbar{display:none}}
