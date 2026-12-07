@@ -32,3 +32,11 @@ q.oninput=run;btns.forEach(function(b){b.onclick=function(){btns.forEach(functio
     q.value=a.dataset.q;q.oninput();
   })});
 })();
+
+/* Course menu: close on outside click, on Escape, or after choosing a link */
+(function(){
+  var m=document.querySelector('details.cmenu');if(!m)return;
+  document.addEventListener('click',function(e){if(m.open&&!e.target.closest('.cm-panel')&&!e.target.closest('.cmenu > summary'))m.open=false});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});
+  m.querySelectorAll('.cm-panel a').forEach(function(a){a.addEventListener('click',function(){m.open=false})});
+})();
