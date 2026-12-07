@@ -49,11 +49,11 @@
   </div></div>
 
   <!-- RESEARCH IN MOTION: four small live sketches, one per research area.
-       The drawings are made by assets/js/home-demos.js (data-demo="tune|mrac|path|twin"). -->
+       The drawings are made by assets/js/home-demos.js (data-demo="tune|mrac|path|twin|exo|cps|plc|iec"). -->
   <div class="wrap rim">
     <div class="rim-head">
       <div><h2>Research in motion</h2>
-      <p>Four live sketches of the problems behind the research. Each one is a real, small simulation running in your browser.</p></div>
+      <p>Live sketches of the problems behind the research. Each one is a real, small simulation running in your browser.</p></div>
       <button type="button" class="rim-pause" aria-pressed="false">Pause</button>
     </div>
     <div class="rim-grid">
@@ -80,6 +80,30 @@
         <figcaption><span class="eyebrow">Area 04 · Digital twins</span><b>A twin that identifies a hidden leak</b>
         <p>A model of a tank runs beside the noisy sensor. An observer corrects it, so the twin tracks the real level and also estimates a leak that no sensor measures.</p>
         <a href="#publications" data-q="Identification">Related papers</a></figcaption>
+      </figure>
+      <figure class="card rim-card rim-wide">
+        <canvas data-demo="exo" role="img" aria-label="A lower-limb exoskeleton leg walking: the knee angle follows the gait reference under sliding mode control, recovering quickly from pushes"></canvas>
+        <figcaption><span class="eyebrow">Area 03 · Robotics · IEEE Access 2025</span><b>An exoskeleton that helps you walk</b>
+        <p>Based on the paper <i>Fuzzy Sliding Mode Control for Dynamic Walking Assistance in Lower Limb Exoskeletons</i>. Motors at the hip and knee drive the leg along a walking gait. The sliding mode controller keeps the joints on the reference even though its model is 20 % wrong, and pulls the knee back after a sudden push (pink bands). In the paper, fuzzy rules tune the switching action; here a smooth boundary layer stands in for them.</p>
+        <a href="#publications" data-q="Exoskeleton">Related papers</a></figcaption>
+      </figure>
+      <figure class="card rim-card">
+        <canvas data-demo="cps" role="img" aria-label="A networked control loop: packets travel from sensor to controller to actuator with random delays and occasional losses, and the output is compared with the same loop without a network"></canvas>
+        <figcaption><span class="eyebrow">Cyber-physical systems · Networked control</span><b>Control over an imperfect network</b>
+        <p>Sensor and control packets of a servo loop cross a network with random delays and occasional losses (bars below). Compare the networked response with the same controller wired directly. Modelling and compensating such delays is the topic of the TrueTime and networked-control papers.</p>
+        <a href="#publications" data-q="Network">Related papers</a></figcaption>
+      </figure>
+      <figure class="card rim-card">
+        <canvas data-demo="plc" role="img" aria-label="A PLC controls a bottle filling conveyor; the ladder logic rungs light up as the conveyor, valve and counter switch"></canvas>
+        <figcaption><span class="eyebrow">Industrial automation · PLC</span><b>Ladder logic running a filling line</b>
+        <p>When the photo-eye (PE) sees a bottle under the filler, rung 1 opens the valve until the bottle is full. Rung 2 runs the conveyor whenever the valve is closed, and rung 3 counts the full bottles. Lit contacts and coils in the three rungs show the PLC logic as it scans.</p>
+        <a href="courses/fundamentals-of-industrial-automation.html">Industrial Automation course</a></figcaption>
+      </figure>
+      <figure class="card rim-card rim-wide">
+        <canvas data-demo="iec" role="img" aria-label="IEC 61499 function blocks spread over three devices; an event token passes through the blocks and over the network to control a tank level"></canvas>
+        <figcaption><span class="eyebrow">Distributed automation · IEC 61499</span><b>Function blocks across devices</b>
+        <p>In IEC 61499 an application is a network of function blocks that can be spread over several devices. Here an event (the moving dot) starts at a cycle timer, triggers the sensor block, is published over Ethernet to the controller device, runs the PID block, and is published again to the actuator device that sets the valve. The data travels with the event, and the loop holds the tank level at its set point.</p>
+        <a href="courses/fundamentals-of-industrial-automation.html">Industrial Automation course</a></figcaption>
       </figure>
     </div>
   </div>
