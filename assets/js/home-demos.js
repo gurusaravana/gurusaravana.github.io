@@ -32,7 +32,7 @@ if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventList
 /* ---------- hero: rotating research focus ---------- */
 (function(){
   var el=document.getElementById('focus');if(!el||reduce)return;
-  var list=['tuning PID controllers with evolutionary algorithms','identifying nonlinear systems from data','model predictive and adaptive control','path planning for autonomous vehicles','sliding mode control of exoskeletons','digital twins of engineering systems'],i=0;
+  var list=['tuning PID controllers with evolutionary algorithms','identifying nonlinear systems from data','model predictive and adaptive control','path planning for autonomous vehicles','fuzzy sliding mode control of walking exoskeletons','digital twins of engineering systems'],i=0;
   setInterval(function(){if(document.hidden)return;el.classList.add('out');
     setTimeout(function(){i=(i+1)%list.length;el.textContent=list[i];el.classList.remove('out')},350)},3200);
 })();
@@ -165,6 +165,57 @@ function Path(){
     g.save();g.translate(X(car.x),Y(car.y));g.rotate(car.th);g.fillStyle=C.accent;g.beginPath();g.moveTo(10,0);g.lineTo(-7,6);g.lineTo(-4,0);g.lineTo(-7,-6);g.closePath();g.fill();g.restore();};
 }
 
+/* ======================= Area 03b: exoskeleton walking with sliding mode control ======================= */
+/* Hip and knee joints of a lower-limb exoskeleton follow a walking gait. Each joint:
+   θ'' = (τ + d - bθ' - G sinθ)/J. Controller: sliding surface s = ė + λe, model-based
+   torque with 20 % model error plus a smoothed switching term -K sat(s/φ).
+   (The paper tunes the switching term with fuzzy rules; a boundary layer stands in for that here.) */
+function Exo(){
+  var T=1.2,t,j,hist,push,WIN=4;
+  function ref(i,tt){var ph=((tt/T)%1+1)%1;
+    if(i===0)return 0.38*Math.sin(2*Math.PI*ph)+0.05;
+    var g=function(c,w){var d=ph-c;d-=Math.round(d);return Math.exp(-d*d/(w*w))};
+    return 0.1+0.95*g(0.72,0.15)+0.25*g(0.14,0.08);}
+  var P=[{J:1,b:0.5,G:3},{J:0.6,b:0.3,G:1.5}],lam=10,K=9,phi=0.12;
+  function reset(){t=0;j=[{q:0.3,w:0},{q:0.6,w:0}];hist=[];push=[]}
+  reset();
+  function dist(tt){var c=tt%4;return (c>2&&c<2.15)?14:0}
+  this.step=function(dt){var h=0.002,n=Math.round(dt/h);for(var k=0;k<n;k++){
+      for(var i=0;i<2;i++){var o=j[i],pp=P[i],r=ref(i,t),rd=(ref(i,t+h)-ref(i,t-h))/(2*h),rdd=(ref(i,t+h)-2*r+ref(i,t-h))/(h*h),
+        e=o.q-r,ed=o.w-rd,sv=ed+lam*e,sat=Math.max(-1,Math.min(1,sv/phi)),
+        tau=0.8*pp.J*(rdd-lam*ed)+0.8*pp.b*o.w+0.8*pp.G*Math.sin(o.q)-K*sat,d=i===1?dist(t):0;
+        o.w+=h*(tau+d-pp.b*o.w-pp.G*Math.sin(o.q))/pp.J;o.q+=h*o.w;o.s=sv;}
+      t+=h;if(k%10===0)hist.push([t,ref(1,t),j[1].q,j[1].s,dist(t)]);}
+    while(hist.length&&hist[0][0]<t-WIN)hist.shift();if(t>400)reset();};
+  this.draw=function(g,W,H){var narrow=W<520,lw=narrow?W*0.42:W*0.36;
+    /* the leg */
+    var hx=lw*0.5,hy=26,L=(H-56)*0.47;
+    g.strokeStyle=C.plotgrid;g.lineWidth=2;g.setLineDash([10,8]);g.lineDashOffset=(t/T)*36%18;g.beginPath();g.moveTo(8,hy+2*L+12);g.lineTo(lw-8,hy+2*L+12);g.stroke();g.setLineDash([]);g.lineDashOffset=0;
+    function leg(a,b){var kx=hx+L*Math.sin(a),ky=hy+L*Math.cos(a),c=a-b,ax=kx+L*Math.sin(c),ay=ky+L*Math.cos(c);return [kx,ky,ax,ay,c]}
+    var R=leg(ref(0,t),ref(1,t)),A=leg(j[0].q,j[1].q);
+    line(g,[[hx,hy],[R[0],R[1]],[R[2],R[3]]],C.gold,1.5,[4,4]);
+    line(g,[[hx,hy-22],[hx,hy]],C.muted,7);
+    line(g,[[hx,hy],[A[0],A[1]],[A[2],A[3]],[A[2]+12*Math.cos(A[4]),A[3]-12*Math.sin(A[4])]],alpha(C.muted,0.8),9);
+    /* exoskeleton links and motors */
+    function off(x1,y1,x2,y2,o){var dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),nx=-dy/l*o,ny=dx/l*o;return [[x1+nx+dx*.12,y1+ny+dy*.12],[x2+nx-dx*.12,y2+ny-dy*.12]]}
+    line(g,off(hx,hy,A[0],A[1],7),C.accent,3.5);line(g,off(A[0],A[1],A[2],A[3],7),C.accent,3.5);
+    [[hx,hy],[A[0],A[1]]].forEach(function(p){g.fillStyle=C.surface;g.strokeStyle=C.signal;g.lineWidth=2.5;g.beginPath();g.arc(p[0],p[1],7,0,7);g.fill();g.stroke()});
+    if(dist(t)>0){line(g,[[A[2]+34,A[3]-L*0.4],[A[2]+10,A[3]-L*0.4]],C.signal,2.5);label(g,'push',A[2]+18,A[3]-L*0.4-6,C.signal,'center');}
+    label(g,'- - gait reference',8,H-6,C.gold);
+    /* knee angle plot */
+    var x0=lw+12,w=W-x0-8,y0=22,h1=(H-40)*0.62,y1=y0+h1+18,h2=H-y1-6,tmin=t-WIN;
+    function X(tt){return x0+(tt-tmin)/WIN*w}function Y(v){return y0+h1-(v/1.25)*h1}function Z(v){return y1+h2/2-Math.max(-1,Math.min(1,v/1.5))*h2/2}
+    axes(g,x0,y0,w,h1);
+    hist.forEach(function(s){if(s[4]>0){g.fillStyle=alpha(C.signal,0.12);g.fillRect(X(s[0]),y0,2,y1+h2-y0)}});
+    line(g,hist.map(function(s){return [X(s[0]),Y(s[1])]}),C.gold,1.8,[6,4]);
+    line(g,hist.map(function(s){return [X(s[0]),Y(s[2])]}),C.accent,2.2);
+    label(g,narrow?'— knee':'knee angle: — exoskeleton',x0,12,C.accent);label(g,narrow?'- - ref':'- - reference',x0+w,12,C.gold,'right');
+    g.strokeStyle=C.plotgrid;g.strokeRect(x0+.5,y1+.5,w-1,h2-1);line(g,[[x0,Z(0)],[x0+w,Z(0)]],C.plotgrid,1);
+    line(g,hist.map(function(s){return [X(s[0]),Z(s[3])]}),C.signal,1.8);
+    label(g,narrow?'s → 0':'sliding variable s → 0',x0+6,y1+13,C.signal);
+    label(g,(narrow?'':'error ')+(Math.abs(j[1].q-ref(1,t))*57.3).toFixed(1)+'°',x0+w-6,y1+13,C.muted,'right');};
+}
+
 /* ======================= Area 04: digital twin with observer ======================= */
 /* Tank: dh/dt = q_in - c√h - L (L = hidden leak). Twin: same model + observer that also estimates L. */
 function Twin(){
@@ -191,8 +242,139 @@ function Twin(){
     label(g,'hidden leak: true',x0+6,y1+13,C.gold);label(g,'estimated '+Math.max(0,LL).toFixed(2),x0+w-6,y1+13,C.signal,'right');};
 }
 
+/* ======================= Networked control / cyber-physical system ======================= */
+/* DC servo x'' = -2x' + 4u, PD controller, sampled every 0.1 s. Sensor→controller and controller→actuator
+   packets cross a network with random delays and occasional losses; the dashed curve is the same loop with no network. */
+function Cps(){
+  var t,p,ideal,uA,uI,hold,lastIdx,pk,hist,nextS,seq,WIN=6,dl=[];
+  function reset(){t=0;p={x:0,v:0};ideal={x:0,v:0};uA=0;uI=0;lastIdx=-1;pk=[];hist=[];nextS=0;seq=0;dl=[]}
+  reset();
+  function r(tt){return (Math.floor(tt/3)%2)?-1:1}
+  function delay(){var d=0.03+0.15*Math.pow(Math.random(),2);if(Math.random()<0.1)d+=0.35;return d}
+  this.step=function(dt){var h=0.001,n=Math.round(dt*0.5/h);for(var k=0;k<n;k++){
+      if(t>=nextS){nextS+=0.1;seq++;
+        uI=3*(r(t)-ideal.x)-0.6*ideal.v;
+        var d1=delay(),lost=Math.random()<0.04;pk.push({kind:0,t0:t,t1:t+d1,id:seq,y:p.x,v:p.v,r:r(t),lost:lost});dl.push([t,d1,lost]);}
+      for(var i=0;i<pk.length;i++){var q=pk[i];if(!q.done&&t>=q.t1){q.done=true;if(q.lost)continue;
+        if(q.kind===0){var d2=delay();pk.push({kind:1,t0:t,t1:t+d2,id:q.id,u:3*(q.r-q.y)-0.6*q.v,lost:Math.random()<0.03});}
+        else if(q.id>lastIdx){lastIdx=q.id;uA=q.u;}}}
+      p.v+=h*(-2*p.v+4*uA);p.x+=h*p.v;ideal.v+=h*(-2*ideal.v+4*uI);ideal.x+=h*ideal.v;t+=h;
+      if(k%20===0)hist.push([t,r(t),ideal.x,p.x]);}
+    pk=pk.filter(function(q){return t-q.t1<0.4});while(hist.length&&hist[0][0]<t-WIN)hist.shift();while(dl.length&&dl[0][0]<t-WIN)dl.shift();if(t>600)reset();};
+  this.draw=function(g,W,H){var ny=26,nx=[W*0.12,W*0.5,W*0.88],names=['Sensor','Controller','Actuator'];
+    line(g,[[nx[0],ny],[nx[2],ny]],C.plotgrid,6);
+    label(g,'network',(nx[0]+nx[1])/2,ny-10,C.muted,'center');label(g,'network',(nx[1]+nx[2])/2,ny-10,C.muted,'center');
+    pk.forEach(function(q){var f=Math.min(1,(t-q.t0)/(q.t1-q.t0)),a=nx[q.kind],b=nx[q.kind+1],x=a+(b-a)*f;
+      if(q.lost&&f>=1){label(g,'×',x-12,ny+4,C.signal,'center',14);return}
+      if(q.done)return;g.fillStyle=q.kind?C.accent:C.gold;g.beginPath();g.arc(x,ny,4.5,0,7);g.fill();});
+    names.forEach(function(nm,i){g.font='600 11px Inter,sans-serif';var tw=g.measureText(nm).width+16;g.fillStyle=C.surface;g.strokeStyle=C.accent;g.lineWidth=1.5;
+      g.beginPath();if(g.roundRect)g.roundRect(nx[i]-tw/2,ny-11,tw,22,11);else g.rect(nx[i]-tw/2,ny-11,tw,22);g.fill();g.stroke();g.fillStyle=C.ink;g.textAlign='center';g.fillText(nm,nx[i],ny+4);});
+    var x0=8,w=W-16,y0=56,h1=H-y0-40,y1=y0+h1+6,h2=H-y1-4,tmin=t-WIN;
+    function X(tt){return x0+(tt-tmin)/WIN*w}function Y(v){return y0+h1/2-v/1.7*h1/2}
+    axes(g,x0,y0,w,h1);
+    line(g,hist.map(function(s){return [X(s[0]),Y(s[1])]}),C.muted,1,[3,4]);
+    line(g,hist.map(function(s){return [X(s[0]),Y(s[2])]}),C.gold,1.8,[6,4]);
+    line(g,hist.map(function(s){return [X(s[0]),Y(Math.max(-1.7,Math.min(1.7,s[3])))]}),C.accent,2.2);
+    dl.forEach(function(d){var hh=Math.min(1,d[1]/0.45)*h2;g.fillStyle=d[2]?C.signal:alpha(C.signal,0.45);g.fillRect(X(d[0]),y1+h2-(d[2]?h2:hh),2.5,d[2]?h2:hh)});
+    label(g,'- - no network',x0+4,y0+12,C.gold);label(g,'— over the network',x0+w-4,y0+12,C.accent,'right');
+    label(g,'packet delay per sample (tall = lost)',x0+4,H-2,C.muted,'left',9.5);};
+}
+
+/* ======================= Industrial automation: PLC bottle-filling line ======================= */
+function Plc(){
+  var bottles,count,scan,STN=0.55,prevFull,hold;
+  function reset(){bottles=[{x:0.35,f:0},{x:0.12,f:0},{x:-0.11,f:0}];count=0;scan=0;prevFull=false}
+  reset();
+  var io={RUN:true,PE:false,FULL:false,MOTOR:false,VALVE:false};
+  function at(){for(var i=0;i<bottles.length;i++)if(Math.abs(bottles[i].x-STN)<0.004)return bottles[i];return null}
+  this.step=function(dt){var b=at();io.PE=!!b;io.FULL=!!(b&&b.f>=1);
+    io.VALVE=io.RUN&&io.PE&&!io.FULL;io.MOTOR=io.RUN&&!io.VALVE;
+    if(io.FULL&&!prevFull)count++;prevFull=io.FULL;
+    if(io.VALVE)b.f=Math.min(1,b.f+dt*0.7);
+    if(io.MOTOR){var v=0.12*dt;bottles.forEach(function(q){var nx=q.x+v;if(q.x<STN-0.004&&nx>STN-0.004&&q.f<1)nx=STN;q.x=nx;});
+      if(io.FULL){var q=at();if(q)q.x+=0.009;}}
+    bottles=bottles.filter(function(q){return q.x<1.08});var minx=Math.min.apply(null,bottles.map(function(q){return q.x}));if(minx>0.12)bottles.push({x:minx-0.23,f:0});
+    scan=(scan+dt*1.6)%1;};
+  this.draw=function(g,W,H){var cy=H*0.40,X=function(x){return 10+x*(W-20)};
+    /* conveyor */
+    g.fillStyle=alpha(C.muted,0.25);g.fillRect(6,cy,W-12,8);
+    g.strokeStyle=C.muted;g.lineWidth=1;for(var i=0;i<14;i++){var rx=8+i*(W-16)/13;g.beginPath();g.arc(rx,cy+4,4,0,7);g.stroke();}
+    /* filler and photo eye */
+    var sx=X(STN);g.fillStyle=alpha(C.accent,0.2);g.strokeStyle=C.accent;g.lineWidth=1.5;g.fillRect(sx-16,8,32,20);g.strokeRect(sx-16,8,32,20);label(g,'filler',sx,22,C.ink,'center',9.5);
+    if(io.VALVE)line(g,[[sx,28],[sx,cy-40]],C.accent,3);
+    line(g,[[sx-34,cy-14],[sx+34,cy-14]],io.PE?C.signal:alpha(C.signal,0.25),1.2,[3,3]);label(g,'PE',sx-38,cy-11,C.signal,'right',9.5);
+    bottles.forEach(function(q){var bx=X(q.x),bw=18,bh=34;g.strokeStyle=C.ink;g.lineWidth=1.2;g.fillStyle=alpha(C.accent,0.65);
+      g.fillRect(bx-bw/2,cy-q.f*bh,bw,q.f*bh);g.strokeRect(bx-bw/2,cy-bh,bw,bh);g.strokeRect(bx-4,cy-bh-6,8,6);});
+    label(g,'count '+count,W-10,16,C.gold,'right',11);label(g,io.MOTOR?'conveyor ON':'conveyor stopped',10,16,io.MOTOR?C.signal:C.muted,'left',10);
+    /* ladder logic */
+    var L=18,R=W-18,top=cy+26,gap=(H-top-6)/3;
+    line(g,[[L,top-8],[L,H-6]],C.ink,2);line(g,[[R,top-8],[R,H-6]],C.ink,2);
+    var sy=top-8+scan*(H-top+2);line(g,[[L,sy],[R,sy]],alpha(C.gold,0.35),1);
+    function contact(x,y,nm,pass,nc){var c=pass?C.signal:C.muted;line(g,[[x-5,y-7],[x-5,y+7]],c,2);line(g,[[x+5,y-7],[x+5,y+7]],c,2);if(nc)line(g,[[x-6,y+7],[x+6,y-7]],c,1.5);label(g,nm,x,y-10,c,'center',9);}
+    function coil(x,y,nm,on){var c=on?C.signal:C.muted;g.strokeStyle=c;g.lineWidth=2;g.beginPath();g.arc(x,y,7,0,7);g.stroke();label(g,nm,x,y-11,c,'center',9);}
+    function wire(a,b,y,on){line(g,[[a,y],[b,y]],on?C.signal:C.muted,on?2:1)}
+    var u=(R-L)/10;
+    /* rung 1: VALVE = RUN · PE · NOT FULL */
+    var y=top+gap*0.5;wire(L,L+u*1.5,y,io.RUN);contact(L+u*2,y,'RUN',io.RUN);wire(L+u*2.5,L+u*3.5,y,io.RUN);contact(L+u*4,y,'PE',io.PE);
+    wire(L+u*4.5,L+u*5.5,y,io.RUN&&io.PE);contact(L+u*6,y,'FULL',!io.FULL,true);wire(L+u*6.5,R-u*1.2,y,io.VALVE);coil(R-u*0.8,y,'VALVE',io.VALVE);wire(R-u*0.4,R,y,io.VALVE);
+    /* rung 2: MOTOR = RUN · NOT VALVE */
+    y=top+gap*1.5;wire(L,L+u*1.5,y,io.RUN);contact(L+u*2,y,'RUN',io.RUN);wire(L+u*2.5,L+u*3.5,y,io.RUN);contact(L+u*4,y,'VALVE',!io.VALVE,true);
+    wire(L+u*4.5,R-u*1.2,y,io.MOTOR);coil(R-u*0.8,y,'MOTOR',io.MOTOR);wire(R-u*0.4,R,y,io.MOTOR);
+    /* rung 3: counter */
+    y=top+gap*2.5;wire(L,L+u*1.5,y,io.FULL);contact(L+u*2,y,'FULL',io.FULL);wire(L+u*2.5,R-u*1.6,y,io.FULL);
+    g.strokeStyle=io.FULL?C.signal:C.muted;g.lineWidth=1.5;g.strokeRect(R-u*1.6,y-9,u*1.2,18);label(g,'CTU',R-u,y+4,io.FULL?C.signal:C.muted,'center',9);wire(R-u*0.4,R,y,io.FULL);};
+}
+
+/* ======================= IEC 61499 distributed automation ======================= */
+/* Function blocks spread over three devices. An event token runs E_CYCLE → AI → PUBLISH ⇒ SUBSCRIBE → PID → PUBLISH ⇒ SUBSCRIBE → AO;
+   data travels with it. The PID block drives a tank-level loop (shown on the right). */
+function Iec(){
+  var h=0.3,u=0,I=0,pv=0.3,pvC=0.3,uOut=0,tc=0,hop=-1,t=0,sp=0.6,CYC=0.75,HOP=0.085;
+  this.step=function(dt){t+=dt;sp=(Math.floor(t/12)%2)?0.35:0.7;
+    tc+=dt;if(tc>=CYC){tc-=CYC;}
+    var nh=Math.floor(tc/HOP);if(tc<HOP*7){if(nh!==hop){hop=nh;
+        if(hop===1)pv=h;           /* AI sampled the level */
+        if(hop===3)pvC=pv;         /* controller received PV */
+        if(hop===4){var e=sp-pvC;I+=e*CYC*3;I=Math.max(-2,Math.min(4,I));u=Math.max(0,Math.min(1,1.6*e+0.35*I/1.6));}
+        if(hop===6)uOut=u;}}      /* actuator got the new output */
+    else hop=-1;
+    var sdt=dt*3;h+=sdt*(0.25*uOut-0.15*Math.sqrt(Math.max(h,0)));h=Math.max(0,Math.min(1,h));};
+  this.draw=function(g,W,H){var narrow=W<520,tw=narrow?0:Math.min(130,W*0.2),A=W-tw-(narrow?8:22),cw=A/3,busY=H-18;
+    var devs=['Device 1 · sensor','Device 2 · controller','Device 3 · actuator'];
+    var fb=[[0,0,'E_CYCLE','cycle'],[0,1,'AI','level'],[0,2,'PUBLISH',''],[1,0,'SUBSCRIBE',''],[1,1,'PID','control'],[1,2,'PUBLISH',''],[2,0,'SUBSCRIBE',''],[2,1,'AO','valve']];
+    var rg=(busY-34)/3,bh=Math.min(30,rg-12),bw=Math.min(cw-22,108);
+    function box(i){var f=fb[i],x=8+f[0]*cw+(cw-bw)/2,y=30+f[1]*rg;return {x:x,y:y,cx:x+bw/2}}
+    devs.forEach(function(d,i){var x=8+i*cw+4;g.strokeStyle=C.plotgrid;g.lineWidth=1.2;g.setLineDash([4,4]);g.strokeRect(x,6,cw-8,busY-12);g.setLineDash([]);
+      label(g,narrow?['Dev 1','Dev 2','Dev 3'][i]:d,x+6,19,C.muted,'left',9.5);});
+    line(g,[[8,busY],[8+A,busY]],C.muted,3);label(g,narrow?'network':'Ethernet · publish / subscribe',8+A,busY+13,C.muted,'right',9.5);
+    function P(i){return box(i)}
+    var paths=[];
+    function down(a,b){var A1=P(a),B1=P(b);return [[A1.cx,A1.y+bh],[B1.cx,B1.y]]}
+    function net(a,b){var A1=P(a),B1=P(b),lx=B1.x-8;return [[A1.cx,A1.y+bh],[A1.cx,busY],[lx,busY],[lx,B1.y+bh/2],[B1.x,B1.y+bh/2]]}
+    paths=[down(0,1),down(1,2),net(2,3),down(3,4),down(4,5),net(5,6),down(6,7)];
+    paths.forEach(function(p,i){line(g,p,hop===i?C.signal:alpha(C.muted,0.6),hop===i?2.2:1.2)});
+    fb.forEach(function(f,i){var b=P(i);g.fillStyle=C.surface;g.strokeStyle=C.accent;g.lineWidth=1.4;g.fillRect(b.x,b.y,bw,bh);g.strokeRect(b.x,b.y,bw,bh);
+      g.fillStyle=alpha(C.signal,(hop===i||hop===i-1&&i>0)?0.45:0.12);g.fillRect(b.x,b.y,bw,8);
+      label(g,f[2],b.cx,b.y+bh-6,C.ink,'center',10);});
+    /* data values next to blocks */
+    var ai=P(1),pid=P(4),ao=P(7);
+    if(!narrow){label(g,'PV '+pv.toFixed(2),ai.x+bw,ai.y-3,C.accent,'right',9.5);label(g,'u '+Math.round(u*100)+'%',pid.x+bw,pid.y-3,C.accent,'right',9.5);label(g,'valve '+Math.round(uOut*100)+'%',ao.x+bw,ao.y-3,C.accent,'right',9.5);}
+    /* event token */
+    if(hop>=0&&hop<7){var p=paths[hop],f=(tc-hop*HOP)/HOP,L=0,seg=[];for(var i=1;i<p.length;i++){var l=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);seg.push(l);L+=l}
+      var d=f*L,k=0;while(k<seg.length-1&&d>seg[k]){d-=seg[k];k++}var q=Math.min(1,d/(seg[k]||1)),x=p[k][0]+(p[k+1][0]-p[k][0])*q,y=p[k][1]+(p[k+1][1]-p[k][1])*q;
+      g.fillStyle=alpha(C.signal,0.3);g.beginPath();g.arc(x,y,8,0,7);g.fill();g.fillStyle=C.signal;g.beginPath();g.arc(x,y,4,0,7);g.fill();}
+    if(narrow)return;
+    /* tank */
+    var tx=W-tw-4,ty=40,th=H-80,tW=tw*0.62,lx=tx+(tw-tW)/2;
+    label(g,'tank level',tx+tw/2,20,C.ink,'center',10);
+    g.fillStyle=alpha(C.accent,0.35);g.fillRect(lx,ty+th*(1-h),tW,th*h);g.strokeStyle=C.ink;g.lineWidth=1.5;g.strokeRect(lx,ty,tW,th);
+    line(g,[[lx-6,ty+th*(1-sp)],[lx+tW+6,ty+th*(1-sp)]],C.gold,1.6,[5,4]);label(g,'set point',lx+tW/2,ty+th*(1-sp)-5,C.gold,'center',9);
+    line(g,[[lx+8,26],[lx+8,ty]],C.accent,1+uOut*5);label(g,Math.round(uOut*100)+'%',lx+14,ty-4,C.accent,'left',9);
+    label(g,'level '+h.toFixed(2),tx+tw/2,ty+th+16,C.accent,'center',10);};
+}
+
 /* ---------- run the sketches only while visible ---------- */
-var makers={tune:Tune,mrac:Mrac,path:Path,twin:Twin},demos=[];
+var makers={tune:Tune,mrac:Mrac,path:Path,exo:Exo,twin:Twin,cps:Cps,plc:Plc,iec:Iec},demos=[];
 document.querySelectorAll('canvas[data-demo]').forEach(function(cv){var M=makers[cv.dataset.demo];if(!M)return;
   var d=new M();d.cv=cv;d.g=cv.getContext('2d');d.vis=false;demos.push(d);});
 if(!demos.length)return;
@@ -208,7 +390,7 @@ setBtn();
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){demos.forEach(function(d){if(d.cv===e.target)d.vis=e.isIntersecting})})});
   demos.forEach(function(d){io.observe(d.cv)});}else demos.forEach(function(d){d.vis=true});
 /* reduced motion: show a settled still frame */
-demos.forEach(function(d){size(d);for(var i=0;i<(reduce?400:1);i++)d.step(0.05);});drawAll();
+demos.forEach(function(d){size(d);for(var i=0;i<(reduce?400:60);i++)d.step(0.05);});drawAll();
 var last=0;
 function loop(ts){if(paused)return;var dt=last?Math.min(0.05,(ts-last)/1000):0.016;last=ts;
   if(!document.hidden)demos.forEach(function(d){if(d.vis){d.step(dt);draw(d)}});requestAnimationFrame(loop);}
