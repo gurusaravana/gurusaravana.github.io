@@ -212,8 +212,8 @@ function Exo(){
     label(g,narrow?'— knee':'knee angle: — exoskeleton',x0,12,C.accent);label(g,narrow?'- - ref':'- - reference',x0+w,12,C.gold,'right');
     g.strokeStyle=C.plotgrid;g.strokeRect(x0+.5,y1+.5,w-1,h2-1);line(g,[[x0,Z(0)],[x0+w,Z(0)]],C.plotgrid,1);
     line(g,hist.map(function(s){return [X(s[0]),Z(s[3])]}),C.signal,1.8);
-    label(g,narrow?'s → 0':'sliding variable s → 0',x0+6,y1+13,C.signal);
-    label(g,(narrow?'':'error ')+(Math.abs(j[1].q-ref(1,t))*57.3).toFixed(1)+'°',x0+w-6,y1+13,C.muted,'right');};
+    label(g,'sliding variable s',x0+6,y1+13,C.signal);
+    label(g,(narrow?'':'knee error ')+(Math.abs(j[1].q-ref(1,t))*57.3).toFixed(1)+'°',x0+w-6,y1+13,C.muted,'right');};
 }
 
 /* ======================= Area 04: digital twin with observer ======================= */
