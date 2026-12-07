@@ -730,6 +730,9 @@ nav.links .cm-group > a,.cm-group > a{display:flex;flex-direction:column;padding
 .rim-card figcaption a{font-weight:600;font-size:14px}
 .rim-card figcaption a::after{content:" →"}
 [data-skin="glass"] .rim-card:hover{transform:none}
+.rim-wide{grid-column:1/-1;display:grid;grid-template-columns:1.5fr 1fr;gap:6px 18px;align-items:center}
+.rim-wide canvas{height:260px}
+@media (max-width:860px){.rim-wide{display:flex}.rim-wide canvas{height:240px}}
 @media (max-width:860px){
  .hero2{grid-template-columns:1fr;text-align:center;padding:36px 0 18px;gap:26px}
  .hero2 .h-visual{order:-1;width:min(300px,82vw)}
