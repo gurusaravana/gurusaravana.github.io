@@ -463,3 +463,18 @@ How it works:
 - The example systems in each drop-down list are the worked examples from the lesson notes. To add one, copy a line in the `PR = { ... }` (or `PL = { ... }`) list of that simulation. Polynomials are written highest power first, so `[1, 3, 2]` means s² + 3s + 2, and `pmulAll([[1, 0], [1, 2]])` means s(s + 2). Then add a matching `['key', 'label']` entry to the `select(...)` call just below it.
 - The "Things to try" boxes are ordinary lists (`<div class="card questions trythis">`) in the lesson pages: edit the text directly.
 - The PID rigs use a PID with derivative on the measurement, a derivative filter and anti-windup (explained on the page). Physical values (masses, lengths, gains) are at the top of each `SIMS['ball-beam']`, `SIMS['maglev']` and `SIMS['cart-pendulum']` block.
+
+## 24. Course menu (Control System Engineering and its lab)
+
+Every Control System Engineering page (course home, the 19 lessons, syllabus, schedule, formula sheet, simulation pages, Julia pages) and the two lab pages share the same one-row header:
+
+- Your name (goes to the home page), **EEE2510 Course home**, on lesson pages the "‹ 5/19 ›" buttons for the previous and next lesson, the **Course menu** button, **All courses**, and the light / dark switch.
+- **Course menu** opens one panel with everything in the course: all 19 lessons by module, **Simulations** (lesson simulations, PID applications, industrial simulations, Julia simulations, Julia notebook), **Lab and exam** (formula sheet, lab course home, lab experiments), **Course info** (course home, syllabus, schedule, course map, figures) and, on longer pages, **On this page**. The page you are on is highlighted.
+- On a phone the header shows only icons and the panel fills the screen.
+
+The header is plain HTML between `<!-- COURSE NAV START -->` and `<!-- COURSE NAV END -->` in each page, written by `tools/course_nav.py` so all pages stay the same. To add a lesson or a page:
+
+1. Open `tools/course_nav.py` and add a line to the right list (`MODULES` for lessons; `SIMS`, `LABMENU` or `INFO` for the panel; `ON_PAGE` for "On this page" links). For a new page, also add it to `PAGES` near the end.
+2. From the main folder of the website, run `python3 tools/course_nav.py`. It rewrites the header of every listed page and prints which ones changed.
+
+The styles are in `assets/css/style.css` under "Course menu", and the small script that closes the panel is at the end of `assets/js/site.js`. The `tools/` folder is not published with the website.

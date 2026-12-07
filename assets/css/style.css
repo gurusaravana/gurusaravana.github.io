@@ -669,3 +669,45 @@ ul.lessons li.soon em{font-style:normal;font-size:.9em}
 .trythis h3{font-size:17px;margin-bottom:6px}
 .trythis ol{margin:0;padding-left:22px}
 .trythis li{margin:4px 0}
+
+/* ================= Course menu (one-row header on course pages) =================
+   Made by tools/course_nav.py. The menu is a <details>, so it works without JavaScript. */
+nav.cm-links{align-items:center;gap:14px}
+.cm-home{display:inline-flex;align-items:center;gap:8px}
+.cm-home .code{font:600 11px var(--mono);letter-spacing:.03em;padding:2px 6px;border-radius:6px;background:var(--accent);color:#fff}
+.cm-pager{display:inline-flex;align-items:center;gap:4px}
+.cm-pager .pos{font:500 12px var(--mono);color:var(--muted);min-width:34px;text-align:center}
+nav.links .cm-pager .step,.cm-pager .step{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);color:var(--ink);font-size:16px;line-height:1;text-decoration:none;background:var(--surface)}
+.cm-pager .step:hover{border-color:var(--accent);color:var(--accent)}
+.cm-pager .step.off{opacity:.35}
+.cmenu > summary{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;list-style:none;user-select:none;white-space:nowrap;border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);background:var(--accent-soft)}
+.cmenu > summary::-webkit-details-marker{display:none}
+.cmenu > summary:hover,.cmenu[open] > summary{border-color:var(--accent)}
+.cmenu .chev{transition:transform .2s;opacity:.7}.cmenu[open] .chev{transform:rotate(180deg)}
+.cm-panel{position:fixed;top:64px;left:50%;transform:translateX(-50%);width:min(1100px,calc(100vw - 24px));max-height:calc(100vh - 80px);overflow:auto;z-index:40;padding:20px 22px;border-radius:22px;background:var(--bg);border:1px solid var(--line);box-shadow:0 24px 60px rgba(15,23,42,.22);white-space:normal}
+.cm-grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:22px}
+.cm-group h4{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin:0 0 8px}
+.cm-mods{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.cm-mod .modname{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.03em;color:var(--muted);margin:0 8px 4px;line-height:1.35}
+.cm-mod ol{list-style:none;margin:0;padding:0}
+nav.links .cm-mod li a,.cm-mod li a{display:flex;gap:8px;padding:5px 8px;border-radius:10px;color:var(--ink);font-size:13.5px;font-weight:400;line-height:1.35;white-space:normal;text-decoration:none}
+.cm-mod .n{font:500 12px var(--mono);opacity:.65;min-width:18px;padding-top:1px}
+.cm-side{display:flex;flex-direction:column;gap:16px}
+nav.links .cm-group > a,.cm-group > a{display:flex;flex-direction:column;padding:6px 10px;border-radius:10px;color:var(--ink);white-space:normal;text-decoration:none;line-height:1.3}
+.cm-group > a b{font-size:14px;font-weight:600}
+.cm-group > a small{color:var(--muted);font-size:12px;font-weight:400}
+.cm-group > a:hover,.cm-mod li a:hover{background:var(--accent-soft)}
+.cm-group > a.on,.cm-mod li a.on{background:var(--accent);color:#fff}.cm-group > a.on small{color:rgba(255,255,255,.85)}
+.cm-onpage > a{padding:4px 10px}
+[data-skin="glass"] .cm-panel{background:#f8f9ff;border-color:rgba(255,255,255,.9);box-shadow:0 24px 60px rgba(31,38,135,.22)}
+[data-skin="glass"][data-theme="dark"] .cm-panel{background:#11163a;border-color:rgba(255,255,255,.12)}
+[data-skin="glass"] .cm-home .code,[data-skin="glass"] .cm-group > a.on,[data-skin="glass"] .cm-mod li a.on{background:linear-gradient(135deg,#4f46e5,#db2777);color:#fff}
+@media (max-width:900px){.cm-grid{grid-template-columns:1fr}.cm-side{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
+@media (max-width:800px){nav.cm-links{margin-left:auto;gap:8px}}
+@media (max-width:640px){
+ header .brand:has(~ .cm-links){font-size:0;gap:0}.cm-pager .pos{display:none}
+ .cm-hide{display:none}.cmenu > summary span{display:none}.cmenu > summary{padding:0 10px}
+ .cm-panel{top:60px;width:100vw;max-height:calc(100vh - 60px);border-radius:0 0 22px 22px;padding:16px}
+ .cm-mods,.cm-side{grid-template-columns:1fr}
+}
+@media print{.cmenu,.cm-pager{display:none}}
