@@ -32,12 +32,3 @@ q.oninput=run;btns.forEach(function(b){b.onclick=function(){btns.forEach(functio
     q.value=a.dataset.q;q.oninput();
   })});
 })();
-
-/* Course bar menus: one open at a time; close on outside click or Escape */
-(function(){
-  var dds=document.querySelectorAll('.cbar details.dd');if(!dds.length)return;
-  dds.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)dds.forEach(function(o){if(o!==d)o.open=false})})});
-  document.addEventListener('click',function(e){if(!e.target.closest('.cbar details.dd'))dds.forEach(function(d){d.open=false})});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')dds.forEach(function(d){if(d.open){d.open=false;d.querySelector('summary').focus()}})});
-  document.querySelectorAll('.cbar .ddpanel a').forEach(function(a){a.addEventListener('click',function(){dds.forEach(function(d){d.open=false})})});
-})();
