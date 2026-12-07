@@ -478,3 +478,12 @@ The header is plain HTML between `<!-- COURSE NAV START -->` and `<!-- COURSE NA
 2. From the main folder of the website, run `python3 tools/course_nav.py`. It rewrites the header of every listed page and prints which ones changed.
 
 The styles are in `assets/css/style.css` under "Course menu", and the small script that closes the panel is at the end of `assets/js/site.js`. The `tools/` folder is not published with the website.
+
+## 25. Home page top area and "Research in motion"
+
+The top of the home page has your name, a rotating "Research on ..." line, your photo inside a phase-portrait drawing, and three small badges (Senior Member IEEE, 18+ years, 32 papers).
+
+- **To change a badge:** open `index.html`, search for `h-badge`, and edit the words between `<b>` and `</b>` (big text) and after it (small text). Update the paper count when it grows.
+- **To change the rotating research phrases:** open `assets/js/home-demos.js` and edit the list that starts with `var list=[`. Keep each phrase in quotes, separated by commas.
+
+Below that is **Research in motion**: four live sketches, one per research area (evolutionary PID tuning, adaptive control, autonomous-vehicle path planning, digital twin with state estimation). Each is a small real simulation drawn by `assets/js/home-demos.js`. The words under each sketch are ordinary text in `index.html` (search for `rim-card`). The "Related papers" link fills the Publications search with the word in `data-q="..."`. Visitors can stop the animation with the Pause button, and the sketches stay still for visitors who ask their device for reduced motion.
