@@ -8,7 +8,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 h1,h2,h3{font-family:var(--display);line-height:1.2;margin:0}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,3vw,40px)}
 header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.nav .wrap{display:flex;align-items:center;gap:16px;height:60px}
 .brand{font-family:var(--display);font-weight:600;color:var(--ink);white-space:nowrap}
@@ -32,7 +32,7 @@ section h2{font-size:30px;margin-bottom:22px}
 .card h3{font-size:18px;margin-bottom:12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{background:var(--accent-soft);color:var(--accent);padding:6px 12px;border-radius:8px;font-size:14px;font-weight:500}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
 .stats div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
 .stats b{display:block;font-family:var(--display);font-size:28px;color:var(--accent)}
 .stats small{color:var(--muted);font-size:13px}
@@ -584,7 +584,7 @@ ul.lessons li.soon{display:flex;gap:12px;align-items:center;padding:10px 6px;bor
 ul.lessons li.soon em{font-style:normal;font-size:.9em}
 
 /* ================= Formula sheet (courses/control-system-engineering/formula-sheet.html) ================= */
-.fsheet{padding-top:28px;padding-bottom:48px;max-width:1180px}
+.fsheet{padding-top:28px;padding-bottom:48px}
 .fs-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px;margin-bottom:26px}
 .fs-filter{display:flex;flex-wrap:wrap;gap:8px}
 .fs-filter button,.fs-print{font:500 14px Inter,system-ui,sans-serif;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
@@ -815,9 +815,8 @@ ul.lessons li a.rv-done .t::after,.lside li a.rv-done::after{content:"✓";margi
 @media (max-width:520px){.plab{padding:12px}.pl-read{font-size:13.5px}.pl-read th,.pl-read td{padding:6px 6px}}
 @media (prefers-reduced-motion:no-preference){.pl-flash{animation:plf 1s ease-out}@keyframes plf{from{box-shadow:0 0 0 4px var(--accent)}to{box-shadow:0 0 0 0 transparent}}}
 
-/* ================= Wider home page (index.html has <body class="home">) =================
-   The home page uses more of the screen on wide monitors; course pages keep the 1040px column. */
-.home .wrap{max-width:1320px;padding:0 clamp(20px,3vw,40px)}
+/* ================= Wider pages =================
+   All pages (home + course pages) use a 1320px column (see .wrap at the top of this file). */
 .home .h-visual{width:min(440px,100%)}
 @media (min-width:1180px){
  .home .rim-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -826,3 +825,5 @@ ul.lessons li a.rv-done .t::after,.lside li a.rv-done::after{content:"✓";margi
  .home .rim-grid>:nth-child(5){order:0}
  .home .rim-wide canvas{height:300px}
 }
+/* home stats: keep the long labels (PUBLICATIONS, SUPERVISED) inside their boxes on tablets */
+@media (max-width:900px){.stats div{padding:12px 10px 10px}.stats b{font-size:22px}.stats small{letter-spacing:0;font-size:10px}}
