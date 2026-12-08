@@ -495,3 +495,20 @@ Below that is **Research in motion**: eight live sketches (evolutionary PID tuni
 - **Progress counter and filter:** the Course menu and the course home page show "N / 19 reviewed" with a small bar, and the menu has All / Reviewed / Not reviewed buttons. Reviewed lessons get a green tick in the menu, the course home lesson list and the "All lessons" side list.
 - **Where progress is kept:** only in each student's own browser (`localStorage`, key `eee2510-reviewed`). Nothing is sent to a server, so a student's ticks do not follow them to another phone or browser, and clearing the browser data removes them. "Clear progress" on the course home (click twice) resets them.
 - **Start button:** the course home top area has "Start with Lesson 1". Once a student has ticked a lesson, a second button "Continue with Lesson N" appears, pointing to the first lesson they have not ticked yet. The code is the "reading progress" block at the end of `assets/js/site.js`.
+
+## 27. Visitor count and visitor countries (Control System Engineering)
+
+The course pages of Control System Engineering (course page and every lesson page) are counted with
+[GoatCounter](https://www.goatcounter.com), a free counter that uses no cookies and keeps no personal data.
+
+- **Switch it on:** sign up at goatcounter.com, then open `assets/js/site.js`, find the block
+  `VISITOR STATS`, and replace `YOUR-GOATCOUNTER-CODE` with your site code
+  (the word before `.goatcounter.com` in your dashboard address).
+- **Footer number:** in GoatCounter, open *Settings* and tick *Allow adding visitor counts on your website*.
+  The footer of each course page then shows "Course visitors: N" (visits to the main course page;
+  the number can lag by up to 4 hours). Until this is ticked, the footer simply shows nothing extra.
+- **Countries:** log in to your dashboard (`https://YOUR-CODE.goatcounter.com`) and look at the
+  *Locations* panel. Click a page in the list to see the countries for just that page.
+- **Another course:** add its name to `STATS_COURSES`, for example
+  `['control-system-engineering','control-system-engineering-laboratory']`.
+- **Remove it:** delete the whole `VISITOR STATS` block.
