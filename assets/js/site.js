@@ -40,3 +40,54 @@ q.oninput=run;btns.forEach(function(b){b.onclick=function(){btns.forEach(functio
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});
   m.querySelectorAll('.cm-panel a').forEach(function(a){a.addEventListener('click',function(){m.open=false})});
 })();
+
+/* Control System Engineering reading progress (no server).
+   Lessons a student marks as reviewed are kept in this browser's localStorage under "eee2510-reviewed".
+   Used by: the "Mark as reviewed" box on each lesson, the Course menu (ticks, counter, filter)
+   and the course home page (counter, ticks, "Continue" button). Only runs on pages with the Course menu. */
+(function(){
+  if(!document.querySelector('details.cmenu'))return;
+  var KEY='eee2510-reviewed',TOTAL=19,done={};
+  function load(){done={};try{(JSON.parse(localStorage.getItem(KEY))||[]).forEach(function(n){done[n]=1})}catch(e){}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(Object.keys(done).sort()))}catch(e){}}
+  function count(){return Object.keys(done).length}
+  function lessonOf(a){var h=(a.getAttribute('href')||'').split('#')[0],m=h.match(/control-system-engineering\/(\d\d)-[^\/]+\.html$/)||h.match(/^(\d\d)-[^\/]+\.html$/);return m?m[1]:null}
+  var filter='all';
+  function render(){
+    var c=count(),txt=c+' / '+TOTAL+' reviewed';
+    document.querySelectorAll('.rv-count').forEach(function(el){el.textContent=txt});
+    document.querySelectorAll('.rv-bar i').forEach(function(el){el.style.width=(100*c/TOTAL)+'%'});
+    document.querySelectorAll('.cm-prog,.review').forEach(function(el){el.hidden=false});
+    /* ticks next to lesson links: menu, course home list and the lesson sidebar */
+    document.querySelectorAll('.cm-mod li[data-lesson]').forEach(function(li){li.classList.toggle('rv-done',!!done[li.dataset.lesson])});
+    document.querySelectorAll('ul.lessons li a, .lside li a').forEach(function(a){var n=lessonOf(a);if(n)a.classList.toggle('rv-done',!!done[n])});
+    /* lesson page box */
+    var box=document.querySelector('.review[data-lesson]');
+    if(box){var on=!!done[box.dataset.lesson],b=box.querySelector('.rv-btn');box.classList.toggle('rv-done',on);b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Reviewed · undo':'Mark as reviewed'}
+    /* course home: "Continue" button to the first lesson not yet reviewed */
+    var rb=document.querySelector('.resume-btn');
+    if(rb){var next=null;document.querySelectorAll('ul.lessons li a').forEach(function(a){var n=lessonOf(a);if(!next&&n&&!done[n])next=a});
+      rb.hidden=!c||!next;if(next){rb.href=next.getAttribute('href');rb.textContent='Continue with Lesson '+(+lessonOf(next))+' →'}
+      var sc=document.querySelector('.start-count');if(sc)sc.hidden=!c}
+    applyFilter();
+  }
+  function applyFilter(){
+    var any=false;
+    document.querySelectorAll('.cm-mod').forEach(function(mod){var shown=0;
+      mod.querySelectorAll('li[data-lesson]').forEach(function(li){var d=!!done[li.dataset.lesson],ok=filter==='all'||(filter==='done')===d;li.hidden=!ok;if(ok)shown++});
+      mod.hidden=!shown;if(shown)any=true});
+    var e=document.querySelector('.cm-empty');if(e)e.hidden=any;
+  }
+  document.querySelectorAll('.cm-filter button').forEach(function(b){b.addEventListener('click',function(ev){
+    ev.stopPropagation();filter=b.dataset.f;
+    document.querySelectorAll('.cm-filter button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});applyFilter()})});
+  var btn=document.querySelector('.review .rv-btn');
+  if(btn)btn.addEventListener('click',function(){load();var n=btn.closest('.review').dataset.lesson;if(done[n])delete done[n];else done[n]=1;save();render()});
+  var reset=document.querySelector('.rv-reset');
+  if(reset)reset.addEventListener('click',function(){
+    if(!reset.classList.contains('arm')){reset.classList.add('arm');reset.textContent='Click again to clear';setTimeout(function(){reset.classList.remove('arm');reset.textContent='Clear progress'},4000);return}
+    done={};save();reset.classList.remove('arm');reset.textContent='Clear progress';render()});
+  /* keep several open tabs in step */
+  window.addEventListener('storage',function(e){if(e.key===KEY){load();render()}});
+  load();render();
+})();
