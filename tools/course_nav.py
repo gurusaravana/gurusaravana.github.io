@@ -57,6 +57,7 @@ LESSONS = [(f, t) for _, _, ls in MODULES for f, t, _ in ls]
 # (page path from repo root, label, short description) for each menu
 SIMS = [
     (C + ".html#sims", "Lesson simulations", "Live models used inside the lessons"),
+    (C + "/problem-labs.html", "Problem labs", "Problems to solve, then check in a simulator"),
     (C + "/pid-applications.html", "PID applications", "Ball and beam, maglev, pendulum on a cart"),
     (C + "/industrial-simulations.html", "Industrial simulations", "Tank level, temperature, conveyor, PID tuning"),
     (C + "/julia-simulations.html", "Julia simulations", "Code and interactive plots"),
@@ -82,6 +83,7 @@ ON_PAGE = {
     C + "/industrial-simulations.html": [("#tank", "Tank level"), ("#two-tank", "Two tanks"),
                                          ("#temperature", "Temperature"), ("#conveyor", "Conveyor"),
                                          ("#tuning", "PID tuning"), ("#references", "References")],
+    C + "/problem-labs.html": [("#second-order", "1 · Second-order response")],
     C + "/pid-applications.html": [("#ball-beam", "Ball and beam"), ("#maglev", "Magnetic levitation"),
                                    ("#cart-pendulum", "Pendulum on a cart"), ("#pid-notes", "The PID used here"),
                                    ("#references", "References")],
@@ -177,7 +179,7 @@ def build(page):
 
 PAGES = ([C + ".html"] + [C + "/" + f for f, _ in LESSONS] +
          [C + "/" + p for p in ("syllabus.html", "schedule.html", "formula-sheet.html", "industrial-simulations.html",
-                                "pid-applications.html", "julia-simulations.html", "julia-notebook.html")] +
+                                "problem-labs.html", "pid-applications.html", "julia-simulations.html", "julia-notebook.html")] +
          [LAB + ".html", LAB + "/experiments.html"])
 
 def review_box(page):
