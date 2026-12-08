@@ -91,3 +91,29 @@ q.oninput=run;btns.forEach(function(b){b.onclick=function(){btns.forEach(functio
   window.addEventListener('storage',function(e){if(e.key===KEY){load();render()}});
   load();render();
 })();
+
+/* ===== VISITOR STATS (GoatCounter) =====
+   Counts visits and visitor countries on the course pages listed below.
+   No cookies, no personal data. Dashboard: https://YOUR-CODE.goatcounter.com
+   1. Put your GoatCounter site code in STATS_CODE (the part before .goatcounter.com).
+   2. To track another course, add its folder name to STATS_COURSES.
+   To remove the whole feature, delete this block. */
+(function(){
+  var STATS_CODE='YOUR-GOATCOUNTER-CODE';
+  var STATS_COURSES=['control-system-engineering'];
+  if(!STATS_CODE||STATS_CODE.indexOf('YOUR-')===0)return;
+  var m=location.pathname.match(/\/courses\/([^\/]+?)(\.html$|\/)/);
+  if(!m||STATS_COURSES.indexOf(m[1])<0)return;
+  var base='https://'+STATS_CODE+'.goatcounter.com';
+  var s=document.createElement('script');s.async=true;
+  s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter',base+'/count');
+  document.body.appendChild(s);
+  /* "Course visitors: N" in the footer, counted on the course's main page */
+  var foot=document.querySelector('footer .wrap');if(!foot||!window.fetch)return;
+  var main=location.pathname.slice(0,location.pathname.indexOf('/courses/'))+'/courses/'+m[1]+'.html';
+  fetch(base+'/counter/'+encodeURIComponent(main)+'.json').then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!d||!d.count)return;
+    var sp=document.createElement('span');sp.className='visits';sp.textContent=' · Course visitors: '+d.count;
+    foot.appendChild(sp);
+  }).catch(function(){});
+})();
