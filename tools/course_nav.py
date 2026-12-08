@@ -24,34 +24,35 @@ LAB = "courses/control-system-engineering-laboratory"
 
 MODULES = [
     ("Module 1", "System components and their representation", [
-        ("01-introduction.html", "Introduction to control systems"),
-        ("02-laplace-and-partial-fractions.html", "Laplace transform and partial fractions"),
-        ("03-electrical-systems.html", "Models of electrical systems"),
-        ("04-mechanical-systems.html", "Models of mechanical systems"),
-        ("05-block-diagrams.html", "Block diagram reduction"),
-        ("06-signal-flow-graphs.html", "Signal flow graphs and Mason's gain formula"),
+        ("01-introduction.html", "Introduction to control systems", "Open and closed loops, the parts of a feedback loop, and how control systems are classified"),
+        ("02-laplace-and-partial-fractions.html", "Laplace transform and partial fractions", "Laplace table and theorems, partial fractions for the three root cases, transfer functions from ODEs"),
+        ("03-electrical-systems.html", "Models of electrical systems", "RLC circuits to transfer functions by the impedance method and mesh analysis"),
+        ("04-mechanical-systems.html", "Models of mechanical systems", "Free-body diagrams, two-mass translational systems and force-voltage / force-current analogies"),
+        ("05-block-diagrams.html", "Block diagram reduction", "Signals, blocks and summing points; building a block diagram and the reduction rules"),
+        ("06-signal-flow-graphs.html", "Signal flow graphs and Mason's gain formula", "Forward paths, loops and non-touching loops; the transfer function in one step with Mason's formula"),
     ]),
     ("Module 2", "Time response analysis", [
-        ("07-first-order-response.html", "Test signals and first-order response"),
-        ("08-second-order-response.html", "Second-order response and specifications"),
-        ("09-steady-state-errors.html", "Steady-state errors and error constants"),
-        ("10-p-pi-pid-controllers.html", "P, PI and PID controllers"),
+        ("07-first-order-response.html", "Test signals and first-order response", "Transient vs steady state, the four test inputs, and time constant, rise and settling time"),
+        ("08-second-order-response.html", "Second-order response and specifications", "Natural frequency and damping ratio, pole locations, overshoot, peak and settling time"),
+        ("09-steady-state-errors.html", "Steady-state errors and error constants", "Final value theorem, system type and the error constants Kp, Kv and Ka"),
+        ("10-p-pi-pid-controllers.html", "P, PI and PID controllers", "Control modes, what each PID gain does, an op-amp PI controller and Ziegler-Nichols tuning"),
     ]),
     ("Module 3", "Stability analysis", [
-        ("11-routh-stability.html", "Stability and the Routh criterion"),
-        ("12-root-locus.html", "Root locus"),
-        ("13-bode-plots.html", "Frequency response and Bode plots"),
-        ("14-nyquist.html", "Nyquist stability criterion"),
-        ("15-compensation.html", "Lead, lag and lead-lag compensation"),
+        ("11-routh-stability.html", "Stability and the Routh criterion", "Stable, unstable and marginal systems; the Routh array, its special cases and the gain range for stability"),
+        ("12-root-locus.html", "Root locus", "How closed-loop poles move as K changes, the sketching rules, and choosing K for a damping ratio"),
+        ("13-bode-plots.html", "Frequency response and Bode plots", "Gain in dB and phase, asymptotic Bode sketches, and gain and phase margins"),
+        ("14-nyquist.html", "Nyquist stability criterion", "Principle of the argument, Nyquist plots and the criterion Z = N + P"),
+        ("15-compensation.html", "Lead, lag and lead-lag compensation", "Lead, lag and lead-lag networks and the Bode design procedure"),
     ]),
     ("Module 4", "State space analysis", [
-        ("16-state-space-models.html", "State variables and state models"),
-        ("17-state-equation-solution.html", "State diagrams and the state equation"),
-        ("18-controllability-observability.html", "Controllability and observability"),
-        ("19-nonlinear-systems.html", "Introduction to nonlinear systems"),
+        ("16-state-space-models.html", "State variables and state models", "State variables, state models from equations and circuits, and the link to transfer functions"),
+        ("17-state-equation-solution.html", "State diagrams and the state equation", "State diagrams, the state transition matrix and solving the state equation"),
+        ("18-controllability-observability.html", "Controllability and observability", "Kalman rank tests for controllability and observability, and why they matter for design"),
+        ("19-nonlinear-systems.html", "Introduction to nonlinear systems", "Common nonlinearities, behaviour only nonlinear systems show, and the phase plane"),
     ]),
 ]
-LESSONS = [(f, t) for _, _, ls in MODULES for f, t in ls]
+LESSONS = [(f, t) for _, _, ls in MODULES for f, t, _ in ls]
+# The third item of each lesson is the one-line summary shown under its title in the Course menu.
 
 # (page path from repo root, label, short description) for each menu
 SIMS = [
@@ -125,13 +126,23 @@ def build(page):
     mods, n = [], 0
     for code, name, ls in MODULES:
         lis = []
-        for f, t in ls:
+        for f, t, summ in ls:
             n += 1
             p = C + "/" + f
             on = ' aria-current="page" class="on"' if p == page else ""
-            lis.append(f'<li><a href="{rel(p, page)}"{on}><span class="n">{n}</span>{esc(t)}</a></li>')
+            lis.append(f'<li data-lesson="{n:02d}"><a href="{rel(p, page)}"{on}><span class="n">{n}</span>'
+                       f'<span class="cm-t">{esc(t)}<small>{esc(summ)}</small></span>'
+                       f'<span class="cm-tick" title="Reviewed" aria-label="Reviewed"></span></a></li>')
         mods.append(f'<div class="cm-mod"><div class="modname">{code} · {esc(name)}</div><ol>{"".join(lis)}</ol></div>')
-    lessons = group("Lessons", f'<div class="cm-mods">{"".join(mods)}</div>', "cm-lessons")
+    # Reading progress and filter: filled in by site.js from the browser's own storage (no server).
+    tools = ('<div class="cm-prog" hidden><span class="rv-count" aria-live="polite">0 / 19 reviewed</span>'
+             '<span class="rv-bar" aria-hidden="true"><i></i></span>'
+             '<span class="cm-filter" role="group" aria-label="Show lessons">'
+             '<button type="button" data-f="all" class="on">All</button>'
+             '<button type="button" data-f="done">Reviewed</button>'
+             '<button type="button" data-f="todo">Not reviewed</button></span></div>'
+             '<p class="cm-empty" hidden>No lessons match this filter yet.</p>')
+    lessons = group("Lessons", f'{tools}<div class="cm-mods">{"".join(mods)}</div>', "cm-lessons")
 
     side = [group("Simulations", "".join(link(t, l, d, page) for t, l, d in SIMS)),
             group("Lab and exam", link(FORMULAS, "Formula sheet", "All key formulas on one page", page)
@@ -169,6 +180,17 @@ PAGES = ([C + ".html"] + [C + "/" + f for f, _ in LESSONS] +
                                 "pid-applications.html", "julia-simulations.html", "julia-notebook.html")] +
          [LAB + ".html", LAB + "/experiments.html"])
 
+def review_box(page):
+    """The "Mark as reviewed" box placed before the previous / next links on each lesson page."""
+    i = [C + "/" + f for f, _ in LESSONS].index(page)
+    return ("<!-- REVIEW START (made by tools/course_nav.py) -->\n"
+            f'<div class="review card" data-lesson="{i + 1:02d}" hidden><div><b>Finished this lesson?</b>'
+            '<span class="rv-count">0 / 19 reviewed</span></div>'
+            '<button type="button" class="rv-btn" aria-pressed="false">Mark as reviewed</button></div>\n'
+            "<!-- REVIEW END -->")
+
+
+REVIEW = re.compile(r"<!-- REVIEW START.*?<!-- REVIEW END -->\n?", re.S)
 MARKED = re.compile(r"<!-- COURSE NAV START.*?<!-- COURSE NAV END -->", re.S)
 OLD = re.compile(r'<header class="nav">.*?</header>', re.S)
 
@@ -184,6 +206,14 @@ def main():
             out = OLD.sub(lambda m: new, src, count=1)
         else:
             sys.exit(f"no header found in {page}")
+        if page in [C + "/" + f for f, _ in LESSONS]:
+            box = review_box(page)
+            if REVIEW.search(out):
+                out = REVIEW.sub(lambda m: box + "\n", out, count=1)
+            else:
+                k = out.index('<nav class="prevnext">')
+                k = out.rindex("\n", 0, k) + 1
+                out = out[:k] + "    " + box + "\n" + out[k:]
         if out != src:
             open(fp, "w", encoding="utf-8").write(out)
             print("updated", page)
