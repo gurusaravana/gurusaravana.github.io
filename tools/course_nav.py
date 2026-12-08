@@ -83,7 +83,7 @@ ON_PAGE = {
     C + "/industrial-simulations.html": [("#tank", "Tank level"), ("#two-tank", "Two tanks"),
                                          ("#temperature", "Temperature"), ("#conveyor", "Conveyor"),
                                          ("#tuning", "PID tuning"), ("#references", "References")],
-    C + "/problem-labs.html": [("#second-order", "1 · Second-order response")],
+    C + "/problem-labs.html": [("#second-order", "1 · Second-order response"), ("#pid", "2 · PID control")],
     C + "/pid-applications.html": [("#ball-beam", "Ball and beam"), ("#maglev", "Magnetic levitation"),
                                    ("#cart-pendulum", "Pendulum on a cart"), ("#pid-notes", "The PID used here"),
                                    ("#references", "References")],
