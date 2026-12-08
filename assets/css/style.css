@@ -814,3 +814,15 @@ ul.lessons li a.rv-done .t::after,.lside li a.rv-done::after{content:"✓";margi
 @media (max-width:860px){.pl-grid{grid-template-columns:minmax(0,1fr)}.pl-fig{min-height:290px}}
 @media (max-width:520px){.plab{padding:12px}.pl-read{font-size:13.5px}.pl-read th,.pl-read td{padding:6px 6px}}
 @media (prefers-reduced-motion:no-preference){.pl-flash{animation:plf 1s ease-out}@keyframes plf{from{box-shadow:0 0 0 4px var(--accent)}to{box-shadow:0 0 0 0 transparent}}}
+
+/* ================= Wider home page (index.html has <body class="home">) =================
+   The home page uses more of the screen on wide monitors; course pages keep the 1040px column. */
+.home .wrap{max-width:1320px;padding:0 clamp(20px,3vw,40px)}
+.home .h-visual{width:min(440px,100%)}
+@media (min-width:1180px){
+ .home .rim-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ /* order with 3 columns: tune, mrac, path | exo (wide) | twin, cps, plc | iec (wide) */
+ .home .rim-grid>:nth-child(n+4){order:1}
+ .home .rim-grid>:nth-child(5){order:0}
+ .home .rim-wide canvas{height:300px}
+}
