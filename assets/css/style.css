@@ -811,6 +811,9 @@ ul.lessons li a.rv-done .t::after,.lside li a.rv-done::after{content:"✓";margi
 .pl-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .pl-scroll{overflow-x:auto}.pl-read td,.pl-read th{white-space:nowrap}.pl-read td:first-child,.pl-read th:first-child{white-space:normal}.pl-read td.m{color:var(--signal,#ec4899);font-weight:600}
 .plab button:focus-visible,.plab input:focus-visible,.pl-load:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.pl-chk{display:flex;align-items:center;gap:8px;font-size:14.5px;margin:4px 0 8px;min-height:40px;cursor:pointer}.pl-chk input{width:18px;height:18px;accent-color:var(--accent)}
+.pl-hr{border:0;border-top:1px solid var(--line);margin:4px 0 12px}
 @media (max-width:860px){.pl-grid{grid-template-columns:minmax(0,1fr)}.pl-fig{min-height:290px}}
 @media (max-width:520px){.plab{padding:12px}.pl-read{font-size:13.5px}.pl-read th,.pl-read td{padding:6px 6px}}
 @media (prefers-reduced-motion:no-preference){.pl-flash{animation:plf 1s ease-out}@keyframes plf{from{box-shadow:0 0 0 4px var(--accent)}to{box-shadow:0 0 0 0 transparent}}}
