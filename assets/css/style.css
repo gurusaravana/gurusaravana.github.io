@@ -827,3 +827,8 @@ ul.lessons li a.rv-done .t::after,.lside li a.rv-done::after{content:"✓";margi
 }
 /* home stats: keep the long labels (PUBLICATIONS, SUPERVISED) inside their boxes on tablets */
 @media (max-width:900px){.stats div{padding:12px 10px 10px}.stats b{font-size:22px}.stats small{letter-spacing:0;font-size:10px}}
+
+/* About this course: "A note to my students" card */
+.card.course-note{margin-bottom:24px;border-left:4px solid var(--accent);background:linear-gradient(135deg,var(--accent-soft),var(--surface) 60%)}
+.card.course-note p{max-width:78ch;line-height:1.65}
+.card.course-note p+p{margin-top:12px}
