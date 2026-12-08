@@ -695,6 +695,43 @@ nav.links .cm-group > a,.cm-group > a{display:flex;flex-direction:column;padding
  .cm-mods,.cm-side{grid-template-columns:1fr}
 }
 @media print{.cmenu,.cm-pager{display:none}}
+/* Course menu lesson summaries, reading progress and filter (site.js "reading progress") */
+.cm-mod li a .cm-t{flex:1;min-width:0}
+.cm-mod li a .cm-t small{display:block;margin-top:1px;color:var(--muted);font-size:12px;line-height:1.35}
+.cm-mod li a.on .cm-t small{color:rgba(255,255,255,.85)}
+.cm-tick{flex:none;width:16px;height:16px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line)}
+.rv-done .cm-tick{border-color:#16a34a;background:#16a34a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
+.cm-prog{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 8px 12px}
+.resume-btn[hidden],.start-count[hidden],.cm-prog[hidden],.cm-empty[hidden],.review[hidden],.cm-mod[hidden],.cm-mod li[hidden]{display:none}
+.rv-count{font:600 12.5px var(--mono);color:var(--ink);white-space:nowrap}
+.rv-bar{flex:1;min-width:70px;max-width:180px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.rv-bar i{display:block;height:100%;width:0;border-radius:inherit;background:#16a34a;transition:width .3s}
+.cm-filter{display:inline-flex;gap:4px;margin-left:auto}
+.cm-filter button,.rv-reset{font-family:inherit;font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.cm-filter button:hover,.rv-reset:hover{border-color:var(--accent);color:var(--accent)}
+.cm-filter button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-skin="glass"] .cm-filter button.on{background:linear-gradient(135deg,#4f46e5,#db2777);border-color:transparent}
+.cm-empty{margin:4px 8px;color:var(--muted);font-size:13.5px}
+/* course home: start button, progress line and ticks in the lesson list */
+.start-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:20px}
+.start-btn{font-weight:600;padding:11px 20px}
+[data-skin="glass"] .start-btn{background:linear-gradient(135deg,#4f46e5,#db2777)}
+.btnlink.ghost{background:transparent;color:inherit;border:1px solid currentColor;padding:10px 18px}
+.course-band .btnlink.ghost{color:var(--ink)}
+.course-band .start-count{color:var(--band-muted)}
+.home-prog{margin:-8px 0 20px}.home-prog .note{flex-basis:100%;order:3;margin:0;font-size:13px}
+.home-prog .rv-bar{max-width:260px}.home-prog .rv-reset{margin-left:auto}
+.rv-reset.arm{border-color:#dc2626;color:#dc2626}
+ul.lessons li a.rv-done .t::after,.lside li a.rv-done::after{content:"✓";margin-left:8px;color:#16a34a;font-weight:700}
+.lside li.on a.rv-done::after{color:#fff}
+.lside li a.rv-done::after{margin-left:auto;padding-left:6px}
+/* lesson page: "Mark as reviewed" box */
+.review{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:28px 0 8px;padding:16px 20px}
+.review b{display:block;font-size:15px}.review .rv-count{font-weight:500;color:var(--muted)}
+.rv-btn{font-family:inherit;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+.review.rv-done .rv-btn{background:transparent;color:#16a34a;border-color:#16a34a}
+@media (max-width:640px){.cm-filter{margin-left:0}.review{padding:14px 16px}.rv-btn{width:100%}}
+@media print{.cm-prog,.review,.start-cta{display:none}}
 
 /* ================= Home page hero + "Research in motion" (index.html, assets/js/home-demos.js) ================= */
 .hero2{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;padding:56px 0 30px;position:relative;z-index:1}
