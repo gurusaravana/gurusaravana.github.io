@@ -46,7 +46,7 @@
     var m = o.masses, R0 = o.radius;
     r.links = [
       { m: m[0], com: [-a1 / 2, 0.30 * d1, 0], ax: 1, len: d1 * 0.6, rad: R0 * 1.6 },
-      { m: m[1], com: [-a2 / 2, 0, R0 * 0.3], ax: 0, len: a2, rad: R0 * 1.1 },
+      { m: m[1], com: [-a2 / 2, 0, 0], ax: 0, len: a2, rad: R0 * 1.1 },
       { m: m[2], com: [0, 0, 0.30 * d4], ax: 2, len: d4 * 0.8, rad: R0 * 0.9 },
       { m: m[3], com: [0, -0.12 * d4, 0], ax: 1, len: 0.3 * d4, rad: R0 * 0.7 },
       { m: m[4], com: [0, 0, 0.25 * d6], ax: 2, len: d6, rad: R0 * 0.6 },

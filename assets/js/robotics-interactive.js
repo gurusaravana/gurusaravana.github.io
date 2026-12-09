@@ -398,7 +398,7 @@
       if (!S.target) copyPoseToTarget();
       var b = closestSol(C.ik(r, S.target.R, S.target.p, S.q), S.q); if (!b) return null; q = b.q;
     } else if (v === 'zero') q = Z6();
-    else if (v === 'reach') q = [0, 70 * D, -70 * D, 0, 0, 0].map(function (x, i) { return clampJ(r, i, x); });
+    else if (v === 'reach') q = [0, 70 * D, -70 * D, 0, 30 * D, 0].map(function (x, i) { return clampJ(r, i, x); });
     else if (v === 'side') q = [90 * D, 30 * D, -30 * D, 0, 60 * D, 0].map(function (x, i) { return clampJ(r, i, x); });
     else if (v === 'up') q = [0, -20 * D, -60 * D, 0, 30 * D, 0].map(function (x, i) { return clampJ(r, i, x); });
     return q;
