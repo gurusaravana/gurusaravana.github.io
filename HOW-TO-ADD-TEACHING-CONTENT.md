@@ -512,3 +512,24 @@ The course pages of Control System Engineering (course page and every lesson pag
 - **Another course:** add its name to `STATS_COURSES`, for example
   `['control-system-engineering','control-system-engineering-laboratory']`.
 - **Remove it:** delete the whole `VISITOR STATS` block.
+
+## 28. Robotics Interactive (industrial robot arm simulator)
+
+`courses/robotics-interactive.html` is a separate item in the Teaching section of the home page (under **Robotics Interactive**, between Current courses and Past courses). It is a 3D simulator of three six-axis arms, one of each class: KUKA KR 16-2, ABB IRB 120 and FANUC LR Mate 200iD. It has five tabs:
+
+- **Forward kinematics**: joint sliders, presets (zero, ready, random and the three singular poses), the live DH table, $A_i$ and $T_{0i}$, and the flange pose in KUKA (X Y Z A B C), ABB (x y z and quaternion) and FANUC (X Y Z W P R) style.
+- **Inverse kinematics**: a target pose, all eight closed-form solutions with a "Go" button, "follow the target live", and a numerical damped least-squares solver.
+- **Jacobian**: the 6 × 6 geometric Jacobian, det J, manipulability, singular values, how close each of the three singularities is, a sweep plot, and the velocity ellipsoid in the 3D view.
+- **Dynamics & control**: recursive Newton–Euler dynamics, PD, PD + gravity compensation and computed-torque control with one ωn and ζ, payload and "payload the controller assumes" sliders, joint or straight-line moves, a push button, and plots of error, torque and reference vs actual.
+- **Robot data**: the numbers used for the selected arm.
+
+Where the code is:
+
+- `assets/js/robotics-core.js`: the robot data (the `ROBOTS` list) and all the maths. To change a link length, a joint range, a mass or a torque limit, edit that robot's entry. Every value is an approximate teaching value; the page says so.
+- `assets/js/robotics-interactive.js`: the 3D view, panels, simulation loop and plots.
+- `assets/vendor/three/three.min.js`: three.js (MIT licence) stored on the site, so the page needs no internet once loaded.
+
+The exercises are near the end of the page in `<ol class="exlist">`, in the same style as the lessons (answer inside `<div class="sol">`). Exercise 4 quotes numbers from the simulator (gravity torque about 25.5 N·m, error about 10 to 11°); if you change the ABB robot's data, run it again and update them.
+
+The arms are drawn as plain cylinders and carry no vendor logos or artwork. The vendor names say only which real robot each model's numbers resemble.
+

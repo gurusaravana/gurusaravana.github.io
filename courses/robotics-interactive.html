@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robotics Interactive · Kinematics and dynamics of industrial arms</title>
+<meta name="description" content="Browser simulator for six-axis industrial robot arms of the KUKA, ABB and FANUC classes: DH frames, forward and inverse kinematics, Jacobian and singularities, Newton-Euler dynamics and joint-space control.">
+<link rel="icon" href="../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code']})"></script>
+</head>
+<body>
+<!--
+  ROBOTICS INTERACTIVE (Teaching section, separate from the course pages)
+  * The simulator is the <div id="ri-app"> block. Its maths is in assets/js/robotics-core.js
+    (robot data, kinematics, Jacobian, Newton-Euler dynamics) and the drawing and panels are in
+    assets/js/robotics-interactive.js. The 3D view uses assets/vendor/three/three.min.js (offline).
+  * To change a robot's numbers (link lengths, joint ranges, masses), edit the ROBOTS list in
+    robotics-core.js. All values are approximate teaching values.
+  * The exercises are the <li> items in <ol class="exlist">; answers go in <div class="sol">.
+  Full guide: HOW-TO-ADD-TEACHING-CONTENT.md, section 28.
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">Saravanakumar G</a>
+  <nav class="links"><a href="../index.html">Home</a><a href="../index.html#teaching">Teaching</a><a href="#simulator">Simulator</a><a href="#guide">Theory</a><a href="#exercises">Exercises</a><a href="#models">Models</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="../index.html#teaching">← Teaching</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Teaching · Robotics Interactive</div>
+    <h1>Kinematics and dynamics of industrial robot arms</h1>
+    <p>A simulator that runs in your browser for three six-axis industrial arms, one each of the KUKA, ABB and FANUC classes. Move the joints and watch the Denavit–Hartenberg frames, solve inverse kinematics, find the singularities, and drive the arm with real rigid-body dynamics and three joint controllers.</p>
+  </div>
+</div></div>
+
+<main class="wrap ri-page">
+  <section id="simulator" class="ri-sec">
+    <div id="ri-app" class="ri-app">
+      <div class="ri-view">
+        <div class="ri-bar-top">
+          <label class="ri-pick">Robot <select id="ri-robot" aria-label="Robot model"></select></label>
+          <span class="ri-toggles">
+            <label><input type="checkbox" data-show="frames"> Frames</label>
+            <label><input type="checkbox" data-show="labels"> Labels</label>
+            <label><input type="checkbox" data-show="ellipsoid"> Velocity ellipsoid</label>
+            <label><input type="checkbox" data-show="trail"> TCP path</label>
+          </span>
+        </div>
+        <div class="ri-canvas"></div>
+        <div class="ri-bar-bot">
+          <span id="ri-tcp" class="ri-mono"></span>
+          <span id="ri-sing" class="ri-singbadge" hidden></span>
+          <span class="ri-help">Drag to orbit · Shift-drag or right-drag to pan · wheel to zoom</span>
+          <button type="button" id="ri-clear-trail">Clear path</button>
+          <button type="button" id="ri-reset-view">Reset view</button>
+        </div>
+        <div id="ri-note" class="ri-note" hidden></div>
+      </div>
+
+      <div class="ri-panel">
+        <div class="ri-tabs" role="tablist">
+          <button type="button" data-tab="fk" class="on" role="tab" aria-selected="true">Forward kinematics</button>
+          <button type="button" data-tab="ik" role="tab">Inverse kinematics</button>
+          <button type="button" data-tab="jac" role="tab">Jacobian</button>
+          <button type="button" data-tab="dyn" role="tab">Dynamics &amp; control</button>
+          <button type="button" data-tab="info" role="tab">Robot data</button>
+        </div>
+
+        <!-- Forward kinematics -->
+        <div class="ri-pane" data-pane="fk">
+          <div id="ri-sliders" class="ri-sliders"></div>
+          <div class="ri-btns">
+            <button type="button" data-preset="zero">Zero pose</button>
+            <button type="button" data-preset="ready">Ready pose</button>
+            <button type="button" data-preset="random">Random pose</button>
+            <button type="button" data-preset="wrist">Wrist singularity</button>
+            <button type="button" data-preset="elbow">Elbow singularity</button>
+            <button type="button" data-preset="shoulder">Shoulder singularity</button>
+          </div>
+          <h4>DH parameters (standard convention)</h4>
+          <div class="ri-scroll"><table class="ri-tab" id="ri-dh"></table></div>
+          <p class="ri-small">$A_i = R_z(\theta_i)\,T_z(d_i)\,T_x(a_i)\,R_x(\alpha_i)$ and $T_{0i} = A_1 A_2 \cdots A_i$. Positions are in mm.</p>
+          <div class="ri-two">
+            <div><h4>$A_{i}$ for link <select id="ri-fk-i" aria-label="Link number"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option></select> <small>(frame {<span id="ri-Ai-h"></span>} → {<span id="ri-Ai-h2"></span>})</small></h4><div id="ri-Ai"></div></div>
+            <div><h4>$T_{0i}$, frame {0} → {<span id="ri-T0i-h"></span>}</h4><div id="ri-T0i"></div><small class="ri-small">frame {<span id="ri-T0i-h2"></span>} in base coordinates</small></div>
+          </div>
+          <h4>Flange pose, written three ways</h4>
+          <div id="ri-pose" class="ri-poses"></div>
+          <p class="ri-small">The three teach pendants show the same orientation in different forms. The highlighted one is the style of the selected robot. Here the base frame is on the floor under axis 1 and the tool frame is the flange; each vendor's own base and tool frames differ from these by fixed offsets.</p>
+        </div>
+
+        <!-- Inverse kinematics -->
+        <div class="ri-pane" data-pane="ik" hidden>
+          <p class="ri-small">Set a target pose for the flange (the orange frame in the view). The closed-form solution splits the problem at the wrist centre: the first three joints place the wrist centre, the last three set the orientation.</p>
+          <div class="ri-target">
+            <label>X (mm)<input type="number" id="ri-t-x"><input type="range" id="ri-tr-0"></label>
+            <label>Y (mm)<input type="number" id="ri-t-y"><input type="range" id="ri-tr-1"></label>
+            <label>Z (mm)<input type="number" id="ri-t-z"><input type="range" id="ri-tr-2"></label>
+            <label>Roll (°)<input type="number" id="ri-t-roll"><input type="range" id="ri-tr-3"></label>
+            <label>Pitch (°)<input type="number" id="ri-t-pitch"><input type="range" id="ri-tr-4"></label>
+            <label>Yaw (°)<input type="number" id="ri-t-yaw"><input type="range" id="ri-tr-5"></label>
+          </div>
+          <div class="ri-btns">
+            <button type="button" id="ri-copy-pose">Use the current flange pose</button>
+            <label class="ri-check"><input type="checkbox" id="ri-follow"> Follow the target live (nearest solution)</label>
+          </div>
+          <h4>Closed-form solutions</h4>
+          <p id="ri-ik-sum" class="ri-small"></p>
+          <div class="ri-scroll"><table class="ri-tab ri-sols"><thead><tr><th>#</th><th>shoulder<br>elbow<br>wrist</th><th>q1</th><th>q2</th><th>q3</th><th>q4</th><th>q5</th><th>q6</th><th></th></tr></thead><tbody id="ri-sols"></tbody></table></div>
+          <h4>Numerical solution (damped least squares)</h4>
+          <p class="ri-small">Starts from the present joint angles and repeats $\Delta q = J^{T}(JJ^{T} + \lambda^{2}I)^{-1}e$ until the pose error $e$ is tiny. It finds only one solution, the one nearest the start.</p>
+          <div class="ri-btns"><label class="ri-check">λ = <span id="ri-lambda-v">0.05</span> <input type="range" id="ri-lambda" min="0.001" max="0.5" step="0.001" value="0.05"></label><button type="button" id="ri-dls">Solve numerically</button><button type="button" id="ri-dls-go" hidden>Go</button></div>
+          <p id="ri-dls-out" class="ri-small"></p>
+        </div>
+
+        <!-- Jacobian -->
+        <div class="ri-pane" data-pane="jac" hidden>
+          <p class="ri-small">Geometric Jacobian of the flange in the base frame: $\begin{bmatrix} v \\ \omega \end{bmatrix} = J(q)\,\dot q$, with column $i$ equal to $\begin{bmatrix} z_{i-1}\times(p_6 - p_{i-1}) \\ z_{i-1}\end{bmatrix}$. Linear rows in m/rad.</p>
+          <div class="ri-scroll"><table class="ri-tab ri-J" id="ri-J"></table></div>
+          <div class="ri-kv">
+            <div><span>det J</span><b id="ri-jdet"></b></div>
+            <div><span>Manipulability w = |det J|</span><b id="ri-jw"></b></div>
+            <div><span>Translational $w_v = \sqrt{\det J_v J_v^{T}}$</span><b id="ri-jwv"></b></div>
+            <div><span>Condition number σ<sub>max</sub>/σ<sub>min</sub></span><b id="ri-jcond"></b></div>
+            <div class="wide"><span>Singular values σ</span><b id="ri-jsv"></b></div>
+          </div>
+          <h4>Distance from the three singularities</h4>
+          <div class="ri-sg" id="ri-sg-wrist"><span>Wrist</span><b><i></i></b><em></em><small>axes 4 and 6 in line (θ5 = 0)</small></div>
+          <div class="ri-sg" id="ri-sg-elbow"><span>Elbow</span><b><i></i></b><em></em><small>forearm in line with the upper arm</small></div>
+          <div class="ri-sg" id="ri-sg-shoulder"><span>Shoulder</span><b><i></i></b><em></em><small>wrist centre on axis 1</small></div>
+          <h4>Sweep one joint</h4>
+          <div class="ri-btns"><label class="ri-check">Joint <select id="ri-sweep-j"><option value="0">q1</option><option value="1">q2</option><option value="2">q3</option><option value="3">q4</option><option value="4" selected>q5</option><option value="5">q6</option></select></label><button type="button" id="ri-sweep">Plot |det J| across its range</button></div>
+          <canvas id="ri-sweep-plot" class="ri-plot"></canvas>
+          <p class="ri-small">Turn on <b>Velocity ellipsoid</b> above the view: it shows how fast the flange can move in each direction for unit joint speeds. Near a singularity it flattens into a disc.</p>
+        </div>
+
+        <!-- Dynamics and control -->
+        <div class="ri-pane" data-pane="dyn" hidden>
+          <div class="ri-form">
+            <label>Controller
+              <select id="ri-ctrl">
+                <option value="pd">PD (independent joints)</option>
+                <option value="pdg" selected>PD + gravity compensation</option>
+                <option value="ct">Computed torque (inverse dynamics)</option>
+                <option value="off">Motors off (brakes released)</option>
+              </select></label>
+            <label>Closed-loop ω<sub>n</sub> = <span id="ri-wn-v">10</span> rad/s<input type="range" id="ri-wn" min="2" max="40" step="1" value="10"></label>
+            <label>Damping ratio ζ = <span id="ri-zeta-v">1</span><input type="range" id="ri-zeta" min="0.1" max="2" step="0.05" value="1"></label>
+            <label>Actual payload = <span id="ri-pl-v">0</span> kg<input type="range" id="ri-pl" min="0" max="24" step="0.5" value="0"></label>
+            <label>Payload the controller assumes = <span id="ri-plhat-v">0</span> kg<input type="range" id="ri-plhat" min="0" max="24" step="0.5" value="0"></label>
+            <label>Move to
+              <select id="ri-goal">
+                <option value="ik">IK target (Inverse kinematics tab)</option>
+                <option value="reach" selected>Arm stretched forward</option>
+                <option value="side">Side pose (q1 = 90°)</option>
+                <option value="up">Arm raised</option>
+                <option value="zero">Zero pose</option>
+              </select></label>
+            <label>Path
+              <select id="ri-path"><option value="joint">Joint space (quintic)</option><option value="linear">Straight line (Cartesian)</option></select></label>
+            <label>Move time T = <span id="ri-T-v">2</span> s<input type="range" id="ri-T" min="0.4" max="6" step="0.1" value="2"></label>
+            <label>Speed<select id="ri-speed"><option value="1" selected>Real time</option><option value="0.25">¼ speed</option><option value="0.1">1/10 speed</option></select></label>
+            <label class="ri-check"><input type="checkbox" id="ri-sat" checked> Limit motor torque</label>
+          </div>
+          <div class="ri-btns">
+            <button type="button" id="ri-run" class="pri">Run move</button>
+            <button type="button" id="ri-hold">Hold here</button>
+            <button type="button" id="ri-kick">Push (torque pulse on 2 and 3)</button>
+            <button type="button" id="ri-stop">Stop</button>
+            <span id="ri-dyn-status" class="ri-small"></span>
+          </div>
+          <div class="ri-plots">
+            <div><h4>Tracking error $e_i = q_{r,i} - q_i$</h4><canvas id="ri-p-e" class="ri-plot"></canvas></div>
+            <div><h4>Joint torques</h4><canvas id="ri-p-tau" class="ri-plot"></canvas></div>
+            <div><h4>Reference and actual, joint <select id="ri-plot-j"><option value="0">1</option><option value="1" selected>2</option><option value="2">3</option><option value="3">4</option><option value="4">5</option><option value="5">6</option></select></h4><canvas id="ri-p-q" class="ri-plot"></canvas></div>
+            <div><h4>Summary</h4><div class="ri-scroll"><table class="ri-tab" id="ri-dyn-tab"></table></div></div>
+          </div>
+          <div class="ri-two">
+            <div><h4>Gravity torque $g(q)$ at this pose</h4><div id="ri-grav"></div><p class="ri-small">Bar length is a share of the approximate motor torque limit.</p></div>
+            <div><h4>Inertia matrix $M(q)$ (kg·m²)</h4><div id="ri-M" class="ri-scroll"></div><p class="ri-small">Includes the reflected motor inertia on the diagonal.</p></div>
+          </div>
+        </div>
+
+        <!-- Robot data -->
+        <div class="ri-pane" data-pane="info" hidden>
+          <div id="ri-info"></div>
+          <p class="ri-small">All numbers are <b>approximate teaching values</b>: link lengths and ranges from public datasheets and papers, masses and inertias estimated. The arms are drawn as plain cylinders, not as the real products. Do not use these values to program or size a real robot.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ri-notes-wrap">
+  <section id="guide" class="ri-sec">
+    <h2>What the simulator computes</h2>
+    <div class="grid2 even notes">
+      <div>
+        <h3>Forward kinematics</h3>
+        <p>Each link has four Denavit–Hartenberg numbers: the link length $a_i$, the twist $\alpha_i$, the offset $d_i$ and the joint angle $\theta_i$. The homogeneous transform from frame $\{i-1\}$ to frame $\{i\}$ is</p>
+        <p>$$A_i = \begin{bmatrix} c\theta_i & -s\theta_i c\alpha_i & s\theta_i s\alpha_i & a_i c\theta_i \\ s\theta_i & c\theta_i c\alpha_i & -c\theta_i s\alpha_i & a_i s\theta_i \\ 0 & s\alpha_i & c\alpha_i & d_i \\ 0&0&0&1 \end{bmatrix},\qquad T_{06} = A_1A_2\cdots A_6 .$$</p>
+        <p>All three arms share one layout: a shoulder offset $a_1$, upper arm $a_2$, a small elbow offset $a_3$, forearm $d_4$ to the wrist centre, and a spherical wrist ($\alpha = -90^\circ, 0, -90^\circ, 90^\circ, -90^\circ, 0$). Only the numbers change, which is why one page can cover all three vendors.</p>
+        <h3>Inverse kinematics</h3>
+        <p>Because the last three axes meet at the wrist centre, the problem splits in two. The wrist centre is $p_c = p - d_6\,z_6$. Then $\theta_1 = \operatorname{atan2}(p_{c,y}, p_{c,x})$ (or that plus $180^\circ$), and $\theta_2, \theta_3$ come from a two-link planar arm with the law of cosines. Finally $R_{36} = R_{03}^{T} R$ gives $\theta_4, \theta_5, \theta_6$. Two shoulder choices × two elbow choices × two wrist choices give up to <b>eight solutions</b>.</p>
+        <h3>Jacobian and singularities</h3>
+        <p>$\dot x = J(q)\dot q$. Where $\det J = 0$ the arm loses a direction of motion and the joint speeds needed for a straight-line move grow without bound. For this layout there are three kinds: <b>wrist</b> ($\theta_5 = 0$, axes 4 and 6 line up), <b>elbow</b> (arm fully stretched or folded) and <b>shoulder</b> (wrist centre on axis 1). Yoshikawa's manipulability $w = \sqrt{\det JJ^{T}}$ measures how far you are from them.</p>
+      </div>
+      <div>
+        <h3>Dynamics</h3>
+        <p>The equation of motion is</p>
+        <p>$$M(q)\ddot q + C(q,\dot q)\dot q + g(q) + B\dot q = \tau .$$</p>
+        <p>The simulator never forms $C$ by hand. It uses the recursive Newton–Euler algorithm: a forward pass carries velocities and accelerations from the base to the flange, and a backward pass carries forces and moments back to the base. One pass gives $\tau$ for given $q, \dot q, \ddot q$. Six passes with unit accelerations give the columns of $M(q)$, so $\ddot q = M^{-1}(\tau - h)$ can be integrated (fourth-order Runge–Kutta, 1 ms step, controller at 1 kHz).</p>
+        <h3>The three controllers</h3>
+        <p>All use the same closed-loop natural frequency $\omega_n$ and damping ratio $\zeta$, so you can compare them fairly. With $e = q_r - q$:</p>
+        <ul>
+          <li><b>PD</b>: $\tau_i = \hat m_{ii}(\omega_n^2 e_i + 2\zeta\omega_n \dot e_i)$, with $\hat m_{ii}$ the diagonal of $M$ at the goal. Gravity is fought only by the error, so a steady error of about $g_i/K_{p,i}$ remains.</li>
+          <li><b>PD + gravity compensation</b>: the same plus $\hat g(q)$. The steady error vanishes if the model is right.</li>
+          <li><b>Computed torque</b>: $\tau = \hat M(q)\,(\ddot q_r + 2\zeta\omega_n\dot e + \omega_n^2 e) + \hat h(q,\dot q)$. With a perfect model every joint behaves like $\ddot e + 2\zeta\omega_n\dot e + \omega_n^2 e = 0$, independent of the pose.</li>
+        </ul>
+        <p>The two payload sliders let the model be wrong: set an actual payload but tell the controller 0 kg, and see which controller suffers most.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="exercises" class="ri-sec">
+    <h2>Exercises</h2>
+    <p class="note">Work each one on paper first, then check it in the simulator.</p>
+    <ol class="exlist">
+      <li><div class="q"><b>DH by hand.</b> For the ABB IRB 120 class arm ($d_1 = 290$, $a_2 = 270$, $a_3 = 70$, $d_4 = 302$, $d_6 = 72$ mm) find the flange position at the zero pose without multiplying any matrices. Repeat for the KUKA KR 16 class arm ($a_1 = 260$, $d_1 = 675$, $a_2 = 680$, $a_3 = -35$, $d_4 = 670$, $d_6 = 115$ mm).</div>
+        <details><summary>Answer</summary><div class="sol">At the zero pose the upper arm is vertical and the forearm and flange point along $x_0$. ABB: $x = d_4 + d_6 = 374$ mm, $z = d_1 + a_2 + a_3 = 630$ mm. KUKA: $x = a_1 + d_4 + d_6 = 1045$ mm, $z = d_1 + a_2 + a_3 = 1320$ mm. Both have $y = 0$. Compare with the TCP readout under the view.</div></details></li>
+      <li><div class="q"><b>Eight answers.</b> Pick the FANUC LR Mate class arm, press <i>Random pose</i>, then open <i>Inverse kinematics</i> and press <i>Use the current flange pose</i>. How many solutions are listed, how many lie inside the joint ranges, and which one is the pose you started from? Click <i>Go</i> on two others and describe how the arm differs.</div>
+        <details><summary>Answer</summary><div class="sol">Up to eight (2 shoulder × 2 elbow × 2 wrist). Usually several fall outside the joint ranges, most often the "back" ones that reach over the robot's own shoulder. The starting pose is always among them; the others reach the same flange pose with the elbow flipped, the wrist flipped ($q_4 \pm 180^\circ$, $q_5 \to -q_5$, $q_6 \pm 180^\circ$), or the whole arm turned round to reach over its back.</div></details></li>
+      <li><div class="q"><b>Wrist singularity.</b> Press <i>Wrist singularity</i>. What is $\det J$? Which two columns of $J$ are equal, and why? Now try to move the flange in a straight line through that pose in the Dynamics tab.</div>
+        <details><summary>Answer</summary><div class="sol">$\det J = 0$ (up to rounding) because with $\theta_5 = 0$ the axes $z_3$ and $z_5$ are the same line through the wrist centre, so columns 4 and 6 are identical. Turning joint 4 one way and joint 6 the other does nothing to the flange, and one rotation direction is lost. On a straight line passing near this pose the simulator warns that joints 4 and 6 would need far more than their rated speed.</div></details></li>
+      <li><div class="q"><b>Gravity and PD.</b> Choose the ABB arm, controller <i>PD</i>, $\omega_n = 10$ rad/s, $\zeta = 1$, goal <i>Arm stretched forward</i>, and run. Read the final error of joint 2 from the summary table. Estimate it first with $e_{ss} \approx g_2(q)/K_{p,2}$, where $K_{p,2} = \hat m_{22}\,\omega_n^2$ and $g_2$ is read from the gravity bars at the goal pose. Then switch to <i>PD + gravity compensation</i>.</div>
+        <details><summary>Answer</summary><div class="sol">At the stretched pose ($q_2 = 70^\circ$, $q_3 = -70^\circ$) the gravity torque on joint 2 is about 25.5 N·m and $\hat m_{22} \approx 1.44$ kg·m² (motor inertia included), so $K_{p,2} \approx 144$ N·m/rad and $e_{ss} \approx 25.5/144 \approx 0.18$ rad, about 10°. The simulator gives about 11° (the summary shows −11°: the arm sags past the target, and joint 3 sags too, which adds a little more gravity torque). Doubling $\omega_n$ cuts the error by four. With gravity compensation the final error goes to practically zero.</div></details></li>
+      <li><div class="q"><b>Wrong payload.</b> KUKA arm, actual payload 16 kg, payload the controller assumes 0 kg. Run the same move with PD + gravity and with computed torque. Which one keeps a steady error and why? What happens when you raise $\omega_n$?</div>
+        <details><summary>Answer</summary><div class="sol">Both leave a steady error, because both cancel only the gravity they know about: the missing payload torque on joints 2 and 3 is held only by the proportional term, so $e_{ss} \approx \Delta g_i/K_{p,i}$. Computed torque also misjudges the inertia, so its transient no longer looks like the ideal second-order response. A larger $\omega_n$ shrinks the error as $1/\omega_n^2$ until the torque limit is reached. Integral action, or a payload estimate, removes it.</div></details></li>
+      <li><div class="q"><b>Motors off.</b> Pick <i>Motors off</i> and press <i>Hold here</i> from the zero pose. Which joints move and which do not? Explain using $g(q)$.</div>
+        <details><summary>Answer</summary><div class="sol">Joints 2 and 3 (and slightly 5) fall, because their axes are horizontal and $g_2, g_3 \neq 0$. Joint 1 is vertical, so gravity has no moment about it: $g_1 = 0$ in every pose. The arm stops at the end stops.</div></details></li>
+    </ol>
+  </section>
+
+  <section id="models" class="ri-sec">
+    <h2>About the models</h2>
+    <div class="notes">
+      <ul>
+        <li><b>KUKA KR 16-2 class</b>: $a_1 = 260$, $d_1 = 675$, $a_2 = 680$, $a_3 = -35$, $d_4 = 670$, $d_6 = 115$ mm, reach 1611 mm, payload 16 kg, mass 235 kg.</li>
+        <li><b>ABB IRB 120 class</b>: $d_1 = 290$, $a_2 = 270$, $a_3 = 70$, $d_4 = 302$, $d_6 = 72$ mm, reach 580 mm, payload 3 kg, mass 25 kg. Axis ranges from the datasheet: ±165°, ±110°, −110°/+70°, ±160°, ±120°, ±400°.</li>
+        <li><b>FANUC LR Mate 200iD class</b>: $a_1 = 50$, $d_1 = 330$, $a_2 = 330$, $a_3 = 35$, $d_4 = 335$, $d_6 = 80$ mm, reach 717 mm, payload 7 kg, mass 25 kg.</li>
+      </ul>
+      <p class="note">Link lengths, ranges, speeds, reach, payload and mass come from public datasheets and published DH tables. Link masses (other than the IRB 120 class), inertias, motor inertias, friction and torque limits are estimates for teaching. Each vendor uses its own zero position and sign for some axes (see the Robot data tab), so the joint angles here can differ from a teach pendant. KUKA, ABB and FANUC are trademarks of their owners; this page is not connected with them and shows generic arms, not their products.</p>
+      <h3>References</h3>
+      <ol class="refs">
+        <li>Craig, J. J. (2018). <i>Introduction to Robotics: Mechanics and Control</i>, 4th ed. Pearson.</li>
+        <li>Spong, M. W., Hutchinson, S. and Vidyasagar, M. (2020). <i>Robot Modeling and Control</i>, 2nd ed. Wiley.</li>
+        <li>Siciliano, B., Sciavicco, L., Villani, L. and Oriolo, G. (2009). <i>Robotics: Modelling, Planning and Control</i>. Springer.</li>
+        <li>Corke, P. (2017). <i>Robotics, Vision and Control</i>, 2nd ed. Springer.</li>
+        <li>Luh, J. Y. S., Walker, M. W. and Paul, R. P. C. (1980). On-line computational scheme for mechanical manipulators. <i>Journal of Dynamic Systems, Measurement, and Control</i>, 102(2), 69–76.</li>
+        <li>Yoshikawa, T. (1985). Manipulability of robotic mechanisms. <i>The International Journal of Robotics Research</i>, 4(2), 3–9.</li>
+        <li>ABB Robotics, IRB 120 datasheet; FANUC, LR Mate 200iD datasheet; KUKA, KR 16-2 specification (public documents).</li>
+      </ol>
+      <p class="note">The 3D view uses three.js (MIT licence), stored on this site so the page also works without internet.</p>
+    </div>
+  </section>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../index.html">Home</a> · <a href="../index.html#teaching">Teaching</a></div></footer>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/vendor/three/three.min.js"></script>
+<script src="../assets/js/robotics-core.js"></script>
+<script src="../assets/js/robotics-interactive.js"></script>
+</body>
+</html>
