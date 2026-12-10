@@ -36,18 +36,31 @@ q.oninput=run;btns.forEach(function(b){b.onclick=function(){btns.forEach(functio
   if(m){q.value=decodeURIComponent(m[1].replace(/\+/g,' '));q.oninput()}
 })();
 
-/* Teaching page: filter the course catalogue (All / with lessons / UG / PG / now teaching) */
+/* Teaching page: subject tabs (made from each <div class="spane">) and the level filter.
+   teaching.html#process opens that subject. Without JavaScript every subject is shown. */
 (function(){
-  var bar=document.querySelector('.cat-bar');if(!bar)return;
-  var btns=bar.querySelectorAll('button');
-  function run(f){var any=false;
-    document.querySelectorAll('.subject').forEach(function(g){var n=0;
-      g.querySelectorAll('li[data-level]').forEach(function(li){
-        var ok=f==='all'||(f==='rich'&&li.dataset.rich==='1')||(f==='now'&&li.dataset.now==='1')||li.dataset.level.split(' ').indexOf(f)>-1;
-        li.hidden=!ok;if(ok)n++});
-      g.hidden=!n;if(n)any=true});
-    document.getElementById('cat-none').style.display=any?'none':'block'}
-  btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});run(b.dataset.f)})});
+  var list=document.querySelector('.stab-list');if(!list)return;
+  var panes=[].slice.call(document.querySelectorAll('.spane')),btns=document.querySelectorAll('.cat-bar button'),f='all',cur=panes[0].id,tabs={};
+  document.querySelector('.stabs').classList.add('js');
+  panes.forEach(function(p){
+    var t=document.createElement('button');t.type='button';t.setAttribute('role','tab');t.id='tab-'+p.id;t.setAttribute('aria-controls',p.id);
+    t.innerHTML='<span>'+p.querySelector('h3').textContent+'</span><span class="n"></span>';
+    t.addEventListener('click',function(){show(p.id,true)});
+    t.addEventListener('keydown',function(e){var k=panes.indexOf(p)+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0);
+      if(k!==panes.indexOf(p)&&panes[k]){e.preventDefault();show(panes[k].id,true);tabs[panes[k].id].focus()}});
+    p.setAttribute('aria-labelledby',t.id);list.appendChild(t);tabs[p.id]=t});
+  function ok(c){return f==='all'||(f==='rich'&&c.dataset.rich==='1')||c.dataset.level.split(' ').indexOf(f)>-1}
+  function show(id,push){cur=id;
+    panes.forEach(function(p){var on=p.id===id;p.hidden=!on;tabs[p.id].setAttribute('aria-selected',on);tabs[p.id].tabIndex=on?0:-1;tabs[p.id].classList.toggle('on',on)});
+    if(push&&history.replaceState)history.replaceState(null,'','#'+id);
+    tabs[id].scrollIntoView({block:'nearest',inline:'nearest'});run()}
+  function run(){var shown=0;
+    panes.forEach(function(p){var n=0;p.querySelectorAll('.pc').forEach(function(c){var v=ok(c);c.hidden=!v;if(v)n++});
+      tabs[p.id].querySelector('.n').textContent=n;tabs[p.id].classList.toggle('none',!n);if(p.id===cur)shown=n});
+    document.getElementById('cat-none').style.display=shown?'none':'block'}
+  btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});f=b.dataset.f;run()})});
+  var h=location.hash.slice(1);show(tabs[h]?h:cur,false);
+  if(tabs[h])document.getElementById('courses').scrollIntoView();
 })();
 
 /* Course menu: close on outside click, on Escape, or after choosing a link */
