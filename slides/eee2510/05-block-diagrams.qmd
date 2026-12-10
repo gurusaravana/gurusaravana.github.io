@@ -1,0 +1,173 @@
+---
+title: "Block diagram reduction"
+subtitle: "Control System Engineering (EEE2510) · Lesson 5"
+author: "Dr. Saravanakumar Gurusamy"
+institute: "Department of EEE, Presidency University, Bengaluru"
+---
+
+## What you will learn today
+
+- The elements of a block diagram: **signals, blocks, summing junctions, take-off points**
+- How to build a block diagram from the equations of a physical system
+- The **nine reduction rules** and a reduction strategy
+- Multi-loop systems, and **superposition** when there is more than one input
+
+## Why block diagrams? {.smaller}
+
+A self-driving car mixes lidar, cameras, radar, a data bus and a steering actuator. Circuits, fluids and mechanics **do not share a common language**. A block diagram gives one.
+
+| | Physical schematics | Functional block diagrams |
+|---|---|---|
+| Domain | Restricted (electrical, mechanical, ...) | Agnostic (universal) |
+| Focus | Components (resistors, valves, gears) | Causality (cause and effect) |
+| Mechanics | Raw physics and conservation laws | Operators in the s-domain |
+| Outcome | Component-level analysis | System-level dynamics |
+
+## The visual language of control
+
+![](../../assets/img/diagrams/bd-motor-gears.svg){fig-align="center" width="80%"}
+
+- **Signals** (input, output, error) are Laplace transforms of time-varying quantities. They travel along the **arrows**.
+- **Transfer functions** $G(s)$, $H(s)$ describe the system objects. They sit **inside the blocks**.
+
+## The elements of a block diagram
+
+![](../../assets/img/diagrams/bd-elements.svg){fig-align="center" width="90%"}
+
+::: {.incremental}
+- **Block:** multiplies the incoming signal, $B = A\,G(s)$
+- **Summing junction:** adds or subtracts according to the signs, output $= A - B$
+- **Take-off point:** sends the same signal to several places; all branches carry $A$
+:::
+
+## From physics to diagram: the RLC circuit {.smaller}
+
+:::: {.columns}
+::: {.column width="45%"}
+![](../../assets/img/diagrams/rlc-series.svg)
+:::
+::: {.column width="55%"}
+KVL: $v_i = Ri + L\dfrac{di}{dt} + v_o$
+
+Laplace (zero initial conditions):
+
+$$I(s) = \frac{1}{R + sL}\left[V_i(s) - V_o(s)\right]$$
+
+$$V_o(s) = \frac{1}{sC}\,I(s)$$
+:::
+::::
+
+Each equation becomes one part of the diagram: a summing junction forms $V_i - V_o$, one block gives $I(s)$, a second gives $V_o(s)$, which is fed back.
+
+## The RLC block diagram
+
+![](../../assets/img/diagrams/bd-rlc.svg){fig-align="center" width="85%"}
+
+With $G = \dfrac{1}{(R + sL)sC}$ and $H = 1$:
+
+$$\frac{V_o(s)}{V_i(s)} = \frac{1}{LCs^2 + RCs + 1}$$
+
+The same result as Lesson 3.
+
+## The fundamental theorem: the closed loop
+
+:::: {.columns}
+::: {.column width="55%"}
+![](../../assets/img/diagrams/bd-canonical.svg)
+:::
+::: {.column width="45%"}
+- Forward path: $C = E\,G$
+- Error: $E = R - C\,H$
+- So $C = RG - CGH$
+:::
+::::
+
+$$T(s) = \frac{C(s)}{R(s)} = \frac{G(s)}{1 + G(s)H(s)}$$
+
+::: {.card}
+Positive feedback changes the sign: $\dfrac{G}{1 - GH}$.
+:::
+
+## Rules 1 and 2: series and parallel
+
+![](../../assets/img/diagrams/bd-rules-series-parallel.svg){fig-align="center" width="90%"}
+
+Blocks in **series multiply**, blocks in **parallel add**.
+
+## Rules 3 and 4: moving a take-off point
+
+![](../../assets/img/diagrams/bd-rules-takeoff.svg){fig-align="center" width="90%"}
+
+Add a **compensating block** so the branch signal does not change.
+
+## Rules 5 and 6: moving a summing point
+
+![](../../assets/img/diagrams/bd-rules-summing.svg){fig-align="center" width="90%"}
+
+Moving a summing point changes the gain needed on the **added input**.
+
+## Rules 7 to 9: tidy the summing points
+
+![](../../assets/img/diagrams/bd-rules-junctions.svg){fig-align="center" width="90%"}
+
+Interchange, split or combine summing points: $A + B - C$ either way.
+
+## All the rules on one slide {.smaller}
+
+| Rule | Result |
+|---|---|
+| 1. Blocks in series | $G_1G_2$ |
+| 2. Blocks in parallel | $G_1 \pm G_2$ |
+| Negative / positive feedback loop | $\dfrac{G}{1 + GH}$ / $\dfrac{G}{1 - GH}$ |
+| 3. Take-off point moved **after** a block $G$ | put $1/G$ in the branch |
+| 4. Take-off point moved **before** a block $G$ | put $G$ in the branch |
+| 5. Summing point moved **after** a block $G$ | put $G$ in the added input |
+| 6. Summing point moved **before** a block $G$ | put $1/G$ in the added input |
+| 7 to 9. Interchange, split or combine summing points | no change |
+
+## The reduction strategy
+
+::: {.incremental}
+1. **Cascades:** combine series blocks, $G_1 \times G_2$
+2. **Parallel paths:** combine them, $G_1 + G_2$
+3. **Inner loops:** collapse them with $G/(1 + GH)$, from the inside out
+4. **Unlock:** if loops overlap, move summing points (usually left) or take-off points (usually right)
+5. **Repeat** until one transfer function $C(s)/R(s)$ remains
+:::
+
+## More than one input: superposition
+
+![](../../assets/img/diagrams/bd-superposition.svg){fig-align="center" width="75%"}
+
+Solve one input at a time and add the results:
+
+$$C(s) = \underbrace{C_R(s)}_{D = 0} + \underbrace{C_D(s)}_{R = 0}$$
+
+## Case study: untangling a knot
+
+![](../../assets/img/diagrams/bd-knot.svg){fig-align="center" width="85%"}
+
+The feed-forward branch $G_4$ starts **inside** the $H_1$ loop, so the loops are tangled. Find $C/R$.
+
+## Untangling, step by step {.smaller}
+
+::: {.incremental}
+1. Move the take-off point of $G_4$ past $G_1G_2$ (Rule 3): the branch becomes $\dfrac{G_4}{G_1G_2}$
+2. Parallel paths: $G_3 + \dfrac{G_4}{G_1G_2}$
+3. Inner loop: $\dfrac{G_1G_2}{1 + G_1G_2H_1}$
+4. Cascade: $\dfrac{G_1G_2}{1 + G_1G_2H_1}\left(G_3 + \dfrac{G_4}{G_1G_2}\right) = \dfrac{G_1G_2G_3 + G_4}{1 + G_1G_2H_1}$
+5. Rule 9: both summing points subtract $H_2C$, so the outer feedback is $2H_2$
+:::
+
+. . .
+
+$$\frac{C}{R} = \frac{G_1G_2G_3 + G_4}{1 + G_1G_2H_1 + 2H_2\left(G_1G_2G_3 + G_4\right)}$$
+
+## Next steps
+
+- Read the [Lesson 5 notes](../../courses/control-system-engineering/05-block-diagrams.html) and try the seven exercises
+- Next lesson: **signal flow graphs**, the same answer in one step with Mason's gain formula
+
+::: {.card}
+Keys: **F** full screen · **S** speaker notes · **O** overview · **E** print view (save as PDF) · **M** menu
+:::
