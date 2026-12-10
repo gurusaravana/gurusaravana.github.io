@@ -1028,3 +1028,12 @@ footer.site-foot{padding:36px 0 30px}
  .stab-list button{flex:none;border-radius:999px;padding:8px 14px}}
 @media (max-width:640px){.pgrid{grid-template-columns:1fr}}
 @media (max-width:560px){.course-list a{flex-wrap:wrap}.course-list .badge{margin-left:0}.fcard .top{height:44px;padding:10px 16px}}
+/* Teaching page: past courses faded, current courses (data-now="1") stay bright.
+   Hovering or focusing a faded card brings it back to full colour. */
+.pc[data-now="0"]{opacity:.55;filter:grayscale(.7);box-shadow:none}
+.pc[data-now="0"]:hover,.pc[data-now="0"]:focus-visible{opacity:1;filter:none}
+.pc[data-now="1"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 10px 26px color-mix(in srgb,var(--accent) 22%,transparent)}
+[data-skin="glass"] .pc[data-now="1"] .ic{background:linear-gradient(135deg,#4f46e5,#db2777);color:#fff}
+.pc-legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13px;color:var(--muted);margin:-4px 0 12px}
+.pc-legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px;border:2px solid var(--accent)}
+.pc-legend i.past{border-color:var(--line);opacity:.6}
