@@ -87,7 +87,7 @@ GitHub only accepts files up to 25 MB through the website, so put long videos on
 
 1. Open any course page, for example `courses/nonlinear-control.html`, click **Raw**, and copy everything.
 2. In the `courses` folder, click **Add file → Create new file**, name it like `my-new-course.html`, paste, and change the title and description.
-3. In `teaching.html`, copy one course line (`<li data-level=...>`) into the right subject and change the name, the details and the link to `courses/my-new-course.html` (see section 29).
+3. In `teaching.html`, copy one course line (`<a class="card pc" ...>`) into the right subject and change the name, the details and the link to `courses/my-new-course.html` (see section 29).
 
 If anything goes wrong, nothing is lost: GitHub keeps every earlier version. Just ask Claude to fix it.
 
@@ -143,7 +143,7 @@ To put a lecture video into a lesson, find the `<div class="video-slot">` block 
 
 ## 8. Current and past courses
 
-Courses are listed on the **Teaching page** (`teaching.html`). At the top is **Current courses**; below it, **All courses by subject**. To list a current course, add a line to the Current courses card and also set `data-now="1"` on its line in the subject list. The home page shows the same Current courses card under **Now teaching** (in `index.html`), so change it there too. See section 29.
+Courses are listed on the **Teaching page** (`teaching.html`). At the top is **Current courses** (one coloured card per course); below it, **Courses by subject** in tabs. To list a current course, copy one coloured card (`<a class="card fcard"`) and also set `data-now="1"` on its line in the subject tabs. The home page shows the same Current courses card under **Now teaching** (in `index.html`), so change it there too. See section 29.
 
 ---
 
@@ -540,14 +540,15 @@ Since December 2026 the site has separate pages instead of one long page. The to
 | Home | `index.html` | Photo and links, Research in motion, Now teaching, Explore cards |
 | Research | `research.html` | Research areas and projects (section 9) |
 | Publications | `publications.html` | All papers with search and Journal/Conference filter |
-| Teaching | `teaching.html` | Current courses and all courses grouped by subject |
+| Teaching | `teaching.html` | Current courses as coloured cards, then courses in subject tabs |
 | Simulations | `simulations.html` | Links to every interactive model on the site |
 | About | `about.html` | Biography, experience, education, service, awards, Gallery (section 6), SDGs, contact |
 
 Every one of these pages has the same footer with your email and profile links. Course pages keep their own menus, and their "All courses" link opens `teaching.html`.
 
 - **Add a publication:** open `publications.html`, copy one `<li class="pub" ...> ... </li>` block under the right year and change the words. Update the counts in the sentence and buttons at the top of the list, and the "32 papers" on the home page (`index.html`, search for `h-badge` and `Explore`).
-- **Add a course to the Teaching page:** open `teaching.html`, find the subject (Control systems, Process control, Automation and robotics, Instrumentation and measurement, Circuits, electronics and research methods) and copy one line that starts with `<li data-level=`. Set `data-level="ug"`, `"pg"` or `"ug pg"`; `data-rich="1"` if the course has lessons or simulations online (it then shows under the filter "With lessons or simulations"); `data-now="1"` if you teach it now. Update the number in `<span class="count">` of that subject and the totals in the filter buttons.
+- **Add a course to the Teaching page:** open `teaching.html`. Each subject (Control systems, Process control, Automation and robotics, Instrumentation and measurement, Circuits, electronics and research methods) is one `<div class="spane">` block; the subject tabs on the left are made from these blocks automatically, with the course counts. Copy one line that starts with `<a class="card pc"` inside the right subject and change the link, name and details. Set `data-level="ug"`, `"pg"` or `"ug pg"`; `data-rich="1"` if the course has lessons or simulations online (it then shows under the filter "With lessons or simulations"); `data-now="1"` if you teach it now. To add a new subject, copy a whole `<div class="spane">` block and give it a new `id`. A link like `teaching.html#process` opens that subject's tab.
+- **Change the current courses:** at the top of `teaching.html` each current course is one coloured card (`<a class="card fcard"`); edit its code, name and badge. Also update the *Now teaching* card on the home page (`index.html`).
 - **Add a simulation to the Simulations page:** open `simulations.html` and copy one `<a class="card xcard" ...> ... </a>` line into the right group, then change the link and the words.
 - **Change the menu:** the menu line is `<nav class="links" aria-label="Site">` near the top of each of the six pages. Change it the same way on all six.
 - **Old links still work:** a bookmark such as `gurusaravana.github.io/#publications` from the old one-page site opens the new Publications page (a small script at the top of `index.html`).

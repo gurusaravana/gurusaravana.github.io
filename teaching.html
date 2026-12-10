@@ -27,87 +27,89 @@
 <main class="wrap">
   <section id="current">
     <h2>Current courses</h2>
-    <div class="card current-card">
-      <p class="where">Presidency University, Bengaluru · B.Tech Electrical and Electronics Engineering · 2025 to present</p>
-      <ul class="course-list">
-        <li><a href="courses/control-system-engineering.html">Control System Engineering<span class="badge">EEE2510 · Full course</span></a></li>
-        <li><a href="courses/control-system-engineering-laboratory.html">Control System Engineering Laboratory<span class="badge">EEE2563</span></a></li>
-        <li><a href="courses/fundamentals-of-industrial-automation.html">Fundamentals of Industrial Automation<span class="badge">EEE3102</span></a></li>
-      </ul>
+    <p class="lead">Presidency University, Bengaluru · B.Tech Electrical and Electronics Engineering · 2025 to present</p>
+    <!-- To change a current course, edit one <a class="card fcard" ...> line below (see guide section 29). -->
+    <div class="feat">
+      <a class="card fcard" href="courses/control-system-engineering.html"><span class="top">EEE2510</span><span class="in"><b>Control System Engineering</b><small>B.Tech · Semester V</small><span class="badge">19 lessons · simulations</span></span></a>
+      <a class="card fcard c2" href="courses/control-system-engineering-laboratory.html"><span class="top">EEE2563</span><span class="in"><b>Control System Engineering Laboratory</b><small>B.Tech · paired with EEE2510</small><span class="badge">12 experiments</span></span></a>
+      <a class="card fcard c3" href="courses/fundamentals-of-industrial-automation.html"><span class="top">EEE3102</span><span class="in"><b>Fundamentals of Industrial Automation</b><small>B.Tech</small><span class="badge">Course outline</span></span></a>
     </div>
   </section>
 
-  <!-- ALL COURSES BY SUBJECT
-       To add a course: copy one <li ...>...</li> line inside the right subject and change it.
+  <!-- COURSES BY SUBJECT
+       Each subject is one <div class="spane">; the tabs on the left are made from these automatically.
+       To add a course: copy one <a class="card pc" ...>...</a> line inside the right subject and change it.
          data-level="ug", "pg" or "ug pg"  ·  data-rich="1" if it has lessons or simulations  ·  data-now="1" if you teach it now
        Full guide: HOW-TO-ADD-TEACHING-CONTENT.md, section 29. -->
   <section id="courses">
-    <h2>All courses by subject</h2>
+    <h2>Courses by subject</h2>
     <div class="cat-bar" role="group" aria-label="Show courses">
-      <button type="button" class="on" data-f="all">All (28)</button><button type="button" data-f="rich">With lessons or simulations (8)</button><button type="button" data-f="ug">Undergraduate</button><button type="button" data-f="pg">Postgraduate</button><button type="button" data-f="now">Now teaching</button>
+      <button type="button" class="on" data-f="all">All</button><button type="button" data-f="rich">With lessons or simulations</button><button type="button" data-f="ug">Undergraduate</button><button type="button" data-f="pg">Postgraduate</button>
     </div>
-    <nav class="onpage" aria-label="Subjects"><a href="#control">Control systems</a><a href="#process">Process control</a><a href="#automation">Automation and robotics</a><a href="#instrumentation">Instrumentation and measurement</a><a href="#circuits">Circuits, electronics and research methods</a></nav>
-    <div class="subjects">
-    <div class="card subject" id="control">
-      <h3>Control systems <span class="count">11</span></h3>
-      <p class="sdesc">Modelling, response, stability and the design of feedback controllers.</p>
-      <ul class="course-list catalog">
-        <li data-level="ug" data-rich="1" data-now="1"><a href="courses/control-system-engineering.html"><span class="ct"><b>Control System Engineering</b><small>Undergraduate · Presidency University (EEE2510)</small></span><span class="badge now">Now teaching</span><span class="badge">19 lessons · simulations</span></a></li>
-        <li data-level="ug" data-rich="1" data-now="1"><a href="courses/control-system-engineering-laboratory.html"><span class="ct"><b>Control System Engineering Laboratory</b><small>Undergraduate · Presidency University (EEE2563)</small></span><span class="badge now">Now teaching</span><span class="badge">12 experiments</span></a></li>
-        <li data-level="ug" data-rich="1" data-now="0"><a href="courses/control-systems.html"><span class="ct"><b>Control Systems</b><small>Undergraduate · KARE (EIE208)</small></span><span class="badge">Live simulations</span></a></li>
-        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/control-system-design.html"><span class="ct"><b>Control System Design</b><small>Undergraduate · KARE (ICE18R5002)</small></span></a></li>
-        <li data-level="ug pg" data-rich="1" data-now="0"><a href="courses/digital-control-systems.html"><span class="ct"><b>Digital Control Systems</b><small>Undergraduate and postgraduate · KARE (EIE410, ICE5006) · FTI (EACT534)</small></span><span class="badge">7 lessons</span></a></li>
-        <li data-level="pg" data-rich="1" data-now="0"><a href="courses/linear-control-systems.html"><span class="ct"><b>Linear Control Systems</b><small>Postgraduate · FTI (EACT 533)</small></span><span class="badge">6 lessons</span></a></li>
-        <li data-level="pg" data-rich="1" data-now="0"><a href="courses/nonlinear-control.html"><span class="ct"><b>Nonlinear Control</b><small>Postgraduate · FTI (EACT 633)</small></span><span class="badge">7 lessons · simulations</span></a></li>
-        <li data-level="pg" data-rich="1" data-now="0"><a href="courses/linear-and-nonlinear-system-theory.html"><span class="ct"><b>Linear and Nonlinear System Theory</b><small>Postgraduate · KARE (ICE5001)</small></span><span class="badge">Live simulations</span></a></li>
-        <li data-level="pg" data-rich="0" data-now="0"><a href="courses/adaptive-control-systems.html"><span class="ct"><b>Adaptive Control Systems</b><small>Postgraduate · FTI (EACT 631)</small></span></a></li>
-        <li data-level="pg" data-rich="0" data-now="0"><a href="courses/system-identification-and-adaptive-control.html"><span class="ct"><b>System Identification and Adaptive Control</b><small>Postgraduate · KARE (ICE5005)</small></span></a></li>
-        <li data-level="pg" data-rich="0" data-now="0"><a href="courses/intelligent-control.html"><span class="ct"><b>Intelligent Control</b><small>Postgraduate · FTI (EACT 635)</small></span></a></li>
-      </ul>
+    <div class="stabs">
+      <div class="stab-list" role="tablist" aria-label="Subjects"></div>
+      <div class="spanes">
+      <div class="spane" id="control" role="tabpanel">
+        <h3>Control systems</h3>
+        <p class="sdesc">Modelling, response, stability and the design of feedback controllers.</p>
+        <div class="pgrid">
+        <a class="card pc" data-level="ug" data-rich="1" data-now="1" href="courses/control-system-engineering.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3c2 0 2-7 4-7s2 14 4 14 2-7 4-7h5"/></svg></span><span class="pc-t"><b>Control System Engineering</b><small>Undergraduate · Presidency University (EEE2510)</small><span class="pc-b"><span class="badge now">Now teaching</span><span class="badge">19 lessons · simulations</span></span></span></a>
+        <a class="card pc" data-level="ug" data-rich="1" data-now="1" href="courses/control-system-engineering-laboratory.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3c2 0 2-7 4-7s2 14 4 14 2-7 4-7h5"/></svg></span><span class="pc-t"><b>Control System Engineering Laboratory</b><small>Undergraduate · Presidency University (EEE2563)</small><span class="pc-b"><span class="badge now">Now teaching</span><span class="badge">12 experiments</span></span></span></a>
+        <a class="card pc" data-level="ug" data-rich="1" data-now="0" href="courses/control-systems.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3c2 0 2-7 4-7s2 14 4 14 2-7 4-7h5"/></svg></span><span class="pc-t"><b>Control Systems</b><small>Undergraduate · KARE (EIE208)</small><span class="pc-b"><span class="badge">Live simulations</span></span></span></a>
+        <a class="card pc" data-level="ug" data-rich="0" data-now="0" href="courses/control-system-design.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3c2 0 2-7 4-7s2 14 4 14 2-7 4-7h5"/></svg></span><span class="pc-t"><b>Control System Design</b><small>Undergraduate · KARE (ICE18R5002)</small></span></a>
+        <a class="card pc" data-level="ug pg" data-rich="1" data-now="0" href="courses/digital-control-systems.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3c2 0 2-7 4-7s2 14 4 14 2-7 4-7h5"/></svg></span><span class="pc-t"><b>Digital Control Systems</b><small>UG and PG · KARE (EIE410, ICE5006) · FTI (EACT534)</small><span class="pc-b"><span class="badge">7 lessons</span></span></span></a>
+        <a class="card pc" data-level="pg" data-rich="1" data-now="0" href="courses/linear-control-systems.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3c2 0 2-7 4-7s2 14 4 14 2-7 4-7h5"/></svg></span><span class="pc-t"><b>Linear Control Systems</b><small>Postgraduate · FTI (EACT 533)</small><span class="pc-b"><span class="badge">6 lessons</span></span></span></a>
+        <a class="card pc" data-level="pg" data-rich="1" data-now="0" href="courses/nonlinear-control.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3c2 0 2-7 4-7s2 14 4 14 2-7 4-7h5"/></svg></span><span class="pc-t"><b>Nonlinear Control</b><small>Postgraduate · FTI (EACT 633)</small><span class="pc-b"><span class="badge">7 lessons · simulations</span></span></span></a>
+        <a class="card pc" data-level="pg" data-rich="1" data-now="0" href="courses/linear-and-nonlinear-system-theory.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3c2 0 2-7 4-7s2 14 4 14 2-7 4-7h5"/></svg></span><span class="pc-t"><b>Linear and Nonlinear System Theory</b><small>Postgraduate · KARE (ICE5001)</small><span class="pc-b"><span class="badge">Live simulations</span></span></span></a>
+        <a class="card pc" data-level="pg" data-rich="0" data-now="0" href="courses/adaptive-control-systems.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3c2 0 2-7 4-7s2 14 4 14 2-7 4-7h5"/></svg></span><span class="pc-t"><b>Adaptive Control Systems</b><small>Postgraduate · FTI (EACT 631)</small></span></a>
+        <a class="card pc" data-level="pg" data-rich="0" data-now="0" href="courses/system-identification-and-adaptive-control.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3c2 0 2-7 4-7s2 14 4 14 2-7 4-7h5"/></svg></span><span class="pc-t"><b>System Identification and Adaptive Control</b><small>Postgraduate · KARE (ICE5005)</small></span></a>
+        <a class="card pc" data-level="pg" data-rich="0" data-now="0" href="courses/intelligent-control.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3c2 0 2-7 4-7s2 14 4 14 2-7 4-7h5"/></svg></span><span class="pc-t"><b>Intelligent Control</b><small>Postgraduate · FTI (EACT 635)</small></span></a>
+        </div>
+      </div>
+      <div class="spane" id="process" role="tabpanel">
+        <h3>Process control</h3>
+        <p class="sdesc">Dynamics, tuning and control of level, flow, pressure and temperature in process plants.</p>
+        <div class="pgrid">
+        <a class="card pc" data-level="ug" data-rich="1" data-now="0" href="courses/process-dynamics-and-control.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v6l-3 3v9H9v-9L6 9z"/><path d="M9 15h6"/></svg></span><span class="pc-t"><b>Process Dynamics and Control</b><small>Undergraduate · KARE (EIE306)</small><span class="pc-b"><span class="badge">14 lessons · simulations</span></span></span></a>
+        <a class="card pc" data-level="ug" data-rich="0" data-now="0" href="courses/process-control-fundamentals.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v6l-3 3v9H9v-9L6 9z"/><path d="M9 15h6"/></svg></span><span class="pc-t"><b>Process Control Fundamentals</b><small>Undergraduate · University of Gondar (ECEg5187)</small></span></a>
+        <a class="card pc" data-level="ug" data-rich="0" data-now="0" href="courses/process-control-laboratory.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v6l-3 3v9H9v-9L6 9z"/><path d="M9 15h6"/></svg></span><span class="pc-t"><b>Process Control Laboratory</b><small>Undergraduate · KARE (CHE491)</small></span></a>
+        <a class="card pc" data-level="ug" data-rich="0" data-now="0" href="courses/instrumentation-and-control-in-petrochemical-industries.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v6l-3 3v9H9v-9L6 9z"/><path d="M9 15h6"/></svg></span><span class="pc-t"><b>Instrumentation and Control in Petrochemical Industries</b><small>Undergraduate · KARE (EIE18R305)</small></span></a>
+        <a class="card pc" data-level="pg" data-rich="0" data-now="0" href="courses/advanced-process-control.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v6l-3 3v9H9v-9L6 9z"/><path d="M9 15h6"/></svg></span><span class="pc-t"><b>Advanced Process Control</b><small>Postgraduate · FTI (EACT 531)</small></span></a>
+        </div>
+      </div>
+      <div class="spane" id="automation" role="tabpanel">
+        <h3>Automation and robotics</h3>
+        <p class="sdesc">PLCs, industrial automation systems and robot arms.</p>
+        <div class="pgrid">
+        <a class="card pc" data-level="ug" data-rich="0" data-now="1" href="courses/fundamentals-of-industrial-automation.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><span class="pc-t"><b>Fundamentals of Industrial Automation</b><small>Undergraduate · Presidency University (EEE3102)</small><span class="pc-b"><span class="badge now">Now teaching</span></span></span></a>
+        <a class="card pc" data-level="ug" data-rich="0" data-now="0" href="courses/industrial-automation.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><span class="pc-t"><b>Industrial Automation</b><small>Undergraduate · KARE (EIE18R153) · University of Gondar (ECEg4332)</small></span></a>
+        <a class="card pc" data-level="ug" data-rich="0" data-now="0" href="courses/programmable-logic-controllers.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><span class="pc-t"><b>Programmable Logic Controllers</b><small>Undergraduate · KARE (EIE307)</small></span></a>
+        <a class="card pc" data-level="ug" data-rich="0" data-now="0" href="courses/introduction-to-robotics.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><span class="pc-t"><b>Introduction to Robotics</b><small>Undergraduate · University of Gondar (ECEg5234)</small></span></a>
+        <a class="card pc" data-level="ug" data-rich="0" data-now="0" href="courses/robotics-and-automation.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><span class="pc-t"><b>Robotics and Automation</b><small>Undergraduate · KARE (EIE407)</small></span></a>
+        <a class="card pc" data-level="pg" data-rich="0" data-now="0" href="courses/industrial-automation-and-robotics.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span><span class="pc-t"><b>Industrial Automation and Robotics</b><small>Postgraduate · FTI (EACT536)</small></span></a>
+        </div>
+      </div>
+      <div class="spane" id="instrumentation" role="tabpanel">
+        <h3>Instrumentation and measurement</h3>
+        <p class="sdesc">Sensors, measuring instruments and LabVIEW-based virtual instruments.</p>
+        <div class="pgrid">
+        <a class="card pc" data-level="ug" data-rich="0" data-now="0" href="courses/electrical-measurement-and-instrumentation.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/></svg></span><span class="pc-t"><b>Electrical Measurement and Instrumentation</b><small>Undergraduate · University of Gondar (ECEg4155)</small></span></a>
+        <a class="card pc" data-level="ug" data-rich="0" data-now="0" href="courses/electrical-and-electronics-instrumentation.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/></svg></span><span class="pc-t"><b>Electrical and Electronics Instrumentation</b><small>Undergraduate · KARE (EIE18R172)</small></span></a>
+        <a class="card pc" data-level="ug pg" data-rich="0" data-now="0" href="courses/virtual-instrumentation.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/></svg></span><span class="pc-t"><b>Virtual Instrumentation</b><small>UG and PG · KARE (EIE481 lab, ICE6008)</small></span></a>
+        </div>
+      </div>
+      <div class="spane" id="circuits" role="tabpanel">
+        <h3>Circuits, electronics and research methods</h3>
+        <p class="sdesc">Foundations for electrical engineers and for postgraduate research.</p>
+        <div class="pgrid">
+        <a class="card pc" data-level="ug" data-rich="0" data-now="0" href="courses/network-analysis-and-synthesis.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-4 4 8 2-4h8"/></svg></span><span class="pc-t"><b>Network Analysis and Synthesis</b><small>Undergraduate · KARE (EIE302)</small></span></a>
+        <a class="card pc" data-level="ug" data-rich="0" data-now="0" href="courses/microprocessors-and-microcontrollers.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-4 4 8 2-4h8"/></svg></span><span class="pc-t"><b>Microprocessors and Microcontrollers</b><small>Undergraduate · KARE (EIE324)</small></span></a>
+        <a class="card pc" data-level="pg" data-rich="0" data-now="0" href="courses/technology-research-methods.html"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-4 4 8 2-4h8"/></svg></span><span class="pc-t"><b>Technology Research Methods</b><small>Postgraduate · FTI (EACT 530)</small></span></a>
+        </div>
+      </div>
+        <p class="empty" id="cat-none">No courses in this subject match the filter.</p>
+      </div>
     </div>
-    <div class="card subject" id="process">
-      <h3>Process control <span class="count">5</span></h3>
-      <p class="sdesc">Dynamics, tuning and control of level, flow, pressure and temperature in process plants.</p>
-      <ul class="course-list catalog">
-        <li data-level="ug" data-rich="1" data-now="0"><a href="courses/process-dynamics-and-control.html"><span class="ct"><b>Process Dynamics and Control</b><small>Undergraduate · KARE (EIE306)</small></span><span class="badge">14 lessons · simulations</span></a></li>
-        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/process-control-fundamentals.html"><span class="ct"><b>Process Control Fundamentals</b><small>Undergraduate · University of Gondar (ECEg5187)</small></span></a></li>
-        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/process-control-laboratory.html"><span class="ct"><b>Process Control Laboratory</b><small>Undergraduate · KARE (CHE491)</small></span></a></li>
-        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/instrumentation-and-control-in-petrochemical-industries.html"><span class="ct"><b>Instrumentation and Control in Petrochemical Industries</b><small>Undergraduate · KARE (EIE18R305)</small></span></a></li>
-        <li data-level="pg" data-rich="0" data-now="0"><a href="courses/advanced-process-control.html"><span class="ct"><b>Advanced Process Control</b><small>Postgraduate · FTI (EACT 531)</small></span></a></li>
-      </ul>
-    </div>
-    <div class="card subject" id="automation">
-      <h3>Automation and robotics <span class="count">6</span></h3>
-      <p class="sdesc">PLCs, industrial automation systems and robot arms.</p>
-      <ul class="course-list catalog">
-        <li data-level="ug" data-rich="0" data-now="1"><a href="courses/fundamentals-of-industrial-automation.html"><span class="ct"><b>Fundamentals of Industrial Automation</b><small>Undergraduate · Presidency University (EEE3102)</small></span><span class="badge now">Now teaching</span></a></li>
-        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/industrial-automation.html"><span class="ct"><b>Industrial Automation</b><small>Undergraduate · KARE (EIE18R153) · University of Gondar (ECEg4332)</small></span></a></li>
-        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/programmable-logic-controllers.html"><span class="ct"><b>Programmable Logic Controllers</b><small>Undergraduate · KARE (EIE307)</small></span></a></li>
-        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/introduction-to-robotics.html"><span class="ct"><b>Introduction to Robotics</b><small>Undergraduate · University of Gondar (ECEg5234)</small></span></a></li>
-        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/robotics-and-automation.html"><span class="ct"><b>Robotics and Automation</b><small>Undergraduate · KARE (EIE407)</small></span></a></li>
-        <li data-level="pg" data-rich="0" data-now="0"><a href="courses/industrial-automation-and-robotics.html"><span class="ct"><b>Industrial Automation and Robotics</b><small>Postgraduate · FTI (EACT536)</small></span></a></li>
-      </ul>
-    </div>
-    <div class="card subject" id="instrumentation">
-      <h3>Instrumentation and measurement <span class="count">3</span></h3>
-      <p class="sdesc">Sensors, measuring instruments and LabVIEW-based virtual instruments.</p>
-      <ul class="course-list catalog">
-        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/electrical-measurement-and-instrumentation.html"><span class="ct"><b>Electrical Measurement and Instrumentation</b><small>Undergraduate · University of Gondar (ECEg4155)</small></span></a></li>
-        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/electrical-and-electronics-instrumentation.html"><span class="ct"><b>Electrical and Electronics Instrumentation</b><small>Undergraduate · KARE (EIE18R172)</small></span></a></li>
-        <li data-level="ug pg" data-rich="0" data-now="0"><a href="courses/virtual-instrumentation.html"><span class="ct"><b>Virtual Instrumentation</b><small>Undergraduate and postgraduate · KARE (EIE481 lab, ICE6008)</small></span></a></li>
-      </ul>
-    </div>
-    <div class="card subject" id="circuits">
-      <h3>Circuits, electronics and research methods <span class="count">3</span></h3>
-      <p class="sdesc">Foundations for electrical engineers and for postgraduate research.</p>
-      <ul class="course-list catalog">
-        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/network-analysis-and-synthesis.html"><span class="ct"><b>Network Analysis and Synthesis</b><small>Undergraduate · KARE (EIE302)</small></span></a></li>
-        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/microprocessors-and-microcontrollers.html"><span class="ct"><b>Microprocessors and Microcontrollers</b><small>Undergraduate · KARE (EIE324)</small></span></a></li>
-        <li data-level="pg" data-rich="0" data-now="0"><a href="courses/technology-research-methods.html"><span class="ct"><b>Technology Research Methods</b><small>Postgraduate · FTI (EACT 530)</small></span></a></li>
-      </ul>
-    </div>
-    </div>
-    <p class="empty" id="cat-none">No courses match this filter.</p>
   </section>
 
   <section id="tools">
