@@ -171,7 +171,7 @@ def build(page):
             f'  <nav class="links cm-links" aria-label="Site"><a href="{rel(C + ".html", page)}" class="cm-home"><span class="code">EEE2510</span><span class="cm-hide">Course home</span></a>{pager}'
             f'<details class="cmenu"><summary>{menu_icon}<span>Course menu</span>{CHEV}</summary>'
             f'<div class="cm-panel" aria-label="Control System Engineering course menu"><div class="cm-grid">{lessons}<div class="cm-side">{"".join(side)}</div></div></div></details>'
-            f'<a href="{top}#teaching" class="cm-hide">All courses</a></nav>\n'
+            f'<a href="{top[:-len("index.html")]}teaching.html" class="cm-hide">All courses</a></nav>\n'
             '  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>\n'
             '</div></header>\n'
             "<!-- COURSE NAV END -->")

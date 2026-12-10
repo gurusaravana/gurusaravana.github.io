@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching · Dr. Saravanakumar Gurusamy</title>
+<meta name="description" content="Courses taught by Dr. Saravanakumar Gurusamy, grouped by subject: control systems, process control, automation and robotics, instrumentation, circuits and research methods.">
+<link rel="icon" href="assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html">Saravanakumar G</a>
+  <nav class="links" aria-label="Site"><a href="index.html">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="teaching.html" aria-current="page">Teaching</a><a href="simulations.html">Simulations</a><a href="about.html">About</a></nav>
+  <details class="smenu"><summary aria-label="Open the site menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></summary><nav class="sm-panel" aria-label="Site menu"><a href="index.html">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="teaching.html" aria-current="page">Teaching</a><a href="simulations.html">Simulations</a><a href="about.html">About</a></nav></details>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band page-band"><div class="wrap">
+  <div class="course-head">
+    <div class="eyebrow">Teaching</div>
+    <h1>Teaching</h1>
+    <p>28 undergraduate and postgraduate courses taught at Presidency University, KARE (India), the University of Gondar and FTI (Ethiopia), grouped by subject. Courses marked with lessons or simulations have full notes online.</p>
+  </div>
+</div></div>
+<main class="wrap">
+  <section id="current">
+    <h2>Current courses</h2>
+    <div class="card current-card">
+      <p class="where">Presidency University, Bengaluru · B.Tech Electrical and Electronics Engineering · 2025 to present</p>
+      <ul class="course-list">
+        <li><a href="courses/control-system-engineering.html">Control System Engineering<span class="badge">EEE2510 · Full course</span></a></li>
+        <li><a href="courses/control-system-engineering-laboratory.html">Control System Engineering Laboratory<span class="badge">EEE2563</span></a></li>
+        <li><a href="courses/fundamentals-of-industrial-automation.html">Fundamentals of Industrial Automation<span class="badge">EEE3102</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ALL COURSES BY SUBJECT
+       To add a course: copy one <li ...>...</li> line inside the right subject and change it.
+         data-level="ug", "pg" or "ug pg"  ·  data-rich="1" if it has lessons or simulations  ·  data-now="1" if you teach it now
+       Full guide: HOW-TO-ADD-TEACHING-CONTENT.md, section 29. -->
+  <section id="courses">
+    <h2>All courses by subject</h2>
+    <div class="cat-bar" role="group" aria-label="Show courses">
+      <button type="button" class="on" data-f="all">All (28)</button><button type="button" data-f="rich">With lessons or simulations (8)</button><button type="button" data-f="ug">Undergraduate</button><button type="button" data-f="pg">Postgraduate</button><button type="button" data-f="now">Now teaching</button>
+    </div>
+    <nav class="onpage" aria-label="Subjects"><a href="#control">Control systems</a><a href="#process">Process control</a><a href="#automation">Automation and robotics</a><a href="#instrumentation">Instrumentation and measurement</a><a href="#circuits">Circuits, electronics and research methods</a></nav>
+    <div class="subjects">
+    <div class="card subject" id="control">
+      <h3>Control systems <span class="count">11</span></h3>
+      <p class="sdesc">Modelling, response, stability and the design of feedback controllers.</p>
+      <ul class="course-list catalog">
+        <li data-level="ug" data-rich="1" data-now="1"><a href="courses/control-system-engineering.html"><span class="ct"><b>Control System Engineering</b><small>Undergraduate · Presidency University (EEE2510)</small></span><span class="badge now">Now teaching</span><span class="badge">19 lessons · simulations</span></a></li>
+        <li data-level="ug" data-rich="1" data-now="1"><a href="courses/control-system-engineering-laboratory.html"><span class="ct"><b>Control System Engineering Laboratory</b><small>Undergraduate · Presidency University (EEE2563)</small></span><span class="badge now">Now teaching</span><span class="badge">12 experiments</span></a></li>
+        <li data-level="ug" data-rich="1" data-now="0"><a href="courses/control-systems.html"><span class="ct"><b>Control Systems</b><small>Undergraduate · KARE (EIE208)</small></span><span class="badge">Live simulations</span></a></li>
+        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/control-system-design.html"><span class="ct"><b>Control System Design</b><small>Undergraduate · KARE (ICE18R5002)</small></span></a></li>
+        <li data-level="ug pg" data-rich="1" data-now="0"><a href="courses/digital-control-systems.html"><span class="ct"><b>Digital Control Systems</b><small>Undergraduate and postgraduate · KARE (EIE410, ICE5006) · FTI (EACT534)</small></span><span class="badge">7 lessons</span></a></li>
+        <li data-level="pg" data-rich="1" data-now="0"><a href="courses/linear-control-systems.html"><span class="ct"><b>Linear Control Systems</b><small>Postgraduate · FTI (EACT 533)</small></span><span class="badge">6 lessons</span></a></li>
+        <li data-level="pg" data-rich="1" data-now="0"><a href="courses/nonlinear-control.html"><span class="ct"><b>Nonlinear Control</b><small>Postgraduate · FTI (EACT 633)</small></span><span class="badge">7 lessons · simulations</span></a></li>
+        <li data-level="pg" data-rich="1" data-now="0"><a href="courses/linear-and-nonlinear-system-theory.html"><span class="ct"><b>Linear and Nonlinear System Theory</b><small>Postgraduate · KARE (ICE5001)</small></span><span class="badge">Live simulations</span></a></li>
+        <li data-level="pg" data-rich="0" data-now="0"><a href="courses/adaptive-control-systems.html"><span class="ct"><b>Adaptive Control Systems</b><small>Postgraduate · FTI (EACT 631)</small></span></a></li>
+        <li data-level="pg" data-rich="0" data-now="0"><a href="courses/system-identification-and-adaptive-control.html"><span class="ct"><b>System Identification and Adaptive Control</b><small>Postgraduate · KARE (ICE5005)</small></span></a></li>
+        <li data-level="pg" data-rich="0" data-now="0"><a href="courses/intelligent-control.html"><span class="ct"><b>Intelligent Control</b><small>Postgraduate · FTI (EACT 635)</small></span></a></li>
+      </ul>
+    </div>
+    <div class="card subject" id="process">
+      <h3>Process control <span class="count">5</span></h3>
+      <p class="sdesc">Dynamics, tuning and control of level, flow, pressure and temperature in process plants.</p>
+      <ul class="course-list catalog">
+        <li data-level="ug" data-rich="1" data-now="0"><a href="courses/process-dynamics-and-control.html"><span class="ct"><b>Process Dynamics and Control</b><small>Undergraduate · KARE (EIE306)</small></span><span class="badge">14 lessons · simulations</span></a></li>
+        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/process-control-fundamentals.html"><span class="ct"><b>Process Control Fundamentals</b><small>Undergraduate · University of Gondar (ECEg5187)</small></span></a></li>
+        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/process-control-laboratory.html"><span class="ct"><b>Process Control Laboratory</b><small>Undergraduate · KARE (CHE491)</small></span></a></li>
+        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/instrumentation-and-control-in-petrochemical-industries.html"><span class="ct"><b>Instrumentation and Control in Petrochemical Industries</b><small>Undergraduate · KARE (EIE18R305)</small></span></a></li>
+        <li data-level="pg" data-rich="0" data-now="0"><a href="courses/advanced-process-control.html"><span class="ct"><b>Advanced Process Control</b><small>Postgraduate · FTI (EACT 531)</small></span></a></li>
+      </ul>
+    </div>
+    <div class="card subject" id="automation">
+      <h3>Automation and robotics <span class="count">6</span></h3>
+      <p class="sdesc">PLCs, industrial automation systems and robot arms.</p>
+      <ul class="course-list catalog">
+        <li data-level="ug" data-rich="0" data-now="1"><a href="courses/fundamentals-of-industrial-automation.html"><span class="ct"><b>Fundamentals of Industrial Automation</b><small>Undergraduate · Presidency University (EEE3102)</small></span><span class="badge now">Now teaching</span></a></li>
+        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/industrial-automation.html"><span class="ct"><b>Industrial Automation</b><small>Undergraduate · KARE (EIE18R153) · University of Gondar (ECEg4332)</small></span></a></li>
+        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/programmable-logic-controllers.html"><span class="ct"><b>Programmable Logic Controllers</b><small>Undergraduate · KARE (EIE307)</small></span></a></li>
+        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/introduction-to-robotics.html"><span class="ct"><b>Introduction to Robotics</b><small>Undergraduate · University of Gondar (ECEg5234)</small></span></a></li>
+        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/robotics-and-automation.html"><span class="ct"><b>Robotics and Automation</b><small>Undergraduate · KARE (EIE407)</small></span></a></li>
+        <li data-level="pg" data-rich="0" data-now="0"><a href="courses/industrial-automation-and-robotics.html"><span class="ct"><b>Industrial Automation and Robotics</b><small>Postgraduate · FTI (EACT536)</small></span></a></li>
+      </ul>
+    </div>
+    <div class="card subject" id="instrumentation">
+      <h3>Instrumentation and measurement <span class="count">3</span></h3>
+      <p class="sdesc">Sensors, measuring instruments and LabVIEW-based virtual instruments.</p>
+      <ul class="course-list catalog">
+        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/electrical-measurement-and-instrumentation.html"><span class="ct"><b>Electrical Measurement and Instrumentation</b><small>Undergraduate · University of Gondar (ECEg4155)</small></span></a></li>
+        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/electrical-and-electronics-instrumentation.html"><span class="ct"><b>Electrical and Electronics Instrumentation</b><small>Undergraduate · KARE (EIE18R172)</small></span></a></li>
+        <li data-level="ug pg" data-rich="0" data-now="0"><a href="courses/virtual-instrumentation.html"><span class="ct"><b>Virtual Instrumentation</b><small>Undergraduate and postgraduate · KARE (EIE481 lab, ICE6008)</small></span></a></li>
+      </ul>
+    </div>
+    <div class="card subject" id="circuits">
+      <h3>Circuits, electronics and research methods <span class="count">3</span></h3>
+      <p class="sdesc">Foundations for electrical engineers and for postgraduate research.</p>
+      <ul class="course-list catalog">
+        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/network-analysis-and-synthesis.html"><span class="ct"><b>Network Analysis and Synthesis</b><small>Undergraduate · KARE (EIE302)</small></span></a></li>
+        <li data-level="ug" data-rich="0" data-now="0"><a href="courses/microprocessors-and-microcontrollers.html"><span class="ct"><b>Microprocessors and Microcontrollers</b><small>Undergraduate · KARE (EIE324)</small></span></a></li>
+        <li data-level="pg" data-rich="0" data-now="0"><a href="courses/technology-research-methods.html"><span class="ct"><b>Technology Research Methods</b><small>Postgraduate · FTI (EACT 530)</small></span></a></li>
+      </ul>
+    </div>
+    </div>
+    <p class="empty" id="cat-none">No courses match this filter.</p>
+  </section>
+
+  <section id="tools">
+    <h2>Teaching tools</h2>
+    <div class="card ri-home">
+      <p style="margin:0 0 10px">A browser simulator for six-axis industrial robot arms of the KUKA, ABB and FANUC classes: Denavit&ndash;Hartenberg frames, forward and inverse kinematics, the Jacobian and singularities, Newton&ndash;Euler dynamics and joint-space control with live plots. It runs offline in a classroom and is separate from the course pages.</p>
+      <ul class="course-list">
+        <li><a href="courses/robotics-interactive.html">Kinematics and dynamics of industrial robot arms<span class="badge">KUKA · ABB · FANUC classes</span></a></li>
+      </ul>
+    </div>
+    <p>More interactive models from all courses are collected on the <a href="simulations.html">Simulations page</a>.</p>
+  </section>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div class="sf-grid">
+    <div><b class="sf-name">Dr. Saravanakumar Gurusamy</b>
+      <p>Associate Professor, Electrical and Electronics Engineering<br>Presidency University, Bengaluru, India</p>
+      <p><a href="mailto:gurusaravana@ieee.org">gurusaravana@ieee.org</a></p></div>
+    <div><h4>Pages</h4><nav class="sf-links"><a href="index.html">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="teaching.html">Teaching</a><a href="simulations.html">Simulations</a><a href="about.html">About</a></nav></div>
+    <div><h4>Profiles</h4><nav class="sf-links"><a href="https://scholar.google.com/citations?user=2VeSyhEAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0000-0002-7721-2613" target="_blank" rel="noopener">ORCID</a><a href="https://www.researchgate.net/profile/Saravanakumar-Gurusamy-2" target="_blank" rel="noopener">ResearchGate</a><a href="https://www.scopus.com/authid/detail.uri?authorId=57226273113" target="_blank" rel="noopener">Scopus</a><a href="https://www.linkedin.com/in/gurusaravana/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/gurusaravana" target="_blank" rel="noopener">GitHub</a></nav></div>
+  </div>
+  <p class="sf-copy">© <span id="yr"></span> Saravanakumar Gurusamy</p>
+</div></footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
