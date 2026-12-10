@@ -87,7 +87,7 @@ GitHub only accepts files up to 25 MB through the website, so put long videos on
 
 1. Open any course page, for example `courses/nonlinear-control.html`, click **Raw**, and copy everything.
 2. In the `courses` folder, click **Add file → Create new file**, name it like `my-new-course.html`, paste, and change the title and description.
-3. In `index.html`, find the Teaching section and copy one course line, changing the name and the link to `courses/my-new-course.html`.
+3. In `teaching.html`, copy one course line (`<li data-level=...>`) into the right subject and change the name, the details and the link to `courses/my-new-course.html` (see section 29).
 
 If anything goes wrong, nothing is lost: GitHub keeps every earlier version. Just ask Claude to fix it.
 
@@ -109,7 +109,7 @@ The site uses the **Glass** theme. Its colours are in `assets/css/style.css`, in
 
 **Step 2: Show it on the website**
 
-1. Open `index.html` and click the **pencil icon** (Edit).
+1. Open `about.html` (the Gallery is on the About page) and click the **pencil icon** (Edit).
 2. Press Ctrl+F (Cmd+F on Mac) and search for `<div class="gallery">`.
 3. On the line just below it, paste this block and change the words:
 
@@ -123,7 +123,7 @@ The site uses the **Glass** theme. Its colours are in `assets/css/style.css`, in
    Newest items go first. The word after the date can be anything: Talk, Award, Conference, Workshop, Students, Visit.
 4. Click **Commit changes**. The gallery updates in about two minutes.
 
-**To change a caption:** search for the title text in `index.html` and edit the words.
+**To change a caption:** search for the title text in `about.html` and edit the words.
 
 **To remove a card:** delete everything from its `<figure` line to its `</figure>` line.
 
@@ -143,22 +143,18 @@ To put a lecture video into a lesson, find the `<div class="video-slot">` block 
 
 ## 8. Current and past courses
 
-On the home page, the Teaching section has **Current courses** (Presidency University) and **Past courses**. To list a current course, find the comment `To list a current course` in `index.html` and paste a line like this inside the list:
-
-```html
-<li><a href="courses/control-systems.html">Control Systems</a></li>
-```
+Courses are listed on the **Teaching page** (`teaching.html`). At the top is **Current courses**; below it, **All courses by subject**. To list a current course, add a line to the Current courses card and also set `data-now="1"` on its line in the subject list. The home page shows the same Current courses card under **Now teaching** (in `index.html`), so change it there too. See section 29.
 
 ---
 
 ## 9. Add a research project
 
-The Research section on the home page has **Research areas** and **Research projects**. Each project is one card with a title, status (Ongoing or Completed), period, funding, your role, a short description, and an optional photo and links.
+The **Research page** (`research.html`) has **Research areas** and **Research projects**. Each project is one card with a title, status (Ongoing or Completed), period, funding, your role, a short description, and an optional photo and links.
 
 **Using VS Code and GitHub Desktop (on your computer)**
 
 1. In GitHub Desktop, click **Fetch origin** (or **Pull origin**) so your copy is up to date.
-2. Click **Open in Visual Studio Code**, then open `index.html`.
+2. Click **Open in Visual Studio Code**, then open `research.html`.
 3. Press Ctrl+F (Cmd+F on Mac) and search for `HOW TO ADD A RESEARCH PROJECT`. Just below it is a ready-made card.
 4. Copy the card, from `<article class="card project">` to `</article>`.
 5. Paste it on the line just below `<div class="projects">`, so the newest project shows first.
@@ -188,7 +184,7 @@ The ready-made card looks like this:
 
 You can add any other line in the same style, such as `<dt>Students</dt><dd>2 MSc, 1 PhD</dd>`.
 
-**To change a project:** search for its title in `index.html` and edit the words.
+**To change a project:** search for its title in `research.html` and edit the words.
 **To remove a project:** delete everything from its `<article` line to its `</article>` line.
 **To change a research area:** search for its title (for example `Autonomous vehicles and robotics`) and edit the text.
 
@@ -486,7 +482,7 @@ The top of the home page has your name, a rotating "Research on ..." line, your 
 - **To change a badge:** open `index.html`, search for `h-badge`, and edit the words between `<b>` and `</b>` (big text) and after it (small text). Update the paper count when it grows.
 - **To change the rotating research phrases:** open `assets/js/home-demos.js` and edit the list that starts with `var list=[`. Keep each phrase in quotes, separated by commas.
 
-Below that is **Research in motion**: eight live sketches (evolutionary PID tuning, adaptive control, autonomous-vehicle path planning, a digital twin with state estimation, an exoskeleton walking under fuzzy sliding mode control from the IEEE Access 2025 paper, networked control for cyber-physical systems, a PLC ladder-logic filling line, and IEC 61499 function blocks spread over three devices). Each is a small real simulation drawn by `assets/js/home-demos.js`. The words under each sketch are ordinary text in `index.html` (search for `rim-card`). The "Related papers" link fills the Publications search with the word in `data-q="..."`. Visitors can stop the animation with the Pause button, and the sketches stay still for visitors who ask their device for reduced motion.
+Below that is **Research in motion**: eight live sketches (evolutionary PID tuning, adaptive control, autonomous-vehicle path planning, a digital twin with state estimation, an exoskeleton walking under fuzzy sliding mode control from the IEEE Access 2025 paper, networked control for cyber-physical systems, a PLC ladder-logic filling line, and IEC 61499 function blocks spread over three devices). Each is a small real simulation drawn by `assets/js/home-demos.js`. The words under each sketch are ordinary text in `index.html` (search for `rim-card`). The "Related papers" link opens the Publications page already searched for the word after `?q=` (for example `publications.html?q=Tuning`). Visitors can stop the animation with the Pause button, and the sketches stay still for visitors who ask their device for reduced motion.
 
 ## 26. Lesson summaries, "Mark as reviewed" and reading progress (Control System Engineering)
 
@@ -532,4 +528,28 @@ Where the code is:
 The exercises are near the end of the page in `<ol class="exlist">`, in the same style as the lessons (answer inside `<div class="sol">`). Exercise 4 quotes numbers from the simulator (gravity torque about 25.5 N·m, error about 10 to 11°); if you change the ABB robot's data, run it again and update them.
 
 The arms are drawn as plain cylinders and carry no vendor logos or artwork. The vendor names say only which real robot each model's numbers resemble.
+
+---
+
+## 29. Site pages and top menu
+
+Since December 2026 the site has separate pages instead of one long page. The top menu is the same on all of them:
+
+| Menu | File | What is on it |
+|---|---|---|
+| Home | `index.html` | Photo and links, Research in motion, Now teaching, Explore cards |
+| Research | `research.html` | Research areas and projects (section 9) |
+| Publications | `publications.html` | All papers with search and Journal/Conference filter |
+| Teaching | `teaching.html` | Current courses and all courses grouped by subject |
+| Simulations | `simulations.html` | Links to every interactive model on the site |
+| About | `about.html` | Biography, experience, education, service, awards, Gallery (section 6), SDGs, contact |
+
+Every one of these pages has the same footer with your email and profile links. Course pages keep their own menus, and their "All courses" link opens `teaching.html`.
+
+- **Add a publication:** open `publications.html`, copy one `<li class="pub" ...> ... </li>` block under the right year and change the words. Update the counts in the sentence and buttons at the top of the list, and the "32 papers" on the home page (`index.html`, search for `h-badge` and `Explore`).
+- **Add a course to the Teaching page:** open `teaching.html`, find the subject (Control systems, Process control, Automation and robotics, Instrumentation and measurement, Circuits, electronics and research methods) and copy one line that starts with `<li data-level=`. Set `data-level="ug"`, `"pg"` or `"ug pg"`; `data-rich="1"` if the course has lessons or simulations online (it then shows under the filter "With lessons or simulations"); `data-now="1"` if you teach it now. Update the number in `<span class="count">` of that subject and the totals in the filter buttons.
+- **Add a simulation to the Simulations page:** open `simulations.html` and copy one `<a class="card xcard" ...> ... </a>` line into the right group, then change the link and the words.
+- **Change the menu:** the menu line is `<nav class="links" aria-label="Site">` near the top of each of the six pages. Change it the same way on all six.
+- **Old links still work:** a bookmark such as `gurusaravana.github.io/#publications` from the old one-page site opens the new Publications page (a small script at the top of `index.html`).
+- **Publishing:** the publish workflow copies every `.html` file in the top folder, so a new top-level page goes online without other changes.
 

@@ -9,13 +9,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<script>
+/* Old links to sections of the one-page site (index.html#publications etc.) open the new pages */
+(function(){var m={about:'about.html',experience:'about.html#experience',service:'about.html#service',gallery:'about.html#gallery',impact:'about.html#impact',contact:'about.html#contact',research:'research.html',publications:'publications.html',teaching:'teaching.html'};
+var h=location.hash.slice(1);if(m[h])location.replace(m[h])})();
+</script>
 </head>
 <body class="home">
 <header class="nav"><div class="wrap">
-  <a class="brand" href="#top">Saravanakumar G</a>
-  <nav class="links">
-    <a href="#about">About</a><a href="#research">Research</a><a href="#teaching">Teaching</a><a href="#gallery">Gallery</a><a href="#impact">Impact</a><a href="#contact">Contact</a>
-  </nav>
+  <a class="brand" href="index.html">Saravanakumar G</a>
+  <nav class="links" aria-label="Site"><a href="index.html" aria-current="page">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="teaching.html">Teaching</a><a href="simulations.html">Simulations</a><a href="about.html">About</a></nav>
+  <details class="smenu"><summary aria-label="Open the site menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></summary><nav class="sm-panel" aria-label="Site menu"><a href="index.html" aria-current="page">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="teaching.html">Teaching</a><a href="simulations.html">Simulations</a><a href="about.html">About</a></nav></details>
   <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </div></header>
 
@@ -48,9 +52,45 @@
     </div>
   </div></div>
 
+</div>
+<main class="wrap">
+  <section id="now">
+    <h2>Now teaching</h2>
+    <div class="grid2 now-grid">
+      <div class="card current-card">
+      <p class="where">Presidency University, Bengaluru · B.Tech Electrical and Electronics Engineering · 2025 to present</p>
+      <ul class="course-list">
+        <li><a href="courses/control-system-engineering.html">Control System Engineering<span class="badge">EEE2510 · Full course</span></a></li>
+        <li><a href="courses/control-system-engineering-laboratory.html">Control System Engineering Laboratory<span class="badge">EEE2563</span></a></li>
+        <li><a href="courses/fundamentals-of-industrial-automation.html">Fundamentals of Industrial Automation<span class="badge">EEE3102</span></a></li>
+      </ul>
+    </div>
+      <div class="card">
+        <h3>For students</h3>
+        <ul class="course-list">
+          <li><a href="courses/control-system-engineering.html#sims">Control System Engineering simulations<span class="badge">Live</span></a></li>
+          <li><a href="courses/control-system-engineering/formula-sheet.html">Exam formula sheet<span class="badge">EEE2510</span></a></li>
+          <li><a href="courses/control-system-engineering-laboratory/experiments.html">Lab experiments<span class="badge">EEE2563</span></a></li>
+          <li><a href="courses/robotics-interactive.html">Robotics Interactive<span class="badge">3D simulator</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="explore">
+    <h2>Explore</h2>
+    <div class="explore">
+      <a class="card xcard" href="research.html"><span class="eyebrow">Research</span><b>Research areas and projects</b><p>Metaheuristic tuning, adaptive and networked control, autonomous vehicles, robotics and digital twins.</p></a>
+      <a class="card xcard" href="publications.html"><span class="eyebrow">Publications</span><b>32 papers, 2012 to 2025</b><p>21 journal articles and 11 conference papers, with search and filters.</p></a>
+      <a class="card xcard" href="teaching.html"><span class="eyebrow">Teaching</span><b>Courses by subject</b><p>Current courses at Presidency University and 25 past courses from KARE, Gondar and FTI.</p></a>
+      <a class="card xcard" href="simulations.html"><span class="eyebrow">Simulations</span><b>Learn by playing with models</b><p>Live control, process and robotics simulations that run in your browser.</p></a>
+      <a class="card xcard" href="about.html"><span class="eyebrow">About</span><b>Biography and CV</b><p>Experience, education, service, awards, photos and contact.</p></a>
+    </div>
+  </section>
+</main>
   <!-- RESEARCH IN MOTION: four small live sketches, one per research area.
        The drawings are made by assets/js/home-demos.js (data-demo="tune|mrac|path|twin|exo|cps|plc|iec"). -->
-  <div class="wrap rim">
+  <div class="wrap rim" id="motion">
     <div class="rim-head">
       <div><h2>Research in motion</h2>
       <p>Live sketches of the problems behind the research. Each one is a real, small simulation running in your browser.</p></div>
@@ -61,37 +101,37 @@
         <canvas data-demo="tune" role="img" aria-label="A population of candidate PID gains moving on a cost map towards the best gains, with the step response of the best candidate"></canvas>
         <figcaption><span class="eyebrow">Area 01 · Metaheuristic tuning</span><b>Evolution finds the PID gains</b>
         <p>Differential evolution searches the K<sub>p</sub>–K<sub>i</sub> plane of a third-order plant. Each dot is one controller; the inset shows the step response of the best one so far.</p>
-        <a href="#publications" data-q="Tuning">Related papers</a></figcaption>
+        <a href="publications.html?q=Tuning">Related papers</a></figcaption>
       </figure>
       <figure class="card rim-card">
         <canvas data-demo="mrac" role="img" aria-label="Model reference adaptive control: the plant output learns to follow a reference model while the controller gains adapt"></canvas>
         <figcaption><span class="eyebrow">Area 02 · Adaptive control</span><b>A controller that learns the plant</b>
         <p>Model reference adaptive control: the plant gain is unknown, so the controller gains adjust themselves (MIT rule) until the plant behaves like the reference model.</p>
-        <a href="#publications" data-q="Adaptive">Related papers</a></figcaption>
+        <a href="publications.html?q=Adaptive">Related papers</a></figcaption>
       </figure>
       <figure class="card rim-card">
         <canvas data-demo="path" role="img" aria-label="An autonomous vehicle steering around moving obstacles towards a goal"></canvas>
         <figcaption><span class="eyebrow">Area 03 · Autonomous vehicles</span><b>Planning around moving obstacles</b>
         <p>A vehicle senses obstacles in range and blends attraction to the goal with repulsion from obstacles, re-planning its heading at every step.</p>
-        <a href="#publications" data-q="Path">Related papers</a></figcaption>
+        <a href="publications.html?q=Path">Related papers</a></figcaption>
       </figure>
       <figure class="card rim-card">
         <canvas data-demo="twin" role="img" aria-label="A digital twin of a tank tracks noisy level measurements and estimates a hidden leak"></canvas>
         <figcaption><span class="eyebrow">Area 04 · Digital twins</span><b>A twin that identifies a hidden leak</b>
         <p>A model of a tank runs beside the noisy sensor. An observer corrects it, so the twin tracks the real level and also estimates a leak that no sensor measures.</p>
-        <a href="#publications" data-q="Identification">Related papers</a></figcaption>
+        <a href="publications.html?q=Identification">Related papers</a></figcaption>
       </figure>
       <figure class="card rim-card rim-wide">
         <canvas data-demo="exo" role="img" aria-label="A lower-limb exoskeleton leg walking: the knee angle follows the gait reference under sliding mode control, recovering quickly from pushes"></canvas>
         <figcaption><span class="eyebrow">Area 03 · Robotics · IEEE Access 2025</span><b>An exoskeleton that helps you walk</b>
         <p>Based on the paper <i>Fuzzy Sliding Mode Control for Dynamic Walking Assistance in Lower Limb Exoskeletons</i>. Motors at the hip and knee drive the leg along a walking gait. The sliding mode controller keeps the joints on the reference even though its model is 20 % wrong, and pulls the knee back after a sudden push (pink bands). In the paper, fuzzy rules tune the switching action; here a smooth boundary layer stands in for them.</p>
-        <a href="#publications" data-q="Exoskeleton">Related papers</a></figcaption>
+        <a href="publications.html?q=Exoskeleton">Related papers</a></figcaption>
       </figure>
       <figure class="card rim-card">
         <canvas data-demo="cps" role="img" aria-label="A networked control loop: packets travel from sensor to controller to actuator with random delays and occasional losses, and the output is compared with the same loop without a network"></canvas>
         <figcaption><span class="eyebrow">Cyber-physical systems · Networked control</span><b>Control over an imperfect network</b>
         <p>Sensor and control packets of a servo loop cross a network with random delays and occasional losses (bars below). Compare the networked response with the same controller wired directly. Modelling and compensating such delays is the topic of the TrueTime and networked-control papers.</p>
-        <a href="#publications" data-q="Network">Related papers</a></figcaption>
+        <a href="publications.html?q=Network">Related papers</a></figcaption>
       </figure>
       <figure class="card rim-card">
         <canvas data-demo="plc" role="img" aria-label="A PLC controls a bottle filling conveyor; the ladder logic rungs light up as the conveyor, valve and counter switch"></canvas>
@@ -107,419 +147,16 @@
       </figure>
     </div>
   </div>
-</div>
-<main class="wrap">
-
-  <section id="about">
-    <h2>About</h2>
-    <div class="grid2">
-      <div>
-        <p>Dr. Saravanakumar Gurusamy is an Associate Professor of Electrical and Electronics Engineering at Presidency University, Bengaluru, with more than 18 years of teaching and 8 years of research experience in instrumentation, control, robotics and automation. He holds a Ph.D. in Instrumentation and Control Engineering from Kalasalingam Academy of Research and Education, an M.Tech in Control and Instrumentation Engineering (First Class with Distinction) from Thiagarajar College of Engineering, and a B.E. in Electronics and Instrumentation Engineering from National Engineering College.</p>
-        <p>From 2019 to 2025 he was Associate Professor of Electrical Automation and Control Technology at the FDRE Technical and Vocational Training Institute (FTI), Addis Ababa, where he taught and coordinated the MSc programme, revised postgraduate curricula, supervised more than 40 MSc theses, and was a member of the LUBAN Workshop Robotics and AI Centre. Earlier he taught at the University of Gondar, where he set up control, instrumentation and automation laboratories and mentored the RoboSoccer team to second prize at AfRoboCup 2018, and at Kalasalingam Academy of Research and Education, where he coordinated the NI LabVIEW Academy.</p>
-        <p>His research covers metaheuristic algorithms for system identification and PID controller tuning, model predictive and adaptive control, autonomous vehicles, mobile robotics and digital twins. He is a Senior Member of IEEE and serves as Secretary of the IEEE Ethiopia Subsection.</p>
-      </div>
-      <div>
-        <div class="card">
-          <h3>Research interests</h3>
-          <div class="chips">
-            <span>Evolutionary algorithms for control</span><span>Nonlinear system identification</span><span>Multivariable PID control</span><span>Model predictive control</span><span>Adaptive control</span><span>Autonomous vehicles</span><span>Mobile robotics &amp; exoskeletons</span><span>Digital twins</span>
-          </div>
-        </div>
-        <div class="stats">
-          <div><b>32</b><small>Publications</small></div>
-          <div><b>450+</b><small>Citations</small></div>
-          <div><b>11</b><small>h-index</small></div>
-          <div><b>18+</b><small>Years teaching</small></div>
-          <div><b>41</b><small>MSc theses supervised</small></div>
-          <div><b>24</b><small>UG projects guided</small></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="research">
-    <h2>Research</h2>
-    <p style="color:var(--muted);margin-top:-8px">Dr. Gurusamy's research applies optimisation, estimation and learning to the modelling and control of real engineering systems, from process plants and networked automation to autonomous vehicles and assistive robots. Click a topic below to see the related papers in the Publications list below.</p>
-
-    <h3 class="teach-h">Research areas</h3>
-    <div class="rareas">
-      <div class="card rarea">
-        <span class="eyebrow">Area 01</span>
-        <h3>Metaheuristic optimisation for identification and tuning</h3>
-        <p>Genetic algorithms, differential evolution, the State Transition Algorithm and Jaya for nonlinear system identification and for tuning single and multivariable PID controllers. This was the subject of his Ph.D. thesis.</p>
-        <div class="rlinks"><a href="#publications" data-q="State Transition">State Transition Algorithm</a><a href="#publications" data-q="Genetic Algorithm">Genetic algorithms</a><a href="#publications" data-q="Differential Evolution">Differential evolution</a></div>
-      </div>
-      <div class="card rarea">
-        <span class="eyebrow">Area 02</span>
-        <h3>Advanced, adaptive and networked control</h3>
-        <p>Model reference adaptive control, model predictive control, fractional-order PID, cascade control of unstable processes with dead time, and control over networks with random communication delays.</p>
-        <div class="rlinks"><a href="#publications" data-q="Adaptive">Adaptive control</a><a href="#publications" data-q="Cascade">Cascade control</a><a href="#publications" data-q="Networked">Networked control</a></div>
-      </div>
-      <div class="card rarea">
-        <span class="eyebrow">Area 03</span>
-        <h3>Autonomous vehicles and robotics</h3>
-        <p>Path planning with nonlinear state estimation and infrastructure-to-vehicle communication, optimisation-based planning around moving obstacles, and sliding mode control for lower limb exoskeletons.</p>
-        <div class="rlinks"><a href="#publications" data-q="Path">Path planning</a><a href="#publications" data-q="Exoskeleton">Exoskeletons</a><a href="#publications" data-q="Vehicle">Electric vehicles</a></div>
-      </div>
-      <div class="card rarea">
-        <span class="eyebrow">Area 04</span>
-        <h3>AI, data-driven modelling and digital twins</h3>
-        <p>Machine learning and deep learning for forecasting, condition monitoring, cyber-physical systems and healthcare signals and images, building towards digital twins of engineering systems.</p>
-        <div class="rlinks"><a href="#publications" data-q="Learning">Machine &amp; deep learning</a><a href="#publications" data-q="Forecasting">Forecasting</a><a href="#publications" data-q="Classification">Classification</a></div>
-      </div>
-    </div>
-
-    <h3 class="teach-h">Research projects</h3>
-    <!--
-      HOW TO ADD A RESEARCH PROJECT (full guide: HOW-TO-ADD-TEACHING-CONTENT.md, section 9)
-      1. Copy the block below (from <article to </article>).
-      2. Paste it as the FIRST item inside <div class="projects"> (just below this note),
-         so the newest project appears first.
-      3. Change the words. Delete any line you do not need (for example the photo or a link).
-         For the status use  Ongoing  or  Completed  and keep  class="rstatus on"  only for Ongoing.
-      4. Optional photo: put it in the folder  assets/research/  and write its file name after src=.
-
-      <article class="card project">
-        <img class="pimg" src="assets/research/my-project.jpg" alt="Short description of the photo" loading="lazy">
-        <span class="rstatus on">Ongoing</span>
-        <h3>Title of the project</h3>
-        <dl class="pmeta">
-          <dt>Period</dt><dd>2026 – 2028</dd>
-          <dt>Funding</dt><dd>Name of the funding agency · amount (optional)</dd>
-          <dt>Role</dt><dd>Principal Investigator</dd>
-          <dt>Partners</dt><dd>Partner university or industry (optional)</dd>
-        </dl>
-        <p>Two or three sentences about the aim of the project and what it produced.</p>
-        <div class="plinks"><a href="https://example.com" target="_blank" rel="noopener">Project page</a><a href="assets/pdf/my-report.pdf">Report (PDF)</a></div>
-      </article>
-
-      To remove a project, delete everything from its <article line to its </article> line.
-    -->
-    <div class="projects">
-      <article class="card project">
-        <span class="rstatus">Completed</span>
-        <h3>Clean energy skills training for small-scale vendors in Ethiopia</h3>
-        <dl class="pmeta">
-          <dt>Period</dt><dd>2019 – 2025 (at FTI, Addis Ababa)</dd>
-          <dt>Funding</dt><dd>GIZ Energising Development (EnDev) Ethiopia</dd>
-          <dt>Role</dt><dd>Secured the grant and delivered the training</dd>
-        </dl>
-        <p>Technical training on electric stove standardisation and labelling, and on solar PV and solar thermal systems, for small-scale vendors. Part of the institute's technology transfer and community service work, supporting SDG 7 (affordable and clean energy).</p>
-      </article>
-      <article class="card project">
-        <span class="rstatus">Completed</span>
-        <h3>Metaheuristic algorithms for nonlinear system identification and multivariable PID tuning</h3>
-        <dl class="pmeta">
-          <dt>Period</dt><dd>2011 – 2017</dd>
-          <dt>Type</dt><dd>Doctoral research, Kalasalingam Academy of Research and Education</dd>
-          <dt>Role</dt><dd>Doctoral researcher</dd>
-        </dl>
-        <p>Developed and compared evolutionary and State Transition Algorithm based methods to identify nonlinear process models and to tune centralised and decentralised PID controllers for benchmark multivariable plants such as distillation columns.</p>
-        <div class="plinks"><a href="#publications" data-q="State Transition">Related papers</a></div>
-      </article>
-    </div>
-
-    <h3 class="teach-h" id="publications">Publications</h3>
-    <p style="color:var(--muted);margin-top:-8px">21 journal articles and 11 conference papers (2012–2025). For citations and the latest list see <a href="https://scholar.google.com/citations?user=2VeSyhEAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
-    <div class="toolbar">
-      <input id="q" type="search" placeholder="Search titles, authors or venues…" aria-label="Search publications">
-      <button class="on" data-k="all">All</button><button data-k="Journal">Journals (21)</button><button data-k="Conference">Conferences (11)</button>
-    </div>
-    <div id="publist"><h3 class="year">2025</h3><ol class="pubs">
-<li class="pub" data-kind="Journal"><span class="tag">Journal · SCI (Q1)</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Fuzzy+Sliding+Mode+Control+for+Dynamic+Walking+Assistance+in+Lower+Limb+Exoskeletons%22" target="_blank" rel="noopener">Fuzzy Sliding Mode Control for Dynamic Walking Assistance in Lower Limb Exoskeletons</a>
-<div class="pauth">T. Hailemariam Gebrecherkos, A. Gebrehiwot Berhe, <strong>Saravanakumar Gurusamy</strong> and C. M. Abdissa</div><div class="pvenue">IEEE Access, vol. 13, pp. 161235-161249, 2025</div></li>
-</ol>
-<h3 class="year">2024</h3><ol class="pubs">
-<li class="pub" data-kind="Journal"><span class="tag">Journal · SCI (Q1)</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Frequency-hopping+along+with+resolution-turning+for+fast+and+enhanced+reconstruction+in+ultrasound+tomography%22" target="_blank" rel="noopener">Frequency-hopping along with resolution-turning for fast and enhanced reconstruction in ultrasound tomography</a>
-<div class="pauth">Quang-Huy Tran, Bhisham Sharma, Luong Thi Theu, Duc-Tan Tran, Subrata Chowdhury, Chandran Karthik, and <strong>Saravanakumar Gurusamy</strong></div><div class="pvenue">Scientific Reports, vol. 14, no. 1, pp. 15483, 2024</div></li>
-</ol>
-<h3 class="year">2023</h3><ol class="pubs">
-<li class="pub" data-kind="Journal"><span class="tag">Journal · Scopus (Q2)</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Prediction+of+Flank+Wear+during+Turning+of+EN8+Steel+with+Cutting+Force+Signals+Using+a+Deep+Learning+Approach%22" target="_blank" rel="noopener">Prediction of Flank Wear during Turning of EN8 Steel with Cutting Force Signals Using a Deep Learning Approach</a>
-<div class="pauth">S. K. Thangarasu, T. Mohanraj, K. Devendran, M. Rajalakshmi, S. Chowdhury, and <strong>Saravanakumar Gurusamy</strong></div><div class="pvenue">Mathematical Problems in Engineering, vol. 2023, pp. 1–12, 2023</div></li>
-<li class="pub" data-kind="Journal"><span class="tag">Journal · SCI (Q1)</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Tikhonov+Regularization+and+Perturbation-Level+Tuning+for+the+CNM+in+Pharmacokinetics%22" target="_blank" rel="noopener">Tikhonov Regularization and Perturbation-Level Tuning for the CNM in Pharmacokinetics</a>
-<div class="pauth">Luong Thi Theu, Quang-Huy Tran, Bhisham Sharma, Duc-Tan Tran, Subrata Chowdhury, Chandran Karthik, and <strong>Saravanakumar Gurusamy</strong></div><div class="pvenue">IEEE Access, vol. 11, pp. 30057–30068, 2023</div></li>
-</ol>
-<h3 class="year">2022</h3><ol class="pubs">
-<li class="pub" data-kind="Journal"><span class="tag">Journal · Scopus (Q3)</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Parameter+Evaluation+of+a+Nonlinear+Muskingum+Model+Using+a+Constrained+Self-Adaptive+Differential+Evolution+Algorithm%22" target="_blank" rel="noopener">Parameter Evaluation of a Nonlinear Muskingum Model Using a Constrained Self-Adaptive Differential Evolution Algorithm</a>
-<div class="pauth">K. M. A. Kadhar, N. Natarajan, M. Vasudevan, and <strong>Saravanakumar Gurusamy</strong></div><div class="pvenue">Water Practice and Technology, vol. 17, no. 11, pp. 2396–2407, 2022</div></li>
-<li class="pub" data-kind="Journal"><span class="tag">Journal · Scopus (Q2)</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Machine+Learning+Approach+on+Time+Series+for+PV-Solar+Energy%22" target="_blank" rel="noopener">Machine Learning Approach on Time Series for PV-Solar Energy</a>
-<div class="pauth">S. Sivakumar, B. Neeraja, M. Jamuna Rani, Harishchander Anandaram, S. Ramya, Girish Padhan, and <strong>Saravanakumar Gurusamy</strong></div><div class="pvenue">Advances in Materials Science and Engineering, 2022</div></li>
-</ol>
-<h3 class="year">2021</h3><ol class="pubs">
-<li class="pub" data-kind="Journal"><span class="tag">Journal · Scopus (Q2)</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Current-Fed+Bidirectional+DC–DC+Converter+Topology+for+Wireless+Charging+System+Electrical+Vehicle+Applications%22" target="_blank" rel="noopener">Current-Fed Bidirectional DC–DC Converter Topology for Wireless Charging System Electrical Vehicle Applications</a>
-<div class="pauth">P. S. Subudhi, M. Thilagaraj, S. Ganesh, S. Diwakaran, P. Naveen, <strong>Saravanakumar Gurusamy</strong>, and M. Pallikonda Rajasekaran</div><div class="pvenue">Wireless Communications and Mobile Computing, 2021</div></li>
-<li class="pub" data-kind="Journal"><span class="tag">Journal · Scopus (Q2)</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Eye-Movement+Signal+Classification+for+Developing+Human–Computer+Interface+Using+Electrooculogram%22" target="_blank" rel="noopener">Eye-Movement Signal Classification for Developing Human–Computer Interface Using Electrooculogram</a>
-<div class="pauth">M. Thilagaraj, B. Dwarakanath, S. Ramkumar, K. Karthikeyan, A. Prabhu, <strong>Saravanakumar Gurusamy</strong>, M. P. Rajasekaran, and N. Arunkumar</div><div class="pvenue">Journal of Healthcare Engineering, 2021</div></li>
-<li class="pub" data-kind="Journal"><span class="tag">Journal · SCI (Q1)</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22A+Novel+Method+for+Multivariant+Pneumonia+Classification+Based+on+Hybrid+CNN–PCA+Feature+Extraction+Using+Extreme+Learning+Machine+with+CXR+Images%22" target="_blank" rel="noopener">A Novel Method for Multivariant Pneumonia Classification Based on Hybrid CNN–PCA Feature Extraction Using Extreme Learning Machine with CXR Images</a>
-<div class="pauth">Goni M. Nahiduzzaman, M. S. Anower, M. R. Islam, M. Ahsan, J. Haider, <strong>Saravanakumar Gurusamy</strong>, R. Hassan, and M. R. Islam</div><div class="pvenue">IEEE Access, vol. 10, pp. 227–235, 2021</div></li>
-<li class="pub" data-kind="Journal"><span class="tag">Journal · SCI (Q3)</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Estimating+the+Survival+of+Aqua+Fauna+by+Image‑Analysis+Techniques+from+Video+Sequences+of+Pond+Aquaculture%22" target="_blank" rel="noopener">Estimating the Survival of Aqua Fauna by Image‑Analysis Techniques from Video Sequences of Pond Aquaculture</a>
-<div class="pauth">S. R. Palani, D. Durairaj, K. Balasubramaniyan, and <strong>Saravanakumar Gurusamy</strong></div><div class="pvenue">AgroLife Scientific Journal, vol. 10, no. 1, pp. 227–235, 2021</div></li>
-<li class="pub" data-kind="Journal"><span class="tag">Journal · SCI (Q1)</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22A+Hybrid+Personalized+Scientific+Paper+Recommendation+Approach+Integrating+Public+Contextual+Metadata%22" target="_blank" rel="noopener">A Hybrid Personalized Scientific Paper Recommendation Approach Integrating Public Contextual Metadata</a>
-<div class="pauth">Nazmus Sakib, Rodina Binti Ahmad, Mominul Ahsan, Md Abdul Based, Khalid Haruna, Julfikar Haider, and <strong>Saravanakumar Gurusamy</strong></div><div class="pvenue">IEEE Access, 2021</div></li>
-<li class="pub" data-kind="Journal"><span class="tag">Journal · SCI (Q1)</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Photonic+Crystal+Fiber‑Based+Biosensor+for+Pseudomonas+Bacteria+Detection:+A+Simulation+Study%22" target="_blank" rel="noopener">Photonic Crystal Fiber‑Based Biosensor for Pseudomonas Bacteria Detection: A Simulation Study</a>
-<div class="pauth">N. Jahan, M. M. Rahman, M. Ahsan, M. A. Based, M. M. Rana, <strong>Saravanakumar Gurusamy</strong>, and J. Haider</div><div class="pvenue">IEEE Access, vol. 9, pp. 42206–42215, 2021</div></li>
-</ol>
-<h3 class="year">2020</h3><ol class="pubs">
-<li class="pub" data-kind="Journal"><span class="tag">Journal · SCI (Q1)</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Modified+Cascade+Controller+Design+for+Unstable+Processes+with+Large+Dead+Time%22" target="_blank" rel="noopener">Modified Cascade Controller Design for Unstable Processes with Large Dead Time</a>
-<div class="pauth">K. Chandran, R. Murugesan, <strong>Saravanakumar Gurusamy</strong>, Asan K. Mohideen, S. Pandiyan, A. Nayyar, M. Abouhawwash, and Y. Nam</div><div class="pvenue">IEEE Access, vol. 8, pp. 157022–157036, 2020</div></li>
-</ol>
-<h3 class="year">2019</h3><ol class="pubs">
-<li class="pub" data-kind="Conference"><span class="tag">Conference · Scopus</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Life-Time+Maximization+of+Wireless+Sensor+Network+Using+Jaya+Algorithm%22" target="_blank" rel="noopener">Life-Time Maximization of Wireless Sensor Network Using Jaya Algorithm</a>
-<div class="pauth">C. Jency, <strong>Saravanakumar Gurusamy</strong>, and K. M. A. Kadher</div><div class="pvenue">2019 IEEE International Conference on Clean Energy and Energy Efficient Electronics Circuit for Sustainable Development (INCCES), 2019</div></li>
-<li class="pub" data-kind="Journal"><span class="tag">Journal</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Environmental+Condition+Monitoring+System+of+Textile+Industry+for+Sustainable+Development+Goal%22" target="_blank" rel="noopener">Environmental Condition Monitoring System of Textile Industry for Sustainable Development Goal</a>
-<div class="pauth"><strong>Saravanakumar Gurusamy</strong>, C. V. Baalachandar, and Mohaideen Abdul Kadhar</div><div class="pvenue">International Journal of Innovative Technology and Exploring Engineering, vol. 9, pp. 986–991, 2019</div></li>
-</ol>
-<h3 class="year">2018</h3><ol class="pubs">
-<li class="pub" data-kind="Journal"><span class="tag">Journal · Scopus (Q4)</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Path‑Planning+in+Autonomous+Electric+Vehicle+Using+Nonlinear+State+Estimation+and+Behaviour‑Based+Controllers%22" target="_blank" rel="noopener">Path‑Planning in Autonomous Electric Vehicle Using Nonlinear State Estimation and Behaviour‑Based Controllers</a>
-<div class="pauth">B. Subathra, <strong>Saravanakumar Gurusamy</strong>, K. Ramkumar, S. Srinivasan, and N. Muthukumar</div><div class="pvenue">International Journal of Vehicle Systems Modelling and Testing, vol. 12, pp. 304–319, 2018</div></li>
-<li class="pub" data-kind="Journal"><span class="tag">Journal · Scopus</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Adaptive+Controller+for+Networked+Control+Systems+Subjected+to+Random+Communication+Delays%22" target="_blank" rel="noopener">Adaptive Controller for Networked Control Systems Subjected to Random Communication Delays</a>
-<div class="pauth">Seshadhri Srinivasan, <strong>Saravanakumar Gurusamy</strong>, B. Subathra, N. Sundarajan, U. Kotta, and S. Ramasamy</div><div class="pvenue">Advances in Intelligent Systems and Computing, vol. 633, pp. 78–94, 2018</div></li>
-</ol>
-<h3 class="year">2016</h3><ol class="pubs">
-<li class="pub" data-kind="Conference"><span class="tag">Conference · Scopus</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Extended+Kalman+Filter+Based+Path-+Planning+Algorithm+for+Autonomous+Vehicles+with+I2V+Communication%22" target="_blank" rel="noopener">Extended Kalman Filter Based Path- Planning Algorithm for Autonomous Vehicles with I2V Communication</a>
-<div class="pauth">D. Ganesha Perumal, B. Subathra, <strong>G. Saravanakumar</strong>, and Seshadhri Srinivasan</div><div class="pvenue">IFAC-PapersOnLine, 2016</div></li>
-<li class="pub" data-kind="Conference"><span class="tag">Conference · Scopus</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Dynamic+State+Transition+Algorithm+(DSTA)+Based+Tuning+of+Centralized+PID+Controller+for+the+Distillation+Column%22" target="_blank" rel="noopener">Dynamic State Transition Algorithm (DSTA) Based Tuning of Centralized PID Controller for the Distillation Column</a>
-<div class="pauth"><strong>Saravanakumar Gurusamy</strong>, K. Valarmathi, M. Pallikonda Rajasekaran, Seshadhri Srinivasan, Willjuice M. Iruthayarajan, and Valentina E. Balas</div><div class="pvenue">Springer International Conference on Soft Computing Systems (ICSCS), 2016</div></li>
-<li class="pub" data-kind="Journal"><span class="tag">Journal · SCI (Q2)</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22MILP‑Based+Autonomous+Vehicle+Path‑Planning+Controller+for+Unknown+Environments+with+Dynamic+Obstacles%22" target="_blank" rel="noopener">MILP‑Based Autonomous Vehicle Path‑Planning Controller for Unknown Environments with Dynamic Obstacles</a>
-<div class="pauth">D. Ganesha Perumal, Seshadhri Srinivasan, B. Subathra, <strong>Saravanakumar Gurusamy</strong>, and Ramakalyan Ayyagari</div><div class="pvenue">International Journal of Heavy Vehicle Systems, vol. 23, no. 4, pp. 350–369, 2016</div></li>
-<li class="pub" data-kind="Journal"><span class="tag">Journal · Scopus (Q3)</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Lagrangian‑Based+State+Transition+Algorithm+for+Tuning+Multivariable+Decentralized+Controller%22" target="_blank" rel="noopener">Lagrangian‑Based State Transition Algorithm for Tuning Multivariable Decentralized Controller</a>
-<div class="pauth">Seshadhri Srinivasan, <strong>Saravanakumar Gurusamy</strong>, K. Valarmathi, and Willjuice M. Iruthayarajan</div><div class="pvenue">International Journal of Advanced Intelligence Paradigms, 2016</div></li>
-</ol>
-<h3 class="year">2015</h3><ol class="pubs">
-<li class="pub" data-kind="Conference"><span class="tag">Conference · Scopus</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Modelling+Time-Varying+Delays+in+Networked+Automation+Systems+with+Heterogeneous+Networks+Using+Machine+Learning+Techniques%22" target="_blank" rel="noopener">Modelling Time-Varying Delays in Networked Automation Systems with Heterogeneous Networks Using Machine Learning Techniques</a>
-<div class="pauth">Seshadhri Srinivasan, Furio Buonopane, <strong>Saravanakumar Gurusamy</strong>, B. Subathra, and Srini Ramaswamy</div><div class="pvenue">2015 IEEE International Conference on Automation Science and Engineering (CASE), 2015</div></li>
-<li class="pub" data-kind="Conference"><span class="tag">Conference · Scopus</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22On+Simulating+Processor+Schedules+and+Network+Protocols+within+CPS+Using+TrueTime%22" target="_blank" rel="noopener">On Simulating Processor Schedules and Network Protocols within CPS Using TrueTime</a>
-<div class="pauth">Sreram Balasubramaniyan, B. Subathra, R. C. Hemesh, <strong>Saravanakumar Gurusamy</strong>, and Seshadhri Srinivasan</div><div class="pvenue">2015 IEEE International Conference on Computational Intelligence and Computing Research (ICCIC), 2015</div></li>
-<li class="pub" data-kind="Conference"><span class="tag">Conference · Scopus</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22State+Transition+Algorithm+(STA)+Based+Tuning+of+Integer+and+Fractional-Order+PID+Controller+for+Benchmark+System%22" target="_blank" rel="noopener">State Transition Algorithm (STA) Based Tuning of Integer and Fractional-Order PID Controller for Benchmark System</a>
-<div class="pauth"><strong>Saravanakumar Gurusamy</strong>, K. Valarmathi, M. Pallikonda Rajasekaran, Seshadhri Srinivasan, and K. A. Mohaideen</div><div class="pvenue">2015 IEEE International Conference on Computational Intelligence and Computing Research (ICCIC), 2015</div></li>
-<li class="pub" data-kind="Journal"><span class="tag">Journal · SCI (Q2)</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Tuning+Multivariable+Decentralized+PID+Controller+Using+State+Transition+Algorithm%22" target="_blank" rel="noopener">Tuning Multivariable Decentralized PID Controller Using State Transition Algorithm</a>
-<div class="pauth"><strong>Saravanakumar Gurusamy</strong>, K. Valarmathi, M. Pallikonda Rajasekaran, Seshadhri Srinivasan, and Willjuice M. Iruthayarajan</div><div class="pvenue">Studies in Informatics and Control, vol. 24, no. 4, pp. 367–378, 2015</div></li>
-<li class="pub" data-kind="Journal"><span class="tag">Journal</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22An+Approach+for+Short‑Term+Load+Forecasting+Using+RBFNN+in+the+Smart+Grid%22" target="_blank" rel="noopener">An Approach for Short‑Term Load Forecasting Using RBFNN in the Smart Grid</a>
-<div class="pauth">Satheesh Kumar, <strong>Saravanakumar Gurusamy</strong>, B. Subathra, and Seshadhri Srinivasan</div><div class="pvenue">International Journal of Control Theory and Applications, vol. 8, no. 5, pp. 2169–2177, 2015</div></li>
-</ol>
-<h3 class="year">2014</h3><ol class="pubs">
-<li class="pub" data-kind="Conference"><span class="tag">Conference · Scopus</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Nonlinear+State+Estimation+Based+Predictive+Path-Planning+Algorithm+Using+Infrastructure-to-Vehicle+(I2V)+Communication+for+Intelligent+Vehicle%22" target="_blank" rel="noopener">Nonlinear State Estimation Based Predictive Path-Planning Algorithm Using Infrastructure-to-Vehicle (I2V) Communication for Intelligent Vehicle</a>
-<div class="pauth">D. Ganesha Perumal, <strong>Saravanakumar Gurusamy</strong>, B. Subathra, Seshadhri Srinivasan, and Srini Ramaswamy</div><div class="pvenue">Proceedings of the 2nd International Conference on Emerging Research in Computing, Information, Communication and Applications (ERCICA), 2014</div></li>
-</ol>
-<h3 class="year">2013</h3><ol class="pubs">
-<li class="pub" data-kind="Conference"><span class="tag">Conference · Scopus</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Temperature+Control+of+Greenhouse+System+Using+Evolutionary+Computation%22" target="_blank" rel="noopener">Temperature Control of Greenhouse System Using Evolutionary Computation</a>
-<div class="pauth">R. Umashankari, K. Valarmathi, and <strong>Saravanakumar Gurusamy</strong></div><div class="pvenue">2013 International Conference on Energy Efficient Technologies for Sustainability (ICEETS), 2013</div></li>
-<li class="pub" data-kind="Journal"><span class="tag">Journal · SCI (Q1)</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Real‑Coded+Genetic+Algorithm+for+System+Identification+and+Tuning+of+a+Modified+Model+Reference+Adaptive+Controller+for+a+Hybrid+Tank+System%22" target="_blank" rel="noopener">Real‑Coded Genetic Algorithm for System Identification and Tuning of a Modified Model Reference Adaptive Controller for a Hybrid Tank System</a>
-<div class="pauth">Asan Mohideen, <strong>Saravanakumar Gurusamy</strong>, K. Valarmathi, D. Devaraj, and T. K. Radhakrishnan</div><div class="pvenue">Applied Mathematical Modelling, vol. 37, no. 6, pp. 3829–3847, 2013</div></li>
-</ol>
-<h3 class="year">2012</h3><ol class="pubs">
-<li class="pub" data-kind="Conference"><span class="tag">Conference</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Nonlinear+Identification+of+pH+Processes+Using+an+NNARX+Model%22" target="_blank" rel="noopener">Nonlinear Identification of pH Processes Using an NNARX Model</a>
-<div class="pauth">M. Rajalakshmi, <strong>Saravanakumar Gurusamy</strong>, and C. Karthik</div><div class="pvenue">Proceedings of the International Conference on Computing and Control Engineering (ICCCE), 2012</div></li>
-<li class="pub" data-kind="Conference"><span class="tag">Conference</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Subspace+Identification+and+Controller+Design+for+a+Distillation+Column%22" target="_blank" rel="noopener">Subspace Identification and Controller Design for a Distillation Column</a>
-<div class="pauth">S. Meenakshi and <strong>Saravanakumar Gurusamy</strong></div><div class="pvenue">International Conference on Computing and Control Engineering (ICCCE), 2012</div></li>
-<li class="pub" data-kind="Conference"><span class="tag">Conference</span>
-<a class="ptitle" href="https://scholar.google.com/scholar?q=%22Speed+Control+of+Three-Phase+Induction+Motor+Using+a+Digital+Signal+Processor+(TMS320F2407)%22" target="_blank" rel="noopener">Speed Control of Three-Phase Induction Motor Using a Digital Signal Processor (TMS320F2407)</a>
-<div class="pauth">K. Mohaideen Abdul Kadhar, M. Saravanan, and <strong>Saravanakumar Gurusamy</strong></div><div class="pvenue">International Conference on Recent Advancements in Electrical Sciences (ICRAES), 2012</div></li>
-</ol></div>
-    <p class="empty" id="none">No publications match your search.</p>
-  </section>
-
-  <section id="teaching">
-    <h2>Teaching</h2>
-    <h3 class="teach-h">Current courses <span class="now-badge">Now teaching</span></h3>
-    <div class="card current-card">
-      <p class="where">Presidency University, Bengaluru · B.Tech Electrical and Electronics Engineering · 2025 to present</p>
-      <!-- To list a current course: add it to CURRENT in gen/courses.py, or paste a line like
-           <li><a href="courses/control-systems.html">Control Systems</a></li> inside the list -->
-      <ul class="course-list">
-        <li><a href="courses/control-system-engineering.html">Control System Engineering<span class="badge">EEE2510 · Full course</span></a></li>
-        <li><a href="courses/control-system-engineering-laboratory.html">Control System Engineering Laboratory<span class="badge">EEE2563</span></a></li>
-        <li><a href="courses/fundamentals-of-industrial-automation.html">Fundamentals of Industrial Automation<span class="badge">EEE3102</span></a></li>
-      </ul>
-    </div>
-    <h3 class="teach-h">Robotics Interactive <span class="badge" style="margin-left:0">3D simulator</span></h3>
-    <div class="card ri-home">
-      <p style="margin:0 0 10px">A browser simulator for six-axis industrial robot arms of the KUKA, ABB and FANUC classes: Denavit&ndash;Hartenberg frames, forward and inverse kinematics, the Jacobian and singularities, Newton&ndash;Euler dynamics and joint-space control with live plots. It runs offline in a classroom and is separate from the course pages.</p>
-      <ul class="course-list">
-        <li><a href="courses/robotics-interactive.html">Kinematics and dynamics of industrial robot arms<span class="badge">KUKA · ABB · FANUC classes</span></a></li>
-      </ul>
-    </div>
-    <h3 class="teach-h">Past courses</h3>
-    <p style="color:var(--muted);margin-top:-4px">Undergraduate and postgraduate courses and laboratories taught at KARE (India), the University of Gondar and FTI (Ethiopia). Open a course for notes, slides, live simulations and animations.</p>
-    <div class="grid2 even">
-      <div class="card"><h3>Undergraduate</h3><ul class="course-list">
-        <li><a href="courses/control-systems.html">Control Systems<span class="badge">Live simulations</span></a></li>
-        <li><a href="courses/control-system-design.html">Control System Design</a></li>
-        <li><a href="courses/process-dynamics-and-control.html">Process Dynamics and Control<span class="badge">Full course</span></a></li>
-        <li><a href="courses/process-control-fundamentals.html">Process Control Fundamentals</a></li>
-        <li><a href="courses/process-control-laboratory.html">Process Control Laboratory</a></li>
-        <li><a href="courses/industrial-automation.html">Industrial Automation</a></li>
-        <li><a href="courses/programmable-logic-controllers.html">Programmable Logic Controllers</a></li>
-        <li><a href="courses/introduction-to-robotics.html">Introduction to Robotics</a></li>
-        <li><a href="courses/robotics-and-automation.html">Robotics and Automation</a></li>
-        <li><a href="courses/electrical-measurement-and-instrumentation.html">Electrical Measurement and Instrumentation</a></li>
-        <li><a href="courses/electrical-and-electronics-instrumentation.html">Electrical and Electronics Instrumentation</a></li>
-        <li><a href="courses/instrumentation-and-control-in-petrochemical-industries.html">Instrumentation and Control in Petrochemical Industries</a></li>
-        <li><a href="courses/microprocessors-and-microcontrollers.html">Microprocessors and Microcontrollers</a></li>
-        <li><a href="courses/network-analysis-and-synthesis.html">Network Analysis and Synthesis</a></li>
-        <li><a href="courses/virtual-instrumentation.html">Virtual Instrumentation</a></li>
-        <li><a href="courses/digital-control-systems.html">Digital Control Systems</a></li>
-      </ul></div>
-      <div class="card"><h3>Postgraduate</h3><ul class="course-list">
-        <li><a href="courses/linear-control-systems.html">Linear Control Systems</a></li>
-        <li><a href="courses/linear-and-nonlinear-system-theory.html">Linear and Nonlinear System Theory<span class="badge">Live simulations</span></a></li>
-        <li><a href="courses/nonlinear-control.html">Nonlinear Control<span class="badge">Live simulations</span></a></li>
-        <li><a href="courses/adaptive-control-systems.html">Adaptive Control Systems</a></li>
-        <li><a href="courses/system-identification-and-adaptive-control.html">System Identification and Adaptive Control</a></li>
-        <li><a href="courses/intelligent-control.html">Intelligent Control</a></li>
-        <li><a href="courses/advanced-process-control.html">Advanced Process Control</a></li>
-        <li><a href="courses/digital-control-systems.html">Digital Control Systems</a></li>
-        <li><a href="courses/industrial-automation-and-robotics.html">Industrial Automation and Robotics</a></li>
-        <li><a href="courses/virtual-instrumentation.html">Virtual Instrumentation</a></li>
-        <li><a href="courses/technology-research-methods.html">Technology Research Methods</a></li>
-      </ul></div>
-    </div>
-  </section>
-
-  <section id="experience">
-    <h2>Experience &amp; Education</h2>
-    <div class="grid2 even">
-      <div><h3 style="margin-bottom:16px">Positions</h3><ul class="timeline">
-        <li><div class="when">2025 – Present</div><div class="what">Associate Professor, Electrical and Electronics Engineering</div><div class="where">Presidency University, Bengaluru, India</div></li>
-        <li><div class="when">2019 – 2025</div><div class="what">Associate Professor, Electrical Automation and Control Technology</div><div class="where">FDRE Technical and Vocational Training Institute (FTI), Addis Ababa, Ethiopia</div></li>
-        <li><div class="when">2018 – 2019</div><div class="what">Senior Assistant Professor</div><div class="where">Kalasalingam Academy of Research and Education, Srivilliputhur, India</div></li>
-        <li><div class="when">2014 – 2018</div><div class="what">Lecturer, Electrical and Computer Engineering</div><div class="where">University of Gondar, Ethiopia</div></li>
-        <li><div class="when">2009 – 2014</div><div class="what">Assistant Professor, Instrumentation and Control Engineering</div><div class="where">Kalasalingam Academy of Research and Education, Srivilliputhur, India</div></li>
-        <li><div class="when">2004 – 2007</div><div class="what">Lecturer, Electronics and Communication</div><div class="where">Lakshmi Ammal Polytechnic College, Kovilpatti, India</div></li>
-      </ul></div>
-      <div><h3 style="margin-bottom:16px">Education</h3><ul class="timeline">
-        <li><div class="when">2011 – 2017</div><div class="what">Ph.D., Instrumentation and Control Engineering</div><div class="where">Kalasalingam Academy of Research and Education<br><i>Thesis: Metaheuristic Algorithms for the Identification of Nonlinear Systems and Multivariable PID Controller Tuning</i></div></li>
-        <li><div class="when">2007 – 2009</div><div class="what">M.Tech, Control and Instrumentation Engineering</div><div class="where">Thiagarajar College of Engineering · First Class with Distinction<br><i>Thesis: Evolutionary Algorithm based Volterra System Identification</i></div></li>
-        <li><div class="when">2000 – 2004</div><div class="what">B.E., Electronics and Instrumentation Engineering</div><div class="where">National Engineering College · First Class</div></li>
-      </ul>
-      <div class="card" style="margin-top:26px"><h3>Awards &amp; recognition</h3><ul class="courses">
-        <li>Best Paper Award, ICSGSM 2021</li><li>Best Paper Award, ICSCS 2016</li><li>Young Scientist Fellowship, Tamil Nadu State Council for Science and Technology (2011)</li><li>Second Prize, paper presentation, RAYS 2001, Thiagarajar College of Engineering</li><li>Mentor of the RoboSoccer team, 2nd prize at AfRoboCup 2018</li>
-      </ul></div></div>
-    </div>
-  </section>
-
-  <section id="service">
-    <h2>Service &amp; Expertise</h2>
-    <div class="grid3">
-      <div class="card"><h3>Leadership &amp; service</h3><ul class="courses">
-        <li>Secretary, IEEE Ethiopia Subsection (2023 – 2027)</li>
-        <li>PG coordinator, MSc Electrical Automation and Control Technology, FTI</li>
-        <li>Curriculum design: MSc Instrumentation and Control, BSc Electrical and Electronics Technology, BSc Biomedical Engineering</li>
-        <li>Set up Measurement &amp; Instrumentation, Process Control and Industrial Automation labs and a Robotics Center at the University of Gondar</li>
-        <li>NI LabVIEW Academy coordinator; placement coordinator; NSS programme officer</li>
-      </ul></div>
-      <div class="card"><h3>Professional memberships</h3><ul class="courses">
-        <li>Senior Member, IEEE (Control Systems, Robotics &amp; Automation, Industry Applications societies; Sensors and Systems Councils)</li>
-        <li>Life Member, Indian Society for Technical Education (ISTE)</li>
-        <li>Member, American Society for Engineering Education (ASEE)</li>
-        <li>Life Member, International Association of Engineers (IAENG)</li>
-      </ul></div>
-      <div class="card"><h3>Technical expertise</h3><div class="chips">
-        <span>MATLAB</span><span>LabVIEW</span><span>Python</span><span>ROS</span><span>SciLab</span><span>Multisim</span><span>Proteus</span><span>Arduino</span><span>Raspberry Pi</span><span>NI hardware</span><span>PLC (AB, Siemens, ABB)</span><span>DCS (ABB AC800F)</span><span>SCADA / HMI</span>
-      </div></div>
-    </div>
-    <div class="card" style="margin-top:20px"><h3>Invited talks</h3><ul class="courses">
-      <li><b>Keynote</b>, International Conference on Artificial Intelligence &amp; Digital Twin Technology, Sivakasi (April 2023): Reinforcement Learning using the Julia Language</li>
-      <li><b>FDP session</b>: Quantum Computing, Research Perspective in Healthcare Applications (December 2024)</li>
-      <li><b>Guest lecture</b>, Virtual Instrumentation using LabVIEW, M. Kumarasamy College of Engineering (January 2013)</li>
-      <li><b>Guest lecture</b>, Fuzzy Optimization for Image Processing and Control System Applications, Sethu Institute of Technology (December 2012)</li>
-      <li><b>Workshops</b> on LabVIEW programming, Kalasalingam University (2012, 2013)</li>
-    </ul></div>
-  </section>
-
-  <section id="gallery">
-    <h2>Gallery</h2>
-    <p style="color:var(--muted);margin-top:-8px">Professional updates: talks, conferences, awards, workshops and work with students. Click a photo to see it full size.</p>
-    <!--
-      HOW TO ADD A PHOTO (full guide: HOW-TO-ADD-TEACHING-CONTENT.md, section 6)
-      1. Upload the photo to the folder  assets/gallery/   (e.g. 2026-ieee-meeting.jpg)
-      2. Copy the block below, paste it as the FIRST item inside <div class="gallery">, and change the words:
-
-      <figure class="gitem">
-        <img src="assets/gallery/2026-ieee-meeting.jpg" alt="Short description of the photo" loading="lazy">
-        <figcaption><span class="gdate">March 2026 · Talk</span><b>Title of the event</b>One sentence about it.</figcaption>
-      </figure>
-
-      To remove a photo, delete everything from its <figure class="gitem"> line to its </figure> line.
-    -->
-    <div class="gallery">
-      <figure class="gitem">
-        <img src="assets/gallery/2024-06-seminar-talk.jpg" alt="Dr. Saravanakumar Gurusamy speaking at a podium at the research conclave" loading="lazy">
-        <figcaption><span class="gdate">2024 · Research conclave</span><b>Presenting at the research conclave</b>Delivering a talk at the research conclave.</figcaption>
-      </figure>
-      <figure class="gitem">
-        <img src="assets/gallery/2024-06-seminar-panel.jpg" alt="Panel of three speakers at a table during the research conclave" loading="lazy">
-        <figcaption><span class="gdate">2024 · Research conclave</span><b>Research conclave panel</b>Panel discussion with fellow presenters at the conclave.</figcaption>
-      </figure>
-      <figure class="gitem">
-        <img src="assets/gallery/2024-weekly-seminar.jpg" alt="A presenter speaking to a full hall at the research conclave" loading="lazy">
-        <figcaption><span class="gdate">2024 · Research conclave</span><b>Research conclave session</b>Researchers and faculty at a session of the conclave.</figcaption>
-      </figure>
-      <figure class="gitem">
-        <img src="assets/gallery/embassy-of-india-panel.jpg" alt="Panel at the Embassy of India event on Indian teachers in Ethiopia" loading="lazy">
-        <figcaption><span class="gdate">Embassy of India · Panel member</span><b>Contribution of Indian Teachers in the Field of Education in Ethiopia</b>Panel member at this event organised by the Embassy of India.</figcaption>
-      </figure>
-      <figure class="gitem">
-        <img src="assets/gallery/science-museum.jpg" alt="Selfie of Dr. Saravanakumar Gurusamy in a science museum atrium with planet models" loading="lazy">
-        <figcaption><span class="gdate">Visit</span><b>At a science museum</b>A visit to a science museum.</figcaption>
-      </figure>
-      <figure class="gitem">
-        <img src="assets/gallery/2022-talk.jpg" alt="Dr. Saravanakumar Gurusamy speaking at a podium with a microphone" loading="lazy">
-        <figcaption><span class="gdate">July 2022 · Talk</span><b>Invited talk</b>Speaking at an academic event.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section id="impact">
-    <h2>Sustainable Development Goals</h2>
-    <div class="sdg">
-      <div class="card"><img src="assets/img/sdg-4.png" alt="SDG 4"><div><b>Quality Education</b><p>Improving the quality and reach of engineering education.</p></div></div>
-      <div class="card"><img src="assets/img/sdg-7.png" alt="SDG 7"><div><b>Affordable &amp; Clean Energy</b><p>Solar PV, solar thermal and electric stove training with GIZ-EnDev Ethiopia, and research on smart grids.</p></div></div>
-      <div class="card"><img src="assets/img/sdg-17.png" alt="SDG 17"><div><b>Partnerships for the Goals</b><p>International collaboration and MoUs between universities in Ethiopia, India and Romania.</p></div></div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <h2>Contact</h2>
-    <div class="contact">
-      <div class="card"><h3>Email</h3><a href="mailto:gurusaravana@ieee.org">gurusaravana@ieee.org</a></div>
-      <div class="card"><h3>Office</h3>Department of Electrical and Electronics Engineering<br>Presidency University<br>Bengaluru, India</div>
-    </div>
-  </section>
-</main>
-
-<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy</div></footer>
+<footer class="site-foot"><div class="wrap">
+  <div class="sf-grid">
+    <div><b class="sf-name">Dr. Saravanakumar Gurusamy</b>
+      <p>Associate Professor, Electrical and Electronics Engineering<br>Presidency University, Bengaluru, India</p>
+      <p><a href="mailto:gurusaravana@ieee.org">gurusaravana@ieee.org</a></p></div>
+    <div><h4>Pages</h4><nav class="sf-links"><a href="index.html">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="teaching.html">Teaching</a><a href="simulations.html">Simulations</a><a href="about.html">About</a></nav></div>
+    <div><h4>Profiles</h4><nav class="sf-links"><a href="https://scholar.google.com/citations?user=2VeSyhEAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0000-0002-7721-2613" target="_blank" rel="noopener">ORCID</a><a href="https://www.researchgate.net/profile/Saravanakumar-Gurusamy-2" target="_blank" rel="noopener">ResearchGate</a><a href="https://www.scopus.com/authid/detail.uri?authorId=57226273113" target="_blank" rel="noopener">Scopus</a><a href="https://www.linkedin.com/in/gurusaravana/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/gurusaravana" target="_blank" rel="noopener">GitHub</a></nav></div>
+  </div>
+  <p class="sf-copy">© <span id="yr"></span> Saravanakumar Gurusamy</p>
+</div></footer>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/home-demos.js"></script>
 </body>

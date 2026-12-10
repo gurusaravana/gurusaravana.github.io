@@ -31,6 +31,23 @@ q.oninput=run;btns.forEach(function(b){b.onclick=function(){btns.forEach(functio
     var all=document.querySelector('.toolbar button[data-k="all"]');if(all)all.click();
     q.value=a.dataset.q;q.oninput();
   })});
+  /* publications.html?q=Tuning opens the list already filtered (links from the Research and Home pages) */
+  var m=location.search.match(/[?&]q=([^&]*)/);
+  if(m){q.value=decodeURIComponent(m[1].replace(/\+/g,' '));q.oninput()}
+})();
+
+/* Teaching page: filter the course catalogue (All / with lessons / UG / PG / now teaching) */
+(function(){
+  var bar=document.querySelector('.cat-bar');if(!bar)return;
+  var btns=bar.querySelectorAll('button');
+  function run(f){var any=false;
+    document.querySelectorAll('.subject').forEach(function(g){var n=0;
+      g.querySelectorAll('li[data-level]').forEach(function(li){
+        var ok=f==='all'||(f==='rich'&&li.dataset.rich==='1')||(f==='now'&&li.dataset.now==='1')||li.dataset.level.split(' ').indexOf(f)>-1;
+        li.hidden=!ok;if(ok)n++});
+      g.hidden=!n;if(n)any=true});
+    document.getElementById('cat-none').style.display=any?'none':'block'}
+  btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});run(b.dataset.f)})});
 })();
 
 /* Course menu: close on outside click, on Escape, or after choosing a link */
@@ -116,4 +133,11 @@ q.oninput=run;btns.forEach(function(b){b.onclick=function(){btns.forEach(functio
     var sp=document.createElement('span');sp.className='visits';sp.textContent=' · Course visitors: '+d.count;
     foot.appendChild(sp);
   }).catch(function(){});
+})();
+
+/* Phone "Menu" button on the main pages: close on outside click or Escape */
+(function(){
+  var m=document.querySelector('details.smenu');if(!m)return;
+  document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});
 })();

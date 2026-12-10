@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulations · Dr. Saravanakumar Gurusamy</title>
+<meta name="description" content="Interactive control, process and robotics simulations that run in the browser, from the courses and research of Dr. Saravanakumar Gurusamy.">
+<link rel="icon" href="assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html">Saravanakumar G</a>
+  <nav class="links" aria-label="Site"><a href="index.html">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="teaching.html">Teaching</a><a href="simulations.html" aria-current="page">Simulations</a><a href="about.html">About</a></nav>
+  <details class="smenu"><summary aria-label="Open the site menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></summary><nav class="sm-panel" aria-label="Site menu"><a href="index.html">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="teaching.html">Teaching</a><a href="simulations.html" aria-current="page">Simulations</a><a href="about.html">About</a></nav></details>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band page-band"><div class="wrap">
+  <div class="course-head">
+    <div class="eyebrow">Simulations</div>
+    <h1>Simulations</h1>
+    <p>Every interactive model on the site in one place. They all run in your browser: move a slider and watch the system respond.</p>
+  </div>
+</div></div>
+<main class="wrap">
+  <section id="try">
+    <h2>Try one now</h2>
+    <p class="lead">A second-order system: change the damping and natural frequency and watch the step response.</p>
+    <div class="sim" data-sim="second-order"></div>
+  </section>
+
+  <!-- To add a simulation page: copy one <a class="card xcard" ...>...</a> line into the right group and change it.
+       Full guide: HOW-TO-ADD-TEACHING-CONTENT.md, section 29. -->
+  <section id="featured">
+    <h2>Featured</h2>
+    <div class="explore">
+      <a class="card xcard" href="courses/robotics-interactive.html"><span class="eyebrow">3D simulator</span><b>Robotics Interactive</b><p>Six-axis industrial arms of the KUKA, ABB and FANUC classes: DH frames, forward and inverse kinematics, the Jacobian, singularities and dynamics.</p></a>
+      <a class="card xcard" href="index.html#motion"><span class="eyebrow">Research</span><b>Research in motion</b><p>Eight small live sketches of the research: evolutionary PID tuning, adaptive control, path planning, digital twins, an exoskeleton, networked control, PLC and IEC 61499.</p></a>
+    </div>
+  </section>
+
+  <section id="cse">
+    <h2>Control System Engineering (EEE2510)</h2>
+    <div class="explore">
+      <a class="card xcard" href="courses/control-system-engineering.html#sims"><span class="eyebrow">In the lessons</span><b>Lesson simulations</b><p>The live models used inside the 19 lessons: responses, root locus, Bode plots, state space and more.</p></a>
+      <a class="card xcard" href="courses/control-system-engineering/problem-labs.html"><span class="eyebrow">Practice</span><b>Problem labs</b><p>Solve a problem on paper, then load it into the simulator and compare your numbers.</p></a>
+      <a class="card xcard" href="courses/control-system-engineering/pid-applications.html"><span class="eyebrow">PID</span><b>PID control applications</b><p>Ball and beam, magnetic levitation and an inverted pendulum on a cart, animated.</p></a>
+      <a class="card xcard" href="courses/control-system-engineering/industrial-simulations.html"><span class="eyebrow">Industry</span><b>Industrial process simulations</b><p>Tank level, two tanks, steam-heated tank temperature, conveyor drive and PID tuning rules.</p></a>
+      <a class="card xcard" href="courses/control-system-engineering/julia-simulations.html"><span class="eyebrow">Code</span><b>Julia simulations</b><p>Control examples written in Julia, with the code and interactive plots side by side.</p></a>
+      <a class="card xcard" href="courses/control-system-engineering/julia-notebook.html"><span class="eyebrow">Code</span><b>Julia notebook</b><p>The same examples as a Jupyter notebook you can download and run.</p></a>
+    </div>
+  </section>
+
+  <section id="lab">
+    <h2>Control System Engineering Laboratory (EEE2563)</h2>
+    <div class="explore">
+      <a class="card xcard" href="courses/control-system-engineering-laboratory/experiments.html"><span class="eyebrow">12 experiments</span><b>Lab experiments</b><p>Every experiment with its aim, circuit or block diagram, a simulation to try before the lab, and practice questions.</p></a>
+    </div>
+  </section>
+
+  <section id="more">
+    <h2>Other courses</h2>
+    <div class="explore">
+      <a class="card xcard" href="courses/process-dynamics-and-control.html#sims"><span class="eyebrow">Process control</span><b>Process Dynamics and Control</b><p>Tank level, first- and second-order processes, dead time, PID tuning and closed-loop stability.</p></a>
+      <a class="card xcard" href="courses/nonlinear-control.html#simulations"><span class="eyebrow">Nonlinear</span><b>Nonlinear Control</b><p>Phase plane, pendulum, describing functions and the circle criterion.</p></a>
+      <a class="card xcard" href="courses/control-systems.html#simulations"><span class="eyebrow">Classics</span><b>Control Systems</b><p>Second-order response, PID loop, mass-spring-damper and a pendulum.</p></a>
+      <a class="card xcard" href="courses/linear-and-nonlinear-system-theory.html#simulations"><span class="eyebrow">Nonlinear</span><b>Linear and Nonlinear System Theory</b><p>A swinging pendulum: small swings look linear, large ones do not.</p></a>
+    </div>
+  </section>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div class="sf-grid">
+    <div><b class="sf-name">Dr. Saravanakumar Gurusamy</b>
+      <p>Associate Professor, Electrical and Electronics Engineering<br>Presidency University, Bengaluru, India</p>
+      <p><a href="mailto:gurusaravana@ieee.org">gurusaravana@ieee.org</a></p></div>
+    <div><h4>Pages</h4><nav class="sf-links"><a href="index.html">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="teaching.html">Teaching</a><a href="simulations.html">Simulations</a><a href="about.html">About</a></nav></div>
+    <div><h4>Profiles</h4><nav class="sf-links"><a href="https://scholar.google.com/citations?user=2VeSyhEAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0000-0002-7721-2613" target="_blank" rel="noopener">ORCID</a><a href="https://www.researchgate.net/profile/Saravanakumar-Gurusamy-2" target="_blank" rel="noopener">ResearchGate</a><a href="https://www.scopus.com/authid/detail.uri?authorId=57226273113" target="_blank" rel="noopener">Scopus</a><a href="https://www.linkedin.com/in/gurusaravana/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/gurusaravana" target="_blank" rel="noopener">GitHub</a></nav></div>
+  </div>
+  <p class="sf-copy">© <span id="yr"></span> Saravanakumar Gurusamy</p>
+</div></footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/sims.js"></script>
+</body>
+</html>
