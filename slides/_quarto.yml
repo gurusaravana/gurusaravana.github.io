@@ -1,0 +1,27 @@
+# Settings shared by every slide deck in this folder.
+# The website's publish workflow runs "quarto render slides" and puts the result
+# online under gurusaravana.github.io/slides/ (see guide section 30).
+project:
+  type: default
+  output-dir: _output
+
+format:
+  revealjs:
+    theme: [default, theme.scss]
+    slide-number: true
+    hash: true
+    controls: true
+    progress: true
+    transition: fade
+    preview-links: auto
+    chalkboard: false
+    # Maths uses the site's own copy of KaTeX (decks sit two folders deep: slides/<course>/)
+    html-math-method:
+      method: katex
+      url: ../../assets/vendor/katex/
+    footer: "Saravanakumar G · gurusaravana.github.io"
+    logo: ../../assets/img/favicon1.png
+    menu:
+      side: left
+    width: 1280
+    height: 720

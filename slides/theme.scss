@@ -1,0 +1,58 @@
+/*-- scss:defaults --*/
+// Colours and fonts that match the website's Glass theme.
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+$body-bg: #f6f7ff;
+$body-color: #0f172a;
+$link-color: #4f46e5;
+$presentation-heading-color: #312e81;
+$presentation-heading-font: "Space Grotesk", Inter, system-ui, sans-serif;
+$font-family-sans-serif: Inter, system-ui, sans-serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, Menlo, monospace;
+$presentation-font-size-root: 34px;
+$presentation-h1-font-size: 2.1em;
+$presentation-h2-font-size: 1.45em;
+$code-block-bg: rgba(79, 70, 229, .06);
+
+/*-- scss:rules --*/
+.reveal .slides {
+  text-align: left;
+}
+.reveal h1, .reveal h2 {
+  letter-spacing: -.01em;
+}
+.reveal .slide-background-content {
+  background:
+    radial-gradient(700px 420px at 8% 0%, #c7d2fe 0, transparent 60%),
+    radial-gradient(600px 420px at 95% 8%, #fbcfe8 0, transparent 60%),
+    radial-gradient(800px 500px at 50% 110%, #a5f3fc 0, transparent 60%),
+    #f6f7ff;
+}
+// Title slide: gradient title like the course pages
+.reveal #title-slide .title {
+  background: linear-gradient(90deg, #4f46e5, #db2777 60%, #0ea5e9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.reveal #title-slide .subtitle { color: #475569; }
+// A glass card box: write ::: {.card} ... ::: in a slide
+.reveal .card {
+  background: rgba(255, 255, 255, .6);
+  border: 1px solid rgba(255, 255, 255, .8);
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(31, 38, 135, .12);
+  padding: .5em .8em;
+  margin: .3em 0;
+}
+.reveal .card > :first-child { margin-top: 0; }
+.reveal .card > :last-child { margin-bottom: 0; }
+// Figures: diagrams centred and on a white panel
+.reveal .slides img {
+  background: rgba(255, 255, 255, .75);
+  border-radius: 14px;
+  padding: 8px;
+}
+.reveal .slide-logo { max-height: 42px !important; }
+.reveal .footer { font-size: .45em; color: #64748b; }
+.reveal .callout { font-size: .8em; }

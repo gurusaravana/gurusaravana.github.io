@@ -1,0 +1,103 @@
+---
+title: "Introduction to control systems"
+subtitle: "Control System Engineering (EEE2510) · Lesson 1"
+author: "Dr. Saravanakumar Gurusamy"
+institute: "Department of EEE, Presidency University, Bengaluru"
+---
+
+<!--
+  SAMPLE SLIDE DECK (Quarto reveal.js).
+  How it works:
+    - Each "## Title" line starts a new slide.
+    - Write text, lists, maths ($...$) and pictures in Markdown.
+    - Save, commit to the master branch, and the website builds the slides by itself.
+  The full how-to is in HOW-TO-ADD-TEACHING-CONTENT.md, section 30.
+-->
+
+## What you will learn today
+
+- What a **control system** is, and why we build them
+- The difference between **open-loop** and **closed-loop** control
+- The names of the parts of a **feedback loop**
+- How control systems are **classified**
+
+::: {.notes}
+Speaker notes go here. Press S during the talk to open the speaker view.
+:::
+
+## A control system in its simplest form
+
+![](../../assets/img/diagrams/cs-system-block.svg){fig-align="center" width="80%"}
+
+A good control system makes the **actual response** follow the **desired response**.
+
+## Open-loop control
+
+![](../../assets/img/diagrams/cs-open-loop.svg){fig-align="center" width="92%"}
+
+- The control action does **not** depend on the output
+- A disturbance changes the output, and **nothing corrects it**
+- Examples: toaster, washing machine timer, traffic light
+
+## Closed-loop (feedback) control
+
+![](../../assets/img/diagrams/cs-closed-loop.svg){fig-align="center" width="80%"}
+
+::: {.incremental}
+- A **sensor** measures the output, and the summing junction forms the **error** $e = r - y$
+- The **controller** acts on the error until it is small
+:::
+
+## Parts of a feedback loop
+
+![](../../assets/img/diagrams/cs-feedback-anatomy.svg){fig-align="center" width="85%"}
+
+## The closed-loop transfer function
+
+For a forward path $G(s)$ and feedback path $H(s)$:
+
+$$
+T(s) = \frac{C(s)}{R(s)} = \frac{G(s)}{1 + G(s)H(s)}
+$$
+
+::: {.card}
+With unity feedback, $H(s) = 1$. When the loop gain $G(s)H(s)$ is large, $T(s) \approx 1/H(s)$: the output follows the reference almost whatever the plant does.
+:::
+
+## Open loop vs closed loop
+
+| | Open loop | Closed loop |
+|---|---|---|
+| Uses the output? | No | Yes, through a sensor |
+| Rejects disturbances | No | Yes |
+| Cost and parts | Lower | Higher |
+| Can become unstable | Rarely | Yes, if badly designed |
+
+## Everyday example: home heating
+
+![](../../assets/img/diagrams/cs-thermostat.svg){fig-align="center" width="80%"}
+
+Heat lost to the cold outside air, $Q_{out}$, is the **disturbance**.
+
+## How control systems are classified
+
+![](../../assets/img/diagrams/cs-classification.svg){fig-align="center" width="85%"}
+
+## Quick check {.smaller}
+
+1. A washing machine runs for a fixed time whatever the cleanliness of the clothes. Open or closed loop?
+2. Name the sensor in a room heating system.
+3. Why can feedback make a system unstable?
+
+. . .
+
+**Answers:** 1. Open loop. 2. The thermostat (temperature sensor). 3. A delayed or too strong correction can overshoot and grow each cycle.
+
+## Next steps
+
+- Read the [Lesson 1 notes](../../courses/control-system-engineering/01-introduction.html) and try the exercises
+- Next lesson: **Laplace transform and partial fractions**
+
+::: {.card}
+Keys: **F** full screen · **S** speaker notes · **O** overview of all slides · **E** print view (save as PDF) · **M** menu
+:::
