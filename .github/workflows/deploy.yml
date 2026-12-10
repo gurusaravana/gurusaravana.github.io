@@ -13,10 +13,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install Quarto (for the slide decks)
+        uses: quarto-dev/quarto-actions/setup@v2
+      - name: Build slide decks
+        # Turns every slides/<course>/*.qmd file into a reveal.js slide deck in slides/_output
+        run: quarto render slides
       - name: Collect site files
         run: |
           mkdir _site
           cp -r *.html .nojekyll assets courses _site/
+          cp -r slides/_output _site/slides
       - name: Publish to GitHub Pages
         uses: JamesIves/github-pages-deploy-action@v4
         with:

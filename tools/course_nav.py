@@ -70,6 +70,7 @@ LABMENU = [
 INFO = [
     (C + "/syllabus.html", "Syllabus", "Aims, outcomes, books and grading"),
     (C + "/schedule.html", "Schedule", "Week-by-week plan"),
+    (C + ".html#slides", "Lecture slides", "Slide decks to view in the browser"),
     (C + ".html#map", "Course map", "Topics linked to course outcomes"),
     (C + ".html#figures", "Figures and worked problems", "Thumbnails of the main figures"),
 ]
@@ -77,7 +78,7 @@ FORMULAS = C + "/formula-sheet.html"
 
 # Sections listed under "On this page" for pages that have them
 ON_PAGE = {
-    C + ".html": [("#start", "Start here"), ("#map", "Course map"), ("#lessons", "Lessons"),
+    C + ".html": [("#start", "Start here"), ("#slides", "Lecture slides"), ("#map", "Course map"), ("#lessons", "Lessons"),
                   ("#figures", "Figures"), ("#sims", "Simulations"), ("#about-course", "About this course")],
     C + "/formula-sheet.html": [("#m1", "Module 1"), ("#m2", "Module 2"), ("#m3", "Module 3"), ("#m4", "Module 4")],
     C + "/industrial-simulations.html": [("#tank", "Tank level"), ("#two-tank", "Two tanks"),

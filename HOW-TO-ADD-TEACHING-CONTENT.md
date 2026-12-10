@@ -554,3 +554,69 @@ Every one of these pages has the same footer with your email and profile links. 
 - **Old links still work:** a bookmark such as `gurusaravana.github.io/#publications` from the old one-page site opens the new Publications page (a small script at the top of `index.html`).
 - **Publishing:** the publish workflow copies every `.html` file in the top folder, so a new top-level page goes online without other changes.
 
+
+## 30. Quarto slide decks (reveal.js)
+
+You write slides as a plain text file (`.qmd`, Quarto Markdown). When you save it to the `master` branch, the website's publish workflow installs Quarto, builds every deck into a reveal.js slide show, and puts it online. You do **not** need to install Quarto, and you should **not** run `quarto publish gh-pages`: that command would replace the whole website with only the slides.
+
+**Where things are**
+
+| What | Where |
+|---|---|
+| Settings for all decks (theme, footer, logo, slide numbers) | `slides/_quarto.yml` |
+| Colours and fonts (match the site's Glass theme) | `slides/theme.scss` |
+| Decks for Control System Engineering | `slides/eee2510/` (sample: `01-introduction.qmd`) |
+| Web address of a deck | `gurusaravana.github.io/slides/eee2510/01-introduction.html` |
+| List of decks on the course page | `courses/control-system-engineering.html`, between `SLIDES START` and `SLIDES END` |
+
+**Add a new deck on the GitHub website**
+
+1. Go to https://github.com/gurusaravana/gurusaravana.github.io and open the `slides` folder, then `eee2510`.
+2. Open `01-introduction.qmd`, click the copy button (two squares, top right of the file) to copy its text.
+3. Go back to the `eee2510` folder, click **Add file → Create new file**, name it for example `02-laplace.qmd` (small letters, no spaces) and paste.
+4. Change the title at the top and write your slides (see the cheat sheet below). Click **Commit changes**.
+5. Show it on the course page: open `courses/control-system-engineering.html`, find `SLIDES START`, copy the `<li>...</li>` line below it, and change `01-introduction.html` to your file name with `.html` at the end (`02-laplace.html`) and the words. Commit.
+6. Wait 2 to 3 minutes (the **Actions** tab shows a green tick when it is done), then open the course page.
+
+For another course, make a new folder next to `eee2510` (for example `slides/eee3102/`). Keep decks exactly one folder below `slides`, because the pictures, maths and logo are found with `../../`.
+
+**Cheat sheet for writing slides**
+
+```markdown
+## Slide title            <- every "## " line starts a new slide
+
+- A bullet point with **bold** and $\omega_n$ maths
+- Display maths: $$T(s)=\frac{G(s)}{1+G(s)H(s)}$$
+
+![](../../assets/img/diagrams/cs-open-loop.svg){fig-align="center" width="80%"}
+
+::: {.incremental}
+- These bullets appear one at a time
+:::
+
+. . .                      <- a pause: the rest of the slide appears on the next click
+
+::: {.card}
+A white box, like the cards on the website.
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+Left side
+:::
+::: {.column width="50%"}
+Right side
+:::
+::::
+
+::: {.notes}
+Speaker notes: only you see them (press S).
+:::
+```
+
+- Use any picture already on the site with `../../assets/img/...`. For a new picture, upload it to `assets/img/slides/` and use `../../assets/img/slides/NAME.png`.
+- Add `{.smaller}` after a slide title (`## Quick check {.smaller}`) when a slide has a lot of text.
+- Keys during a talk: **F** full screen, **S** speaker view, **O** overview, **M** menu, **E** print view (then print to PDF to make a handout).
+- **If the deck does not appear:** open the **Actions** tab. A red cross on "Publish website" means Quarto found a mistake; click it and look at the "Build slide decks" step, which names the file and line. Fix it and commit again. While a deck has a mistake the site is not updated at all, so fix it soon.
+- **Preview on your own computer (optional):** install Quarto from https://quarto.org/docs/get-started/, open a terminal in the `slides` folder and run `quarto preview eee2510/02-laplace.qmd`. Pictures from `assets` show only after it is online.
+- Do not put phone numbers, home address or other private details in a deck; it is public like the rest of the site.
