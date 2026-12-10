@@ -1,0 +1,206 @@
+---
+title: "P, PI and PID controllers"
+subtitle: "Control System Engineering (EEE2510) · Lesson 10"
+author: "Dr. Saravanakumar Gurusamy"
+institute: "Department of EEE, Presidency University, Bengaluru"
+---
+
+## What you will learn today
+
+- The parts of a control loop, and direct vs reverse action
+- ON/OFF, P, I and D control modes, and what each one does
+- The ideal PID controller and how its gains shape the response
+- Electronic (op-amp) and pneumatic controllers
+- **Tuning:** Ziegler–Nichols and Cohen–Coon rules
+
+## Anatomy of a control loop
+
+![](../../assets/img/diagrams/pid-loop-anatomy.svg){fig-align="center" width="85%"}
+
+$$e = r - b$$
+
+Error = setpoint − measurement. Signals are usually 4–20 mA, 3–15 psi, or % of range.
+
+## The physics of the process
+
+- **Direct action:** the process variable goes up, the controller output goes up (a level loop opening an outlet valve)
+- **Reverse action:** the process variable goes up, the output goes down (a furnace cutting fuel as it heats)
+- **Load change:** a shift in a background parameter (inflow, ambient temperature) pushes the variable away from the setpoint
+- **Self-regulation:** some processes settle by themselves; others overflow or run dry without control
+- **Dead time and lag:** delays decide which controller mode will succeed
+
+## The controller landscape
+
+| Discontinuous modes (jumps) | Continuous modes (smooth) |
+|---|---|
+| Two-position (ON/OFF) | Proportional (P) |
+| Multiposition | Integral (I) |
+| Floating | Derivative (D) |
+| | Composite: PI, PD, PID |
+
+## Two-position (ON/OFF) control
+
+![](../../assets/img/diagrams/pid-onoff.svg){fig-align="center" width="75%"}
+
+- The output is either **0 % or 100 %**, so the variable keeps cycling
+- A **neutral zone** (hysteresis) stops the output chattering
+- Suits large, slow processes: room heating, large liquid baths
+
+## Proportional (P) mode
+
+$$p = K_p\,e_p + p_0, \qquad PB = \frac{100}{K_p}\ \%$$
+
+![](../../assets/img/diagrams/pid-prop-band.svg){fig-align="center" width="70%"}
+
+A **narrow** proportional band is a **high** gain; a wide band is a low gain.
+
+## The proportional flaw: offset
+
+![](../../assets/img/diagrams/pid-offset.svg){fig-align="center" width="75%"}
+
+After a load change the controller needs a new output. P control can only give one **if an error exists**, so a permanent offset remains.
+
+## Integral and derivative modes
+
+:::: {.columns}
+::: {.column width="50%"}
+**Integral: the offset killer**
+
+$$p(t) = K_i\int_0^t e\,dt + p(0)$$
+
+Keeps ramping while any error exists, so the offset is removed. Price: slower, more oscillatory.
+:::
+::: {.column width="50%"}
+**Derivative: anticipation**
+
+$$p(t) = K_pT_d\frac{de}{dt}$$
+
+Brakes **before** the overshoot. Never used alone; amplifies noise; gives a "derivative kick" on setpoint steps.
+:::
+::::
+
+## The ideal PID controller
+
+$$u(t) = K_c\left[e(t) + \frac{1}{T_i}\int_0^t e\,d\tau + T_d\frac{de}{dt}\right] \;\Longleftrightarrow\; G_c(s) = K_p + \frac{K_i}{s} + K_d s$$
+
+| Proportional (P) | Integral (I) | Derivative (D) |
+|---|---|---|
+| Reacts to the **present** error | Accumulates the **past** error | Anticipates the **future** |
+
+$K_i = K_c/T_i$ and $K_d = K_cT_d$: raising $K_i$ is the same as shortening $T_i$.
+
+## Two forms of PID
+
+![](../../assets/img/diagrams/pid-forms.svg){fig-align="center" width="85%"}
+
+## Building up P, PD and PID
+
+![](../../assets/img/diagrams/pid-sequential.svg){fig-align="center" width="70%"}
+
+Plant $\dfrac{1}{s^2 + 10s + 20}$, unit step. **P** gives the muscle, **D** the brakes, **I** the final precision.
+
+## What each gain does
+
+| Increase | Rise time | Overshoot | Settling time | Steady-state error |
+|---|---|---|---|---|
+| $K_p$ | Decreases | Increases | Small change | Decreases |
+| $K_i$ | Decreases | Increases | Increases | Eliminated |
+| $K_d$ | Small change | Decreases | Decreases | No change |
+
+::: {.card}
+These are **trends, not laws**: the gains interact, so changing one can alter the effect of another.
+:::
+
+## Choosing a controller {.smaller}
+
+| Mode | Behaviour | Offset? | Ideal use |
+|---|---|---|---|
+| ON/OFF | Steady cycling | n/a | Large, slow processes (HVAC) |
+| Floating | Cyclic transient | No | Small capacity, little lag |
+| P | Smooth | Yes, permanent | Moderate lag, rare load changes |
+| PI | Smooth | Eliminated | Frequent load changes (flow, level) |
+| PID | Highly responsive | Eliminated | Fast-changing systems (temperature) |
+
+Real loops add **anti-windup**, derivative filtering and derivative-on-measurement.
+
+## Electronic PI controller
+
+![](../../assets/img/diagrams/pid-opamp-pi.svg){fig-align="center" width="75%"}
+
+$$V_{out} = \underbrace{\frac{R_f}{R_{s1}}\frac{R_p}{R_1}}_{K_p}V_e + \underbrace{\frac{R_f}{R_{s2}}\frac{1}{R_iC_i}}_{K_i}\int V_e\,dt$$
+
+## Pneumatic controllers
+
+- Run on **3–15 psi** air: still used in hazardous areas
+- A **flapper and nozzle** detect tiny movements of a beam
+- Process variable and setpoint act on **opposing bellows**
+- A **feedback bellows** pushes back until the forces balance: proportional action
+- Restrictors in the feedback line add integral and derivative action
+
+## Tuning: three classic methods
+
+| | ZN 1st method | ZN 2nd method | Cohen–Coon |
+|---|---|---|---|
+| Test | Open loop (reaction curve) | Closed loop (sustained oscillation) | Open loop (reaction curve) |
+| Use when | S-shaped response, dead time < ½ time constant | Plant can be driven to oscillate under P only | Dead time up to ~2× time constant |
+| Gives | $L$ and $T$ | $K_{cr}$ and $P_{cr}$ | $K$, $L$, $T$; PD rules too |
+
+## Ziegler–Nichols 1st method
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../../assets/img/diagrams/pid-reaction-curve.svg)
+:::
+::: {.column width="50%"}
+| | $K_p$ | $T_i$ | $T_d$ |
+|---|---|---|---|
+| P | $T/L$ | $\infty$ | 0 |
+| PI | $0.9\,T/L$ | $L/0.3$ | 0 |
+| PID | $1.2\,T/L$ | $2L$ | $0.5L$ |
+:::
+::::
+
+Step the controller output in manual; the tangent at the steepest point gives dead time $L$ and time constant $T$.
+
+## Ziegler–Nichols 2nd method
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../../assets/img/diagrams/pid-sustained.svg)
+:::
+::: {.column width="50%"}
+| | $K_p$ | $T_i$ | $T_d$ |
+|---|---|---|---|
+| P | $0.5K_{cr}$ | $\infty$ | 0 |
+| PI | $0.45K_{cr}$ | $P_{cr}/1.2$ | 0 |
+| PID | $0.6K_{cr}$ | $0.5P_{cr}$ | $0.125P_{cr}$ |
+:::
+::::
+
+P only: raise $K_p$ until the output oscillates with constant amplitude.
+
+## Worked example: ZN 2nd method {.smaller}
+
+![](../../assets/img/diagrams/pid-zn-loop.svg){fig-align="center" width="60%"}
+
+::: {.incremental}
+1. P only: $s^3 + 6s^2 + 5s + K_p = 0$
+2. Routh row $s^1$: $(30 - K_p)/6 = 0$, so $K_{cr} = 30$
+3. $6(j\omega)^2 + 30 = 0 \Rightarrow \omega = \sqrt5$, so $P_{cr} = 2\pi/\sqrt5 = 2.81$ s
+4. $K_p = 18$, $T_i = 1.405$ s, $T_d = 0.351$ s: $\;G_c(s) = \dfrac{6.3223(s + 1.4235)^2}{s}$
+:::
+
+## The result
+
+![](../../assets/img/diagrams/pid-zn-step.svg){fig-align="center" width="75%"}
+
+Stable and offset-free, but about **62 % overshoot**. Ziegler–Nichols gives a **starting point**; the engineer fine-tunes on site.
+
+## Next steps
+
+- Read the [Lesson 10 notes](../../courses/control-system-engineering/10-p-pi-pid-controllers.html) and try the PID simulation
+- See PID at work in the [PID applications](../../courses/control-system-engineering/pid-applications.html) and [industrial simulations](../../courses/control-system-engineering/industrial-simulations.html)
+
+::: {.card}
+Keys: **F** full screen · **S** speaker notes · **O** overview · **E** print view (save as PDF) · **M** menu
+:::

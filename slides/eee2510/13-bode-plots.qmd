@@ -1,0 +1,189 @@
+---
+title: "Frequency response and Bode plots"
+subtitle: "Control System Engineering (EEE2510) · Lesson 13"
+author: "Dr. Saravanakumar Gurusamy"
+institute: "Department of EEE, Presidency University, Bengaluru"
+---
+
+## What you will learn today
+
+- Why a sine input tells us everything about a linear system
+- Decibels, and the frequency-domain specifications
+- The five factor types and how to draw a **Bode plot by hand**
+- Reading the **gain and phase margins**
+
+## Why look at frequency?
+
+![](../../assets/img/diagrams/bode-sine-io.svg){fig-align="center" width="80%"}
+
+A sine into a stable LTI system gives a sine of the **same frequency**. Only the **height** (gain $\lvert G(j\omega)\rvert$) and **timing** (phase $\angle G(j\omega)$) change.
+
+## A first example
+
+$y(t) = 2u(t) + \int u\,dt$ with $u(t) = \sin 0.5t$.
+
+:::: {.columns}
+::: {.column width="50%"}
+**Time domain**
+
+$$y = 2\sin 0.5t - 2\cos 0.5t$$
+$$= 2.83\sin(0.5t - 45°)$$
+
+Needs a trigonometric identity.
+:::
+::: {.column width="50%"}
+**Frequency domain**
+
+$G(s) = 2 + \dfrac1s$, so $G(j0.5) = 2 - j2$
+
+$\lvert G\rvert = 2.83$ (9.03 dB), $\angle G = -45°$
+
+Complex numbers only.
+:::
+::::
+
+## $G(j\omega)$ as a vector
+
+![](../../assets/img/diagrams/bode-phasor.svg){fig-align="center" width="65%"}
+
+The **length** is the gain and the **angle** is the phase. As $\omega$ changes, the tip moves.
+
+## Decibels
+
+$$\lvert G\rvert_{\text{dB}} = 20\log_{10}\lvert G\rvert$$
+
+| Gain | 0.1 | 0.707 | 1 | 1.414 | 2 | 10 | 100 |
+|---|---|---|---|---|---|---|---|
+| dB | −20 | −3 | 0 | +3 | +6 | +20 | +40 |
+
+Logarithms turn a **product** of factors into a **sum**: draw each factor on its own, then add the curves.
+
+## Which transfer function?
+
+| Frequency response of | Written | Used for |
+|---|---|---|
+| Forward path | $G(j\omega)$ | The plant on its own |
+| Loop | $G(j\omega)H(j\omega)$ | Bode, polar, Nyquist plots; gain and phase margins |
+| Closed loop | $M(j\omega) = \dfrac{G}{1 + GH}$ | Resonant peak, resonant frequency, bandwidth |
+
+Always: replace $s$ by $j\omega$, compute magnitude and phase over a range of $\omega$, read the specifications.
+
+## Frequency-domain specifications
+
+- **Resonant peak $M_r$:** the largest $\lvert M(j\omega)\rvert$. Large $M_r$ → large overshoot
+- **Resonant frequency $\omega_r$:** where $M_r$ occurs
+- **Bandwidth $\omega_b$:** where $\lvert M\rvert$ falls to 0.707 (−3 dB). Wide → fast, but noisier
+- **Gain margin $K_g$:** $1/\lvert GH(j\omega_{pc})\rvert$, at the phase crossover where $\angle GH = -180°$
+- **Phase margin $\gamma$:** $180° + \angle GH(j\omega_{gc})$, at the gain crossover where $\lvert GH\rvert = 0$ dB
+
+## Second-order formulas
+
+$$M_r = \frac{1}{2\zeta\sqrt{1 - \zeta^2}}, \qquad \omega_r = \omega_n\sqrt{1 - 2\zeta^2} \qquad (\zeta \le 0.707)$$
+
+$$\omega_b = \omega_n\left[1 - 2\zeta^2 + \sqrt{2 - 4\zeta^2 + 4\zeta^4}\right]^{1/2}$$
+
+![](../../assets/img/diagrams/bode-specs-zeta.svg){fig-align="center" width="55%"}
+
+## Example: time specs to frequency specs
+
+16.3 % overshoot and $\omega_d = 125.7$ rad/s:
+
+::: {.incremental}
+- $M_p = 16.3\%$ gives $\zeta = 0.5$; $\;\omega_n = 125.7/0.866 = 145.1$ rad/s
+- $M_r = 1/(2 \times 0.5 \times 0.866) = 1.155$ (1.25 dB)
+- $\omega_r = 145.1\sqrt{0.5} = 102.6$ rad/s
+- $\omega_b = 145.1 \times 1.272 = 184.6$ rad/s
+- $u_{gc} = 0.786$, so $\omega_{gc} = 114.1$ rad/s and $\gamma = 51.8°$
+:::
+
+. . .
+
+::: {.card}
+Rule of thumb: $\zeta \approx \gamma/100$ for $\gamma$ below about 70°.
+:::
+
+## The Bode plot: five factor types {.smaller}
+
+| Factor | Magnitude | Phase |
+|---|---|---|
+| Constant $K$ | Flat at $20\log_{10}K$ dB | 0° |
+| Integral $1/(j\omega)^n$ | $-20n$ dB/dec through 0 dB at $\omega = 1$ | $-90n°$ |
+| Derivative $(j\omega)^n$ | $+20n$ dB/dec through 0 dB at $\omega = 1$ | $+90n°$ |
+| First order $(1 + j\omega T)^{\pm1}$ | 0 dB to corner $1/T$, then $\pm20$ dB/dec (3 dB error at corner) | 0° to $\pm90°$, $\pm45°$ at corner |
+| Quadratic | 0 dB to $\omega_n$, then $\pm40$ dB/dec; peak for small $\zeta$ | 0° to $\pm180°$, $\pm90°$ at $\omega_n$ |
+
+## First-order and quadratic factors
+
+:::: {.columns}
+::: {.column width="50%"}
+![](../../assets/img/diagrams/bode-first-order.svg)
+:::
+::: {.column width="50%"}
+![](../../assets/img/diagrams/bode-quadratic.svg)
+:::
+::::
+
+Dashed: asymptotes. Solid: exact curves. Smaller $\zeta$, bigger peak.
+
+## Adding factors: $G(s) = (1 + 2s)/s$
+
+![](../../assets/img/diagrams/bode-intro.svg){fig-align="center" width="70%"}
+
+Integrator (−20 dB/dec) plus a zero at 0.5 rad/s (+20 dB/dec): above the corner the slopes cancel at **6 dB**.
+
+## Drawing a Bode plot by hand {.smaller}
+
+1. Write $G(j\omega)$ in **time-constant form**
+2. List the **corner frequencies** $1/T$ in increasing order
+3. Pick $\omega_l$ below the first corner and $\omega_h$ above the last
+4. Below the first corner only $K$ and the poles or zeros at the origin act: find $A_l$ and the starting slope
+5. At each corner change the slope: −20 for a pole, +20 for a zero, ∓40 for a quadratic
+6. Step along: $A_y = \text{slope} \times \log_{10}(\omega_y/\omega_x) + A_x$
+7. Join with straight lines; correct 3 dB at simple corners if needed
+
+Phase: add the phases of all factors at a few frequencies, then join the points smoothly.
+
+## Worked example: finding $K$
+
+$G(s) = \dfrac{Ks^2}{(1 + 0.2s)(1 + 0.02s)}$. Find $K$ so that $\omega_{gc} = 5$ rad/s.
+
+| Band | Slope (dB/dec) | Magnitude, $K = 1$ |
+|---|---|---|
+| $\omega = 0.5$ | +40 | $20\log_{10}(0.5^2) = -12$ dB |
+| 0.5 to 5 | +40 | $A(5) = 28$ dB |
+| 5 to 50 | +20 | $A(50) = 48$ dB |
+| 50 to 100 | 0 | $A(100) = 48$ dB |
+
+. . .
+
+Shift the curve down 28 dB: $\;K = 10^{-28/20} = 0.04$ (asymptotes). The exact curve gives $K = 0.057$.
+
+## Gain shifting
+
+![](../../assets/img/diagrams/bode-ks2.svg){fig-align="center" width="80%"}
+
+Changing $K$ moves the magnitude curve up or down by $20\log_{10}K$ and **leaves the phase alone**.
+
+## Gain and phase margins
+
+![](../../assets/img/diagrams/lcs-bode-ex.svg){fig-align="center" width="62%"}
+
+$G = \dfrac{10}{s(1 + 0.4s)(1 + 0.1s)}$: $\omega_{gc} = 4.46$, $\omega_{pc} = 5$ rad/s, phase margin 5.2°, gain margin 1.94 dB. **Stable, but only just.**
+
+## Reading the margins
+
+::: {.incremental}
+- Find where the magnitude crosses **0 dB** ($\omega_{gc}$). The phase margin is how far the phase is **above −180°** there.
+- Find where the phase crosses **−180°** ($\omega_{pc}$). The gain margin is how far the magnitude is **below 0 dB** there.
+- Minimum-phase system: both margins positive → **stable** closed loop
+- Typical targets: phase margin 30° to 60°, gain margin above 6 dB
+:::
+
+## Next steps
+
+- Read the [Lesson 13 notes](../../courses/control-system-engineering/13-bode-plots.html) and try the frequency response simulation
+- Next lesson: the **Nyquist stability criterion**
+
+::: {.card}
+Keys: **F** full screen · **S** speaker notes · **O** overview · **E** print view (save as PDF) · **M** menu
+:::
