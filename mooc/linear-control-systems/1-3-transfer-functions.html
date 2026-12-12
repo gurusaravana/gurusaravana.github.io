@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 1.3: Transfer functions · Linear Control Systems (self-paced)</title>
+<meta name="description" content="Self-paced unit 1.3 of Linear Control Systems with an auto-graded quiz.">
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/mooc.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body>
+<!--
+  SELF-PACED UNIT 1.3: Transfer functions  (Linear Control Systems, EACT 533)
+  This page only refers to the full lesson; it does not change it.
+  The unit list, the left menu and previous / next come from course.js in this folder.
+  Equations: LaTeX between $ ... $. Quiz format: see the comment above the quiz, or guide section 31.
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links" aria-label="Course"><a href="index.html">Course home</a><a href="index.html#units">Units</a><a href="index.html#progress">My progress</a><a href="../../courses/linear-control-systems.html">Full lessons</a><a href="../../teaching.html">All courses</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="index.html">← Linear Control Systems · self-paced course</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Module 1 · Control systems and models · Unit 1.3</div>
+    <h1>Transfer functions</h1>
+    <p>About 12 minutes · short notes, a live simulation, links to the full lesson and a 5-question quiz.</p>
+  </div>
+</div></div>
+<main class="wrap lesson-layout">
+  <aside class="lside" id="mc-side"></aside>
+  <div class="lmain">
+    <div class="mc-status" id="mc-status" data-unit="1.3"></div>
+    <div class="objectives card"><h3>In this unit you will</h3><ul><li>Turn a differential equation into a transfer function</li><li>Find poles, zeros and DC gain</li><li>Get a step response with partial fractions</li></ul></div>
+    <section class="lsec"><h2>Key ideas</h2>
+    <!-- KEY IDEAS: one <li> per idea -->
+    <article class="notes">
+      <ul class="mc-key">
+        <li>The Laplace transform turns a linear constant-coefficient differential equation into algebra: with zero initial conditions, $\frac{d}{dt}$ becomes multiplication by $s$.</li>
+        <li>The <b>transfer function</b> is $G(s) = \dfrac{C(s)}{R(s)}$, output over input, with all initial conditions zero. It belongs to the system, not to any particular input.</li>
+        <li>Roots of the denominator are the <b>poles</b>; roots of the numerator are the <b>zeros</b>. The highest power of $s$ in the denominator is the <b>order</b>.</li>
+        <li>The <b>DC gain</b> $G(0)$ is the steady output for a unit step input (for a stable system).</li>
+        <li>Example: $\ddot{y} + 12\dot{y} + 32y = 32u$ gives $G(s) = \dfrac{32}{(s+4)(s+8)}$. For a unit step, $Y(s) = \dfrac{1}{s} - \dfrac{2}{s+4} + \dfrac{1}{s+8}$, so $y(t) = 1 - 2e^{-4t} + e^{-8t}$.</li>
+      </ul>
+    </article>
+    </section>
+    <section class="lsec mc-try"><h2>Try it</h2>
+    <p class="note">Pick a case and move the poles: the page splits F(s) into partial fractions and plots each term.</p>
+    <div class="sim" data-sim="laplace"></div>
+    </section>
+    <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
+    <div class="card"><ul>
+      <li><a href="../../courses/linear-control-systems/01-transfer-functions.html#tf">Lesson 1 · The transfer function</a> · the worked example in full</li>
+      <li><a href="../../courses/linear-control-systems/01-transfer-functions.html#exercises">Lesson 1 · Exercises with solutions</a> · for more practice</li>
+    </ul></div>
+    </section>
+    <section class="lsec" id="quiz"><h2>Unit quiz</h2>
+    <p class="note">5 questions · pass mark 70% · try as many times as you like; your best score counts. For number answers, a fraction such as 1/21 is fine.</p>
+    <!-- QUIZ: each question is one <div class="qq">. How to write one (guide section 31):
+       Multiple choice:  data-type="one"  data-answer="2"      (the 2nd <li> is right; options are shuffled for the learner)
+       Several answers:  data-type="many" data-answer="1,3"
+       True / false:     data-type="tf"   data-answer="true"   (no list needed)
+       Number:           data-type="num"  data-answer="0.354" data-tol="0.01"  (or data-tol="2%"; data-unit-label="rad/s")
+       Optional: data-hint="..." is shown after a wrong answer; <div class="why"> is the worked answer. -->
+    <form class="quiz" data-unit="1.3" novalidate>
+      <div class="qq" data-type="one" data-answer="1">
+        <div class="qt">What is the transfer function $Y(s)/U(s)$ of $2\ddot{y} + 6\dot{y} + 4y = 8u$?</div>
+        <ol><li>$\dfrac{4}{s^2 + 3s + 2}$</li><li>$\dfrac{8}{s^2 + 6s + 4}$</li><li>$\dfrac{2s^2 + 6s + 4}{8}$</li><li>$\dfrac{4}{s^2 + 6s + 4}$</li></ol>
+        <div class="why">Transform: $(2s^2 + 6s + 4)Y = 8U$, so $Y/U = 8/(2s^2 + 6s + 4) = 4/(s^2 + 3s + 2)$.</div>
+      </div>
+      <div class="qq" data-type="many" data-answer="1,2">
+        <div class="qt">Select all the poles of $G(s) = \dfrac{10(s + 1)}{(s + 2)(s + 5)}$.</div>
+        <ol><li>$-2$</li><li>$-5$</li><li>$-1$</li><li>$-10$</li></ol>
+        <div class="why">$-1$ is a zero (numerator). The poles are the roots of $(s + 2)(s + 5)$.</div>
+      </div>
+      <div class="qq" data-type="num" data-answer="3" data-tol="0.01" data-hint="Set $s = 0$.">
+        <div class="qt">What is the DC gain of $G(s) = \dfrac{12}{s^2 + 5s + 4}$?</div>
+        <div class="why">$G(0) = 12/4 = 3$.</div>
+      </div>
+      <div class="qq" data-type="tf" data-answer="false">
+        <div class="qt">A transfer function changes when the initial conditions of the system change.</div>
+        <div class="why">The transfer function is defined with zero initial conditions. Initial conditions add a separate term to the response, but $G(s)$ itself does not change.</div>
+      </div>
+      <div class="qq" data-type="num" data-answer="2" data-tol="0.01" data-hint="What value does $y$ settle to?">
+        <div class="qt">For $G(s) = \dfrac{6}{s + 3}$ and a unit step input, $y(t) = A(1 - e^{-3t})$. Find $A$.</div>
+        <div class="why">The final value is the DC gain $G(0) = 6/3 = 2$.</div>
+      </div>
+    </form>
+    </section>
+    <nav class="prevnext" id="mc-pn"></nav>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a> · Your progress is saved only in this browser.</div></footer>
+<script src="../../assets/js/site.js"></script>
+<script src="course.js"></script>
+<script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/sims.js"></script>
+</body>
+</html>

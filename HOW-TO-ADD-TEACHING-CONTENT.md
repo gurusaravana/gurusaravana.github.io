@@ -620,3 +620,22 @@ Speaker notes: only you see them (press S).
 - **If the deck does not appear:** open the **Actions** tab. A red cross on "Publish website" means Quarto found a mistake; click it and look at the "Build slide decks" step, which names the file and line. Fix it and commit again. While a deck has a mistake the site is not updated at all, so fix it soon.
 - **Preview on your own computer (optional):** install Quarto from https://quarto.org/docs/get-started/, open a terminal in the `slides` folder and run `quarto preview eee2510/02-laplace.qmd`. Pictures from `assets` show only after it is online.
 - Do not put phone numbers, home address or other private details in a deck; it is public like the rest of the site.
+
+## 31. Self-paced courses (MOOC style) with quizzes and scores
+
+The self-paced Linear Control Systems course lives in `mooc/linear-control-systems/` and is linked from Teaching ("Self-paced courses") and from `mooc/index.html`. It does not change the existing lesson pages: every unit links to the matching part of the full lesson and reuses the existing figures and live simulations.
+
+- `course.js` lists the modules and units (id, file name, title, minutes). The left menu, previous / next buttons, unit list, dashboard and certificate are all made from it by `assets/js/mooc.js`. Styles are in `assets/css/mooc.css`.
+- Each unit page has: goals, "Key ideas" (one `<li>` per idea), a figure, an optional live simulation (`<div class="sim" data-sim="...">`), "Go deeper" links to the full lesson, and a quiz.
+- **Quiz questions** are written in the page, one `<div class="qq">` each:
+  - multiple choice: `data-type="one" data-answer="2"` (the 2nd `<li>` is right; options are shuffled for the learner),
+  - several answers: `data-type="many" data-answer="1,3"`,
+  - true / false: `data-type="tf" data-answer="true"` (no list),
+  - number: `data-type="num" data-answer="0.354" data-tol="0.01"` (or `data-tol="2%"`; add `data-unit-label="rad/s"`). Learners may type a fraction such as `1/21`.
+  - Optional `data-hint="..."` appears after a wrong answer; `<div class="why">` is the worked answer, shown after the learner passes or after two attempts.
+- Pass mark is 70% (`pass` in course.js). Retries are unlimited and the best score counts. The final assessment (`final-assessment.html`) uses `data-pick="12"` to draw 12 questions at random from its pool each attempt; add questions to make the pool bigger.
+- Course score = 70% average of best unit scores (untried units count 0) + 30% final assessment. A module badge is earned when all its units are passed. The certificate unlocks when every unit and the final are passed; the learner types their name and can print it or save it as PDF. It says clearly that it is a self-learning record, not university credit.
+- **Where scores are kept:** only in the learner's browser (localStorage key `mooc:lcs`). There is no account and nothing is sent to a server, so scores do not move between devices and you cannot see learners' scores. Learners can "Download my progress" as a file and load it on another device or send it to you. A login, a class leaderboard or a teacher view would need an outside service (for example Firebase or Supabase).
+- Keep a unit's id unchanged once learners have started, because scores are saved under the id.
+- To add another self-paced course: copy the folder, change `id`, `code`, `title` and the units in its `course.js`, and add a card in `mooc/index.html` and in teaching.html.
+- The answers are visible in the page source (any static site has this limit), so these quizzes are for self-checking, not for marked exams.
