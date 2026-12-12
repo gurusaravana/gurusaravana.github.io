@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 6.3: Polar plots and the Nyquist criterion · Linear Control Systems (self-paced)</title>
+<meta name="description" content="Self-paced unit 6.3 of Linear Control Systems with an auto-graded quiz.">
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/mooc.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body>
+<!--
+  SELF-PACED UNIT 6.3: Polar plots and the Nyquist criterion  (Linear Control Systems, EACT 533)
+  This page only refers to the full lesson; it does not change it.
+  The unit list, the left menu and previous / next come from course.js in this folder.
+  Equations: LaTeX between $ ... $. Quiz format: see the comment above the quiz, or guide section 31.
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links" aria-label="Course"><a href="index.html">Course home</a><a href="index.html#units">Units</a><a href="index.html#progress">My progress</a><a href="../../courses/linear-control-systems.html">Full lessons</a><a href="../../teaching.html">All courses</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="index.html">← Linear Control Systems · self-paced course</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Module 6 · Frequency response · Unit 6.3</div>
+    <h1>Polar plots and the Nyquist criterion</h1>
+    <p>About 15 minutes · short notes, a live simulation, links to the full lesson and a 5-question quiz.</p>
+  </div>
+</div></div>
+<main class="wrap lesson-layout">
+  <aside class="lside" id="mc-side"></aside>
+  <div class="lmain">
+    <div class="mc-status" id="mc-status" data-unit="6.3"></div>
+    <div class="objectives card"><h3>In this unit you will</h3><ul><li>Sketch where a polar plot starts and ends</li><li>Read the gain margin from a polar plot</li><li>Apply $Z = N + P$</li></ul></div>
+    <section class="lsec"><h2>Key ideas</h2>
+    <!-- KEY IDEAS: one <li> per idea -->
+    <article class="notes">
+      <ul class="mc-key">
+        <li>A <b>polar plot</b> draws $G(j\omega)$ as one curve in the complex plane as $\omega$ goes from 0 to $\infty$.</li>
+        <li>Start: type 0 starts on the positive real axis at the DC gain; type 1 comes in from infinity along $-90°$; type 2 along $-180°$. End: at the origin, arriving at $-90°(n - m)$.</li>
+        <li>Where the plot crosses the negative real axis at $-a$, the gain margin is $1/a$.</li>
+        <li><b>Nyquist criterion</b>: $Z = N + P$. $P$ = open-loop poles in the right half-plane, $N$ = clockwise encirclements of $-1$ (counter-clockwise counts negative), $Z$ = closed-loop poles in the right half-plane. Stability needs $Z = 0$.</li>
+        <li>If the open loop is stable ($P = 0$), the closed loop is stable when the plot does <b>not</b> encircle $-1$.</li>
+      </ul>
+      <figure class="diagram"><img src="../../assets/img/diagrams/lcs-nyquist-ex.svg" alt="Nyquist plot of 500/[(s + 1)(s + 3)(s + 10)]: it crosses at -0.874." loading="lazy"><figcaption>Nyquist plot of $500/[(s + 1)(s + 3)(s + 10)]$: it crosses at $-0.874$.</figcaption></figure>
+    </article>
+    </section>
+    <section class="lsec mc-try"><h2>Try it</h2>
+    <p class="note">Raise the gain until the plot reaches $-1$.</p>
+    <div class="sim" data-sim="nyquist"></div>
+    </section>
+    <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
+    <div class="card"><ul>
+      <li><a href="../../courses/linear-control-systems/06-frequency-response.html#polar">Lesson 6 · Polar plots</a> · two worked examples</li>
+      <li><a href="../../courses/linear-control-systems/06-frequency-response.html#nyquist">Lesson 6 · The Nyquist stability criterion</a> · worked example and a type-3 system</li>
+      <li><a href="../../courses/linear-control-systems/06-frequency-response.html#exercises">Lesson 6 · Exercises with solutions</a> · for more practice</li>
+    </ul></div>
+    </section>
+    <section class="lsec" id="quiz"><h2>Unit quiz</h2>
+    <p class="note">5 questions · pass mark 70% · try as many times as you like; your best score counts. For number answers, a fraction such as 1/21 is fine.</p>
+    <!-- QUIZ: each question is one <div class="qq">. How to write one (guide section 31):
+       Multiple choice:  data-type="one"  data-answer="2"      (the 2nd <li> is right; options are shuffled for the learner)
+       Several answers:  data-type="many" data-answer="1,3"
+       True / false:     data-type="tf"   data-answer="true"   (no list needed)
+       Number:           data-type="num"  data-answer="0.354" data-tol="0.01"  (or data-tol="2%"; data-unit-label="rad/s")
+       Optional: data-hint="..." is shown after a wrong answer; <div class="why"> is the worked answer. -->
+    <form class="quiz" data-unit="6.3" novalidate>
+      <div class="qq" data-type="one" data-answer="1">
+        <div class="qt">The polar plot of a type 1 system starts</div>
+        <ol><li>At infinity, along $-90°$</li><li>On the positive real axis at the DC gain</li><li>At the origin</li><li>At infinity, along $-180°$</li></ol>
+        <div class="why">One integrator gives $1/(j\omega)$, which is huge and at $-90°$ as $\omega \to 0$.</div>
+      </div>
+      <div class="qq" data-type="num" data-answer="0" data-tol="0">
+        <div class="qt">The open loop has one right-half-plane pole ($P = 1$). The Nyquist plot circles $-1$ once counter-clockwise. How many closed-loop poles are in the right half-plane?</div>
+        <div class="why">$N = -1$ (counter-clockwise), so $Z = N + P = 0$: stable.</div>
+      </div>
+      <div class="qq" data-type="num" data-answer="572" data-tol="3" data-hint="The plot scales with $K$.">
+        <div class="qt">$G(s) = \dfrac{K}{(s + 1)(s + 3)(s + 10)}$ crosses the negative real axis at $-0.874$ when $K = 500$. Which $K$ puts the crossing exactly on $-1$?</div>
+        <div class="why">$K = 500/0.874 = 572$.</div>
+      </div>
+      <div class="qq" data-type="one" data-answer="1">
+        <div class="qt">With a stable open loop ($P = 0$), the closed loop is stable when the Nyquist plot</div>
+        <ol><li>Does not encircle $-1$</li><li>Encircles $-1$ once clockwise</li><li>Passes through the origin</li><li>Encircles the origin</li></ol>
+        <div class="why">With $P = 0$ we need $N = 0$.</div>
+      </div>
+      <div class="qq" data-type="num" data-answer="4" data-tol="0.02">
+        <div class="qt">A polar plot crosses the negative real axis at $-0.25$. What is the gain margin (as a ratio)?</div>
+        <div class="why">$GM = 1/0.25 = 4$ (12 dB).</div>
+      </div>
+    </form>
+    </section>
+    <nav class="prevnext" id="mc-pn"></nav>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a> · Your progress is saved only in this browser.</div></footer>
+<script src="../../assets/js/site.js"></script>
+<script src="course.js"></script>
+<script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/sims.js"></script>
+</body>
+</html>

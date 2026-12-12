@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 3.2: Second-order systems and specifications · Linear Control Systems (self-paced)</title>
+<meta name="description" content="Self-paced unit 3.2 of Linear Control Systems with an auto-graded quiz.">
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/mooc.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body>
+<!--
+  SELF-PACED UNIT 3.2: Second-order systems and specifications  (Linear Control Systems, EACT 533)
+  This page only refers to the full lesson; it does not change it.
+  The unit list, the left menu and previous / next come from course.js in this folder.
+  Equations: LaTeX between $ ... $. Quiz format: see the comment above the quiz, or guide section 31.
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links" aria-label="Course"><a href="index.html">Course home</a><a href="index.html#units">Units</a><a href="index.html#progress">My progress</a><a href="../../courses/linear-control-systems.html">Full lessons</a><a href="../../teaching.html">All courses</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="index.html">← Linear Control Systems · self-paced course</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Module 3 · Time response · Unit 3.2</div>
+    <h1>Second-order systems and specifications</h1>
+    <p>About 15 minutes · short notes, a live simulation, links to the full lesson and a 5-question quiz.</p>
+  </div>
+</div></div>
+<main class="wrap lesson-layout">
+  <aside class="lside" id="mc-side"></aside>
+  <div class="lmain">
+    <div class="mc-status" id="mc-status" data-unit="3.2"></div>
+    <div class="objectives card"><h3>In this unit you will</h3><ul><li>Read $\omega_n$ and $\zeta$ from a transfer function</li><li>Name the four damping cases</li><li>Compute $t_r$, $t_p$, $M_p$ and $t_s$</li></ul></div>
+    <section class="lsec"><h2>Key ideas</h2>
+    <!-- KEY IDEAS: one <li> per idea -->
+    <article class="notes">
+      <ul class="mc-key">
+        <li>The standard form is $\dfrac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$, with poles $-\zeta\omega_n \pm j\omega_d$ where $\omega_d = \omega_n\sqrt{1 - \zeta^2}$.</li>
+        <li>Damping cases: $\zeta = 0$ undamped, $0 < \zeta < 1$ underdamped, $\zeta = 1$ critically damped, $\zeta > 1$ overdamped.</li>
+        <li>Peak time $t_p = \pi/\omega_d$; rise time $t_r = (\pi - \theta)/\omega_d$ with $\theta = \cos^{-1}\zeta$; overshoot $M_p = e^{-\zeta\pi/\sqrt{1 - \zeta^2}}$; settling time $t_s = 4/(\zeta\omega_n)$ for 2%.</li>
+        <li>Overshoot depends only on $\zeta$. Settling time depends only on the real part of the poles, $\zeta\omega_n$.</li>
+        <li>Example: $\dfrac{25}{s^2 + 6s + 25}$ gives $\omega_n = 5$, $\zeta = 0.6$, $\omega_d = 4$, $t_p = 0.785$ s, $M_p = 9.5\%$, $t_s = 1.33$ s.</li>
+      </ul>
+      <figure class="diagram"><img src="../../assets/img/diagrams/tr-specs.svg" alt="Rise, peak and settling times and the maximum overshoot." loading="lazy"><figcaption>Rise, peak and settling times and the maximum overshoot.</figcaption></figure>
+    </article>
+    </section>
+    <section class="lsec mc-try"><h2>Try it</h2>
+    <p class="note">Set $\zeta$ and $\omega_n$ and read the overshoot and settling time.</p>
+    <div class="sim" data-sim="second-order"></div>
+    </section>
+    <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
+    <div class="card"><ul>
+      <li><a href="../../courses/linear-control-systems/03-time-domain-analysis.html#second">Lesson 3 · Second-order systems</a> · pole positions for each $\zeta$</li>
+      <li><a href="../../courses/linear-control-systems/03-time-domain-analysis.html#derivation">Lesson 3 · Deriving the underdamped step response</a> · step by step from the class notebook</li>
+      <li><a href="../../courses/linear-control-systems/03-time-domain-analysis.html#specs">Lesson 3 · Time-domain specifications</a> · formula table and worked example</li>
+      <li><a href="../../courses/linear-control-systems/03-time-domain-analysis.html#exercises">Lesson 3 · Exercises with solutions</a> · for more practice</li>
+    </ul></div>
+    </section>
+    <section class="lsec" id="quiz"><h2>Unit quiz</h2>
+    <p class="note">5 questions · pass mark 70% · try as many times as you like; your best score counts. For number answers, a fraction such as 1/21 is fine.</p>
+    <!-- QUIZ: each question is one <div class="qq">. How to write one (guide section 31):
+       Multiple choice:  data-type="one"  data-answer="2"      (the 2nd <li> is right; options are shuffled for the learner)
+       Several answers:  data-type="many" data-answer="1,3"
+       True / false:     data-type="tf"   data-answer="true"   (no list needed)
+       Number:           data-type="num"  data-answer="0.354" data-tol="0.01"  (or data-tol="2%"; data-unit-label="rad/s")
+       Optional: data-hint="..." is shown after a wrong answer; <div class="why"> is the worked answer. -->
+    <form class="quiz" data-unit="3.2" novalidate>
+      <div class="qq" data-type="num" data-answer="0.3" data-tol="0.01">
+        <div class="qt">For $\dfrac{49}{s^2 + 4.2s + 49}$, what is the damping ratio $\zeta$?</div>
+        <div class="why">$\omega_n = 7$, and $2\zeta\omega_n = 4.2$ gives $\zeta = 0.3$.</div>
+      </div>
+      <div class="qq" data-type="num" data-answer="1.905" data-tol="0.03" data-unit-label="s">
+        <div class="qt">For the same system, what is the 2% settling time?</div>
+        <div class="why">$t_s = 4/(\zeta\omega_n) = 4/2.1 = 1.90$ s.</div>
+      </div>
+      <div class="qq" data-type="num" data-answer="16.3" data-tol="0.3" data-unit-label="%">
+        <div class="qt">What percent overshoot does $\zeta = 0.5$ give?</div>
+        <div class="why">$M_p = e^{-0.5\pi/0.866} = 0.163$, so 16.3%.</div>
+      </div>
+      <div class="qq" data-type="one" data-answer="1">
+        <div class="qt">A system with $\zeta = 1$ is</div>
+        <ol><li>Critically damped</li><li>Underdamped</li><li>Undamped</li><li>Overdamped</li></ol>
+        <div class="why">Two equal real poles at $-\omega_n$: the fastest response without overshoot.</div>
+      </div>
+      <div class="qq" data-type="num" data-answer="0.393" data-tol="0.005" data-unit-label="s">
+        <div class="qt">$\omega_n = 10$ rad/s and $\zeta = 0.6$. Find the peak time.</div>
+        <div class="why">$\omega_d = 10\sqrt{1 - 0.36} = 8$ rad/s, so $t_p = \pi/8 = 0.393$ s.</div>
+      </div>
+    </form>
+    </section>
+    <nav class="prevnext" id="mc-pn"></nav>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a> · Your progress is saved only in this browser.</div></footer>
+<script src="../../assets/js/site.js"></script>
+<script src="course.js"></script>
+<script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/sims.js"></script>
+</body>
+</html>

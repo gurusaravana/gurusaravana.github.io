@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 4.3: Rows of zeros and design with Routh · Linear Control Systems (self-paced)</title>
+<meta name="description" content="Self-paced unit 4.3 of Linear Control Systems with an auto-graded quiz.">
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/mooc.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body>
+<!--
+  SELF-PACED UNIT 4.3: Rows of zeros and design with Routh  (Linear Control Systems, EACT 533)
+  This page only refers to the full lesson; it does not change it.
+  The unit list, the left menu and previous / next come from course.js in this folder.
+  Equations: LaTeX between $ ... $. Quiz format: see the comment above the quiz, or guide section 31.
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links" aria-label="Course"><a href="index.html">Course home</a><a href="index.html#units">Units</a><a href="index.html#progress">My progress</a><a href="../../courses/linear-control-systems.html">Full lessons</a><a href="../../teaching.html">All courses</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="index.html">← Linear Control Systems · self-paced course</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Module 4 · Stability · Unit 4.3</div>
+    <h1>Rows of zeros and design with Routh</h1>
+    <p>About 15 minutes · short notes, a live simulation, links to the full lesson and a 5-question quiz.</p>
+  </div>
+</div></div>
+<main class="wrap lesson-layout">
+  <aside class="lside" id="mc-side"></aside>
+  <div class="lmain">
+    <div class="mc-status" id="mc-status" data-unit="4.3"></div>
+    <div class="objectives card"><h3>In this unit you will</h3><ul><li>Use the auxiliary polynomial for a row of zeros</li><li>Find the critical gain and oscillation frequency</li><li>Choose gains with the Routh array</li></ul></div>
+    <section class="lsec"><h2>Key ideas</h2>
+    <!-- KEY IDEAS: one <li> per idea -->
+    <article class="notes">
+      <ul class="mc-key">
+        <li>A <b>whole row of zeros</b> means roots placed symmetrically about the origin (often a pair on the $j\omega$ axis).</li>
+        <li>Form the <b>auxiliary polynomial</b> $U(s)$ from the row just above the zeros, replace the zero row with the coefficients of $dU/ds$, and carry on. The roots of $U(s)$ are roots of the original polynomial.</li>
+        <li>For design: the gain that makes a row vanish is the <b>critical gain</b>. Setting the auxiliary polynomial to zero then gives the <b>frequency of oscillation</b>.</li>
+        <li>Example: $s^3 + 2s^2 + 4s + K$ is stable for $0 < K < 8$. At $K = 8$, $U(s) = 2s^2 + 8$, so the loop oscillates at 2 rad/s.</li>
+        <li>Routh only counts roots. If the $j\omega$ roots are repeated, check $U(s)$ itself: repeated $j\omega$ roots mean instability.</li>
+      </ul>
+      <figure class="diagram"><img src="../../assets/img/diagrams/lcs-sfg-k1k2.svg" alt="Choosing two gains with the Routh array." loading="lazy"><figcaption>Choosing two gains with the Routh array.</figcaption></figure>
+    </article>
+    </section>
+    <section class="lsec mc-try"><h2>Try it</h2>
+    <p class="note">Choose $K/[s(s+1)(s+2)]$ and slide $K$ to 6: the $s^1$ row becomes zero and two poles reach the $j\omega$ axis.</p>
+    <div class="sim" data-sim="routh"></div>
+    </section>
+    <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
+    <div class="card"><ul>
+      <li><a href="../../courses/linear-control-systems/04-stability-routh-hurwitz.html#case3">Lesson 4 · Case III: a row of zeros</a> · examples 10 and 11</li>
+      <li><a href="../../courses/linear-control-systems/04-stability-routh-hurwitz.html#case4">Lesson 4 · Case IV: repeated roots</a></li>
+      <li><a href="../../courses/linear-control-systems/04-stability-routh-hurwitz.html#design">Lesson 4 · Using Routh for design</a> · the $k_1$, $k_2$ problem</li>
+      <li><a href="../../courses/linear-control-systems/04-stability-routh-hurwitz.html#exercises">Lesson 4 · Exercises with solutions</a> · for more practice</li>
+    </ul></div>
+    </section>
+    <section class="lsec" id="quiz"><h2>Unit quiz</h2>
+    <p class="note">5 questions · pass mark 70% · try as many times as you like; your best score counts. For number answers, a fraction such as 1/21 is fine.</p>
+    <!-- QUIZ: each question is one <div class="qq">. How to write one (guide section 31):
+       Multiple choice:  data-type="one"  data-answer="2"      (the 2nd <li> is right; options are shuffled for the learner)
+       Several answers:  data-type="many" data-answer="1,3"
+       True / false:     data-type="tf"   data-answer="true"   (no list needed)
+       Number:           data-type="num"  data-answer="0.354" data-tol="0.01"  (or data-tol="2%"; data-unit-label="rad/s")
+       Optional: data-hint="..." is shown after a wrong answer; <div class="why"> is the worked answer. -->
+    <form class="quiz" data-unit="4.3" novalidate>
+      <div class="qq" data-type="num" data-answer="36" data-tol="0">
+        <div class="qt">For $s^3 + 3s^2 + 12s + K$, find the critical gain.</div>
+        <div class="why">Cubic rule: stable for $3 \times 12 > K$, so $K_{crit} = 36$.</div>
+      </div>
+      <div class="qq" data-type="num" data-answer="3.464" data-tol="0.02" data-unit-label="rad/s" data-hint="Use the $s^2$ row.">
+        <div class="qt">At that critical gain, at what frequency does the system oscillate?</div>
+        <div class="why">Auxiliary polynomial $3s^2 + 36 = 0$ gives $\omega = \sqrt{12} = 3.46$ rad/s.</div>
+      </div>
+      <div class="qq" data-type="one" data-answer="1">
+        <div class="qt">An entire row of zeros in a Routh array tells you that</div>
+        <ol><li>There are roots placed symmetrically about the origin, such as a pair on the $j\omega$ axis</li><li>The system is certainly stable</li><li>You made an arithmetic slip</li><li>There is a single root at the origin</li></ol>
+        <div class="why">The even (auxiliary) polynomial has symmetric roots.</div>
+      </div>
+      <div class="qq" data-type="one" data-answer="1">
+        <div class="qt">The auxiliary polynomial is formed from</div>
+        <ol><li>The row just above the row of zeros</li><li>The row just below it</li><li>The first column</li><li>The $s^0$ row</li></ol>
+        <div class="why">Then its derivative replaces the zero row.</div>
+      </div>
+      <div class="qq" data-type="num" data-answer="48" data-tol="0">
+        <div class="qt">Unity feedback with $G(s) = \dfrac{K}{s(s + 2)(s + 4)}$. What is the largest $K$ for stability?</div>
+        <div class="why">Characteristic equation $s^3 + 6s^2 + 8s + K = 0$; stable for $6 \times 8 > K$, so $K < 48$.</div>
+      </div>
+    </form>
+    </section>
+    <nav class="prevnext" id="mc-pn"></nav>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a> · Your progress is saved only in this browser.</div></footer>
+<script src="../../assets/js/site.js"></script>
+<script src="course.js"></script>
+<script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/sims.js"></script>
+</body>
+</html>

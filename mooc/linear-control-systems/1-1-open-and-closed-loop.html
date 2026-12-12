@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 1.1: Open loop and closed loop · Linear Control Systems (self-paced)</title>
+<meta name="description" content="Self-paced unit 1.1 of Linear Control Systems with an auto-graded quiz.">
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/mooc.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body>
+<!--
+  SELF-PACED UNIT 1.1: Open loop and closed loop  (Linear Control Systems, EACT 533)
+  This page only refers to the full lesson; it does not change it.
+  The unit list, the left menu and previous / next come from course.js in this folder.
+  Equations: LaTeX between $ ... $. Quiz format: see the comment above the quiz, or guide section 31.
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links" aria-label="Course"><a href="index.html">Course home</a><a href="index.html#units">Units</a><a href="index.html#progress">My progress</a><a href="../../courses/linear-control-systems.html">Full lessons</a><a href="../../teaching.html">All courses</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="index.html">← Linear Control Systems · self-paced course</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Module 1 · Control systems and models · Unit 1.1</div>
+    <h1>Open loop and closed loop</h1>
+    <p>About 10 minutes · short notes, links to the full lesson and a 5-question quiz.</p>
+  </div>
+</div></div>
+<main class="wrap lesson-layout">
+  <aside class="lside" id="mc-side"></aside>
+  <div class="lmain">
+    <div class="mc-status" id="mc-status" data-unit="1.1"></div>
+    <div class="objectives card"><h3>In this unit you will</h3><ul><li>Tell an open-loop system from a closed-loop one</li><li>Explain why feedback rejects disturbances</li><li>Name the price paid for feedback</li></ul></div>
+    <section class="lsec"><h2>Key ideas</h2>
+    <!-- KEY IDEAS: one <li> per idea -->
+    <article class="notes">
+      <ul class="mc-key">
+        <li>A <b>control system</b> is a set of parts arranged so that a chosen input produces a desired output with the performance we want.</li>
+        <li>In an <b>open loop</b> the controller drives the plant without ever looking at the output. A toaster on a timer, a timer washing machine and a hand dryer are open loop: if something disturbs them, nothing notices.</li>
+        <li>In a <b>closed loop</b> a sensor measures the output, the output is compared with the reference, and the controller acts on the difference, the <b>error</b> $e = r - b$. A room heater with a thermostat is the everyday example.</li>
+        <li>Feedback buys accuracy and robustness: the loop corrects disturbances and is less sensitive to changes in the plant. The price is more parts, more cost and the risk of <b>instability</b> if the loop gain is too high.</li>
+        <li>A <b>regulator</b> holds the output steady against disturbances (constant set point). A <b>servo</b> or tracking system follows a reference that changes with time.</li>
+      </ul>
+      <figure class="diagram"><img src="../../assets/img/diagrams/cs-closed-loop.svg" alt="Closed loop: a sensor feeds the output back and the controller acts on the error." loading="lazy"><figcaption>Closed loop: a sensor feeds the output back and the controller acts on the error.</figcaption></figure>
+    </article>
+    </section>
+    <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
+    <div class="card"><ul>
+      <li><a href="../../courses/linear-control-systems/01-transfer-functions.html#loops">Lesson 1 · Open loop and closed loop</a> · full comparison table and more examples</li>
+      <li><a href="../../courses/linear-control-systems/01-transfer-functions.html#fig-open">Lesson 1 · Open-loop diagram</a> · what is missing without feedback</li>
+      <li><a href="../../courses/linear-control-systems/01-transfer-functions.html#exercises">Lesson 1 · Exercises with solutions</a> · for more practice</li>
+    </ul></div>
+    </section>
+    <section class="lsec" id="quiz"><h2>Unit quiz</h2>
+    <p class="note">5 questions · pass mark 70% · try as many times as you like; your best score counts. For number answers, a fraction such as 1/21 is fine.</p>
+    <!-- QUIZ: each question is one <div class="qq">. How to write one (guide section 31):
+       Multiple choice:  data-type="one"  data-answer="2"      (the 2nd <li> is right; options are shuffled for the learner)
+       Several answers:  data-type="many" data-answer="1,3"
+       True / false:     data-type="tf"   data-answer="true"   (no list needed)
+       Number:           data-type="num"  data-answer="0.354" data-tol="0.01"  (or data-tol="2%"; data-unit-label="rad/s")
+       Optional: data-hint="..." is shown after a wrong answer; <div class="why"> is the worked answer. -->
+    <form class="quiz" data-unit="1.1" novalidate>
+      <div class="qq" data-type="one" data-answer="1">
+        <div class="qt">Which of these is a closed-loop system?</div>
+        <ol><li>A room heater with a thermostat that switches off at the set temperature</li><li>A toaster that heats for a fixed time</li><li>A hand dryer that blows while a hand is under it</li><li>A clothes dryer that runs on a timer</li></ol>
+        <div class="why">Only the thermostat measures the controlled variable (room temperature) and acts on the difference from the set point.</div>
+      </div>
+      <div class="qq" data-type="one" data-answer="1">
+        <div class="qt">Why can a closed loop reject a disturbance that an open loop cannot?</div>
+        <ol><li>It measures the output and acts on the error</li><li>Its actuator is always more powerful</li><li>Its plant is always linear</li><li>It is always cheaper to build</li></ol>
+        <div class="why">A disturbance changes the output; the sensor sees that change, the error grows, and the controller pushes back. An open loop never sees the output.</div>
+      </div>
+      <div class="qq" data-type="tf" data-answer="false" data-hint="Think of the &quot;price&quot; of feedback.">
+        <div class="qt">Adding feedback around a stable plant can never make the closed loop unstable.</div>
+        <div class="why">A high loop gain can push the closed-loop poles into the right half-plane. You will test this with the Routh criterion in Module 4.</div>
+      </div>
+      <div class="qq" data-type="many" data-answer="1,2,4">
+        <div class="qt">Which of these are advantages of closed-loop control over open-loop control?</div>
+        <ol><li>It corrects the effect of disturbances</li><li>It is less sensitive to changes in the plant parameters</li><li>It needs fewer components</li><li>Its accuracy does not depend only on careful calibration</li></ol>
+        <div class="why">Feedback needs at least a sensor and a comparator, so it has more components, not fewer.</div>
+      </div>
+      <div class="qq" data-type="one" data-answer="1">
+        <div class="qt">An autopilot holds an aircraft at a constant altitude despite gusts of wind. This is best described as</div>
+        <ol><li>A regulator</li><li>A servo (tracking) system</li><li>An open-loop system</li><li>Manual control</li></ol>
+        <div class="why">The reference (altitude) is constant and the job is to reject disturbances, which is the definition of a regulator.</div>
+      </div>
+    </form>
+    </section>
+    <nav class="prevnext" id="mc-pn"></nav>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a> · Your progress is saved only in this browser.</div></footer>
+<script src="../../assets/js/site.js"></script>
+<script src="course.js"></script>
+<script src="../../assets/js/mooc.js"></script>
+</body>
+</html>

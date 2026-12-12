@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 6.2: Gain and phase margins · Linear Control Systems (self-paced)</title>
+<meta name="description" content="Self-paced unit 6.2 of Linear Control Systems with an auto-graded quiz.">
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/mooc.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body>
+<!--
+  SELF-PACED UNIT 6.2: Gain and phase margins  (Linear Control Systems, EACT 533)
+  This page only refers to the full lesson; it does not change it.
+  The unit list, the left menu and previous / next come from course.js in this folder.
+  Equations: LaTeX between $ ... $. Quiz format: see the comment above the quiz, or guide section 31.
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links" aria-label="Course"><a href="index.html">Course home</a><a href="index.html#units">Units</a><a href="index.html#progress">My progress</a><a href="../../courses/linear-control-systems.html">Full lessons</a><a href="../../teaching.html">All courses</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="index.html">← Linear Control Systems · self-paced course</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Module 6 · Frequency response · Unit 6.2</div>
+    <h1>Gain and phase margins</h1>
+    <p>About 12 minutes · short notes, links to the full lesson and a 5-question quiz.</p>
+  </div>
+</div></div>
+<main class="wrap lesson-layout">
+  <aside class="lside" id="mc-side"></aside>
+  <div class="lmain">
+    <div class="mc-status" id="mc-status" data-unit="6.2"></div>
+    <div class="objectives card"><h3>In this unit you will</h3><ul><li>Find the gain and phase crossover frequencies</li><li>Compute GM and PM</li><li>Judge how robust a loop is</li></ul></div>
+    <section class="lsec"><h2>Key ideas</h2>
+    <!-- KEY IDEAS: one <li> per idea -->
+    <article class="notes">
+      <ul class="mc-key">
+        <li><b>Gain crossover</b> $\omega_{gc}$: where $|GH| = 1$ (0 dB). <b>Phase crossover</b> $\omega_{pc}$: where $\angle GH = -180°$.</li>
+        <li><b>Gain margin</b> $GM = 1/|GH(j\omega_{pc})|$, or $-20\log|GH(j\omega_{pc})|$ in dB: how much the gain can rise before instability.</li>
+        <li><b>Phase margin</b> $PM = 180° + \angle GH(j\omega_{gc})$: how much extra lag the loop can take.</li>
+        <li>For a minimum-phase loop, both margins positive means a stable closed loop. Good designs aim for $GM \ge 6$ dB and $PM$ between $30°$ and $60°$.</li>
+        <li>Example: $\dfrac{10}{s(1 + 0.4s)(1 + 0.1s)}$ has $\omega_{pc} = 5$ rad/s, $GM = 1.25$ (1.9 dB) and $PM = 5.2°$: stable, but only just.</li>
+      </ul>
+      <figure class="diagram"><img src="../../assets/img/diagrams/lcs-bode-ex.svg" alt="Bode plot with the gain and phase margins marked." loading="lazy"><figcaption>Bode plot with the gain and phase margins marked.</figcaption></figure>
+    </article>
+    </section>
+    <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
+    <div class="card"><ul>
+      <li><a href="../../courses/linear-control-systems/06-frequency-response.html#margins">Lesson 6 · Gain margin and phase margin</a> · the worked example and finding $K$ from a crossover</li>
+      <li><a href="../../courses/linear-control-systems/06-frequency-response.html#exercises">Lesson 6 · Exercises with solutions</a> · for more practice</li>
+    </ul></div>
+    </section>
+    <section class="lsec" id="quiz"><h2>Unit quiz</h2>
+    <p class="note">5 questions · pass mark 70% · try as many times as you like; your best score counts. For number answers, a fraction such as 1/21 is fine.</p>
+    <!-- QUIZ: each question is one <div class="qq">. How to write one (guide section 31):
+       Multiple choice:  data-type="one"  data-answer="2"      (the 2nd <li> is right; options are shuffled for the learner)
+       Several answers:  data-type="many" data-answer="1,3"
+       True / false:     data-type="tf"   data-answer="true"   (no list needed)
+       Number:           data-type="num"  data-answer="0.354" data-tol="0.01"  (or data-tol="2%"; data-unit-label="rad/s")
+       Optional: data-hint="..." is shown after a wrong answer; <div class="why"> is the worked answer. -->
+    <form class="quiz" data-unit="6.2" novalidate>
+      <div class="qq" data-type="one" data-answer="1">
+        <div class="qt">The phase margin is measured at</div>
+        <ol><li>The gain crossover frequency, where $|GH| = 1$</li><li>The phase crossover frequency</li><li>$\omega = 0$</li><li>The resonant frequency</li></ol>
+        <div class="why">PM is the extra phase lag that would bring the loop to $-180°$ where the gain is exactly 1.</div>
+      </div>
+      <div class="qq" data-type="num" data-answer="6.02" data-tol="0.1" data-unit-label="dB">
+        <div class="qt">At the phase crossover frequency, $|GH| = 0.5$. What is the gain margin in dB?</div>
+        <div class="why">$-20\log_{10}0.5 = 6.02$ dB.</div>
+      </div>
+      <div class="qq" data-type="num" data-answer="40" data-tol="0.5" data-unit-label="degrees">
+        <div class="qt">At the gain crossover frequency the phase is $-140°$. What is the phase margin?</div>
+        <div class="why">$PM = 180° - 140° = 40°$.</div>
+      </div>
+      <div class="qq" data-type="num" data-answer="2" data-tol="0.02" data-hint="Multiply the three distances $|j\omega|$, $|j\omega + 1|$, $|j\omega + 2|$.">
+        <div class="qt">$G(s) = \dfrac{3}{s(s + 1)(s + 2)}$ has its phase crossover at $\omega = \sqrt{2}$ rad/s. What is the gain margin (as a ratio)?</div>
+        <div class="why">$|G(j\sqrt2)| = 3/(\sqrt2 \cdot \sqrt3 \cdot \sqrt6) = 3/6 = 0.5$, so $GM = 2$.</div>
+      </div>
+      <div class="qq" data-type="one" data-answer="1">
+        <div class="qt">A minimum-phase loop has a gain margin of $-3$ dB. Its closed loop is</div>
+        <ol><li>Unstable</li><li>Stable</li><li>Marginally stable</li><li>Impossible to judge</li></ol>
+        <div class="why">A negative gain margin means the gain is already above the limit.</div>
+      </div>
+    </form>
+    </section>
+    <nav class="prevnext" id="mc-pn"></nav>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a> · Your progress is saved only in this browser.</div></footer>
+<script src="../../assets/js/site.js"></script>
+<script src="course.js"></script>
+<script src="../../assets/js/mooc.js"></script>
+</body>
+</html>
