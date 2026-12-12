@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 1.4: Block diagrams and Mason&#x27;s rule · Linear Control Systems (self-paced)</title>
+<meta name="description" content="Self-paced unit 1.4 of Linear Control Systems with an auto-graded quiz.">
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/mooc.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body>
+<!--
+  SELF-PACED UNIT 1.4: Block diagrams and Mason's rule  (Linear Control Systems, EACT 533)
+  This page only refers to the full lesson; it does not change it.
+  The unit list, the left menu and previous / next come from course.js in this folder.
+  Equations: LaTeX between $ ... $. Quiz format: see the comment above the quiz, or guide section 31.
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links" aria-label="Course"><a href="index.html">Course home</a><a href="index.html#units">Units</a><a href="index.html#progress">My progress</a><a href="../../courses/linear-control-systems.html">Full lessons</a><a href="../../teaching.html">All courses</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="index.html">← Linear Control Systems · self-paced course</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Module 1 · Control systems and models · Unit 1.4</div>
+    <h1>Block diagrams and Mason's rule</h1>
+    <p>About 15 minutes · short notes, links to the full lesson and a 5-question quiz.</p>
+  </div>
+</div></div>
+<main class="wrap lesson-layout">
+  <aside class="lside" id="mc-side"></aside>
+  <div class="lmain">
+    <div class="mc-status" id="mc-status" data-unit="1.4"></div>
+    <div class="objectives card"><h3>In this unit you will</h3><ul><li>Reduce cascade, parallel and feedback blocks</li><li>Write the characteristic equation of a loop</li><li>Apply Mason's gain formula</li></ul></div>
+    <section class="lsec"><h2>Key ideas</h2>
+    <!-- KEY IDEAS: one <li> per idea -->
+    <article class="notes">
+      <ul class="mc-key">
+        <li>Blocks in <b>cascade</b> multiply ($G_1G_2$), blocks in <b>parallel</b> add ($G_1 \pm G_2$), and a <b>negative feedback loop</b> reduces to $\dfrac{G}{1 + GH}$.</li>
+        <li>The <b>characteristic equation</b> is $1 + G(s)H(s) = 0$. Its roots are the closed-loop poles, which decide stability and the transient response.</li>
+        <li>To untangle overlapping loops, move summing points and pick-off points. Moving a pick-off point from before a block $G$ to after it needs an extra $1/G$ on that branch; moving it the other way needs $G$.</li>
+        <li>With two inputs (reference and disturbance), find the output for each input alone and add the results (superposition).</li>
+        <li><b>Mason's rule</b>: $T = \dfrac{1}{\Delta}\sum_k P_k\Delta_k$ with $\Delta = 1 - \sum L_i + \sum L_iL_j - \dots$ The pair sums run over loops that do <b>not</b> touch, and $\Delta_k$ drops every loop that touches path $k$.</li>
+      </ul>
+      <figure class="diagram"><img src="../../assets/img/diagrams/bd-canonical.svg" alt="The canonical feedback loop: forward path G, feedback path H." loading="lazy"><figcaption>The canonical feedback loop: forward path $G$, feedback path $H$.</figcaption></figure>
+    </article>
+    </section>
+    <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
+    <div class="card"><ul>
+      <li><a href="../../courses/linear-control-systems/01-transfer-functions.html#bd">Lesson 1 · Block diagrams</a> · reduction rules and two worked reductions</li>
+      <li><a href="../../courses/linear-control-systems/01-transfer-functions.html#sfg">Lesson 1 · Signal flow graphs and Mason's rule</a> · terms and a check of example B</li>
+      <li><a href="../../courses/linear-control-systems/01-transfer-functions.html#exercises">Lesson 1 · Exercises with solutions</a> · for more practice</li>
+    </ul></div>
+    </section>
+    <section class="lsec" id="quiz"><h2>Unit quiz</h2>
+    <p class="note">5 questions · pass mark 70% · try as many times as you like; your best score counts. For number answers, a fraction such as 1/21 is fine.</p>
+    <!-- QUIZ: each question is one <div class="qq">. How to write one (guide section 31):
+       Multiple choice:  data-type="one"  data-answer="2"      (the 2nd <li> is right; options are shuffled for the learner)
+       Several answers:  data-type="many" data-answer="1,3"
+       True / false:     data-type="tf"   data-answer="true"   (no list needed)
+       Number:           data-type="num"  data-answer="0.354" data-tol="0.01"  (or data-tol="2%"; data-unit-label="rad/s")
+       Optional: data-hint="..." is shown after a wrong answer; <div class="why"> is the worked answer. -->
+    <form class="quiz" data-unit="1.4" novalidate>
+      <div class="qq" data-type="one" data-answer="1">
+        <div class="qt">With forward path $G$ and negative feedback $H$, the closed-loop transfer function is</div>
+        <ol><li>$\dfrac{G}{1 + GH}$</li><li>$\dfrac{G}{1 - GH}$</li><li>$\dfrac{GH}{1 + GH}$</li><li>$\dfrac{1}{1 + GH}$</li></ol>
+        <div class="why">$\dfrac{GH}{1+GH}$ is the feedback ratio $B/R$ and $\dfrac{1}{1+GH}$ is the error ratio $E/R$.</div>
+      </div>
+      <div class="qq" data-type="num" data-answer="0.909" data-tol="0.01" data-show="0.909 (= 10/11)" data-hint="Form $G/(1+G)$, then set $s = 0$.">
+        <div class="qt">$G(s) = \dfrac{10}{s + 1}$ with unity negative feedback. What is the closed-loop DC gain?</div>
+        <div class="why">Closed loop $= \dfrac{10}{s + 11}$, so the DC gain is $10/11 = 0.909$.</div>
+      </div>
+      <div class="qq" data-type="one" data-answer="1">
+        <div class="qt">Two blocks $G_1$ and $G_2$ take the same input and their outputs are added. The equivalent block is</div>
+        <ol><li>$G_1 + G_2$</li><li>$G_1G_2$</li><li>$G_1/G_2$</li><li>$\dfrac{G_1}{1 + G_1G_2}$</li></ol>
+        <div class="why">That is a parallel connection, so the gains add.</div>
+      </div>
+      <div class="qq" data-type="one" data-answer="1">
+        <div class="qt">A pick-off point is moved from the input side of block $G$ to its output side. What must be added to the branch to keep the diagram equivalent?</div>
+        <ol><li>A block $1/G$</li><li>A block $G$</li><li>A block $1 + G$</li><li>Nothing</li></ol>
+        <div class="why">The branch now carries $G$ times the old signal, so it must be divided by $G$.</div>
+      </div>
+      <div class="qq" data-type="one" data-answer="1" data-hint="Do not forget the product of the two non-touching loops.">
+        <div class="qt">A signal flow graph has one forward path $P_1 = G_1G_2G_3$ and two loops $L_1 = -G_1H_1$ and $L_2 = -G_3H_3$. The loops do not touch each other, and both touch the path. Using Mason's rule, $T$ is</div>
+        <ol><li>$\dfrac{G_1G_2G_3}{1 + G_1H_1 + G_3H_3 + G_1G_3H_1H_3}$</li><li>$\dfrac{G_1G_2G_3}{1 + G_1H_1 + G_3H_3}$</li><li>$\dfrac{G_1G_2G_3}{1 - G_1H_1 - G_3H_3}$</li><li>$\dfrac{G_1G_2G_3(1 + G_1H_1)}{1 + G_3H_3}$</li></ol>
+        <div class="why">$\Delta = 1 - (L_1 + L_2) + L_1L_2$, and $L_1L_2 = G_1G_3H_1H_3$ because the loops do not touch. Both loops touch the path, so $\Delta_1 = 1$.</div>
+      </div>
+    </form>
+    </section>
+    <nav class="prevnext" id="mc-pn"></nav>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a> · Your progress is saved only in this browser.</div></footer>
+<script src="../../assets/js/site.js"></script>
+<script src="course.js"></script>
+<script src="../../assets/js/mooc.js"></script>
+</body>
+</html>

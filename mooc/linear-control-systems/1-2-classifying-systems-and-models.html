@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 1.2: Classifying systems and building models · Linear Control Systems (self-paced)</title>
+<meta name="description" content="Self-paced unit 1.2 of Linear Control Systems with an auto-graded quiz.">
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/mooc.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body>
+<!--
+  SELF-PACED UNIT 1.2: Classifying systems and building models  (Linear Control Systems, EACT 533)
+  This page only refers to the full lesson; it does not change it.
+  The unit list, the left menu and previous / next come from course.js in this folder.
+  Equations: LaTeX between $ ... $. Quiz format: see the comment above the quiz, or guide section 31.
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links" aria-label="Course"><a href="index.html">Course home</a><a href="index.html#units">Units</a><a href="index.html#progress">My progress</a><a href="../../courses/linear-control-systems.html">Full lessons</a><a href="../../teaching.html">All courses</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="index.html">← Linear Control Systems · self-paced course</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Module 1 · Control systems and models · Unit 1.2</div>
+    <h1>Classifying systems and building models</h1>
+    <p>About 10 minutes · short notes, links to the full lesson and a 5-question quiz.</p>
+  </div>
+</div></div>
+<main class="wrap lesson-layout">
+  <aside class="lside" id="mc-side"></aside>
+  <div class="lmain">
+    <div class="mc-status" id="mc-status" data-unit="1.2"></div>
+    <div class="objectives card"><h3>In this unit you will</h3><ul><li>Test a system for linearity with superposition</li><li>Use the labels time-invariant, lumped, discrete, SISO and MIMO</li><li>Choose between white-, grey- and black-box models</li></ul></div>
+    <section class="lsec"><h2>Key ideas</h2>
+    <!-- KEY IDEAS: one <li> per idea -->
+    <article class="notes">
+      <ul class="mc-key">
+        <li>A system is <b>linear</b> if it obeys superposition: <b>additivity</b> $f(x_1 + x_2) = f(x_1) + f(x_2)$ and <b>homogeneity</b> $f(ax) = af(x)$. Real parts are linear only over a limited range, so we linearise.</li>
+        <li><b>Time-invariant</b>: the parameters do not change with time. $y = 3u$ is time-invariant; $y = t\,u(t)$ is linear but time-varying.</li>
+        <li><b>Lumped</b> systems are described by ordinary differential equations; <b>distributed</b> systems (heat in a long rod, a long transmission line) need partial differential equations.</li>
+        <li>Other labels: <b>continuous</b> or <b>discrete</b> (sampled) signals; <b>deterministic</b> or <b>stochastic</b>; <b>SISO</b> (one input, one output) or <b>MIMO</b>.</li>
+        <li>A <b>white-box</b> model comes from physical laws, a <b>black-box</b> model only from measured input–output data, and a <b>grey-box</b> model mixes the two. Plant models are written as a transfer function $G(s)$ or as state-space equations $\dot{x} = Ax + Bu$, $y = Cx + Du$.</li>
+      </ul>
+      <figure class="diagram"><img src="../../assets/img/diagrams/cs-classification.svg" alt="A system carries several independent labels at once." loading="lazy"><figcaption>A system carries several independent labels at once.</figcaption></figure>
+    </article>
+    </section>
+    <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
+    <div class="card"><ul>
+      <li><a href="../../courses/linear-control-systems/01-transfer-functions.html#classes">Lesson 1 · Classifying control systems</a> · every label with examples</li>
+      <li><a href="../../courses/linear-control-systems/01-transfer-functions.html#models">Lesson 1 · Mathematical models</a> · the room-heater black-box example</li>
+      <li><a href="../../courses/linear-control-systems/01-transfer-functions.html#exercises">Lesson 1 · Exercises with solutions</a> · for more practice</li>
+    </ul></div>
+    </section>
+    <section class="lsec" id="quiz"><h2>Unit quiz</h2>
+    <p class="note">5 questions · pass mark 70% · try as many times as you like; your best score counts. For number answers, a fraction such as 1/21 is fine.</p>
+    <!-- QUIZ: each question is one <div class="qq">. How to write one (guide section 31):
+       Multiple choice:  data-type="one"  data-answer="2"      (the 2nd <li> is right; options are shuffled for the learner)
+       Several answers:  data-type="many" data-answer="1,3"
+       True / false:     data-type="tf"   data-answer="true"   (no list needed)
+       Number:           data-type="num"  data-answer="0.354" data-tol="0.01"  (or data-tol="2%"; data-unit-label="rad/s")
+       Optional: data-hint="..." is shown after a wrong answer; <div class="why"> is the worked answer. -->
+    <form class="quiz" data-unit="1.2" novalidate>
+      <div class="qq" data-type="one" data-answer="1">
+        <div class="qt">Which input–output relation is linear?</div>
+        <ol><li>$y = 4u$</li><li>$y = u^2$</li><li>$y = 2u + 3$</li><li>$y = |u|$</li></ol>
+        <div class="why">$y = 2u + 3$ fails homogeneity: doubling $u$ does not double $y$ (and $u = 0$ gives $y = 3$). $u^2$ and $|u|$ fail additivity.</div>
+      </div>
+      <div class="qq" data-type="one" data-answer="1">
+        <div class="qt">The relation $y(t) = t\,u(t)$ is</div>
+        <ol><li>Linear and time-varying</li><li>Linear and time-invariant</li><li>Nonlinear and time-invariant</li><li>Nonlinear and time-varying</li></ol>
+        <div class="why">Superposition holds (scale or add inputs and the output follows), but the gain $t$ changes with time.</div>
+      </div>
+      <div class="qq" data-type="one" data-answer="1">
+        <div class="qt">Heat flowing along a long metal rod is best modelled with</div>
+        <ol><li>A partial differential equation (distributed system)</li><li>An ordinary differential equation (lumped system)</li><li>An algebraic equation</li><li>A truth table</li></ol>
+        <div class="why">Temperature depends on both position and time, so the model is a PDE.</div>
+      </div>
+      <div class="qq" data-type="one" data-answer="1">
+        <div class="qt">A model fitted only to measured input and output data, with no knowledge of the inside, is a</div>
+        <ol><li>Black-box model</li><li>White-box model</li><li>Grey-box model</li><li>Analogous model</li></ol>
+        <div class="why">White box = physics, grey box = physics plus data, black box = data only.</div>
+      </div>
+      <div class="qq" data-type="many" data-answer="1,2">
+        <div class="qt">Which two properties together make a system linear?</div>
+        <ol><li>Additivity</li><li>Homogeneity (scaling)</li><li>Time invariance</li><li>Causality</li></ol>
+        <div class="why">Superposition is additivity plus homogeneity. Time invariance and causality are separate labels.</div>
+      </div>
+    </form>
+    </section>
+    <nav class="prevnext" id="mc-pn"></nav>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a> · Your progress is saved only in this browser.</div></footer>
+<script src="../../assets/js/site.js"></script>
+<script src="course.js"></script>
+<script src="../../assets/js/mooc.js"></script>
+</body>
+</html>

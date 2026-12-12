@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 6.1: Frequency response and Bode plots · Linear Control Systems (self-paced)</title>
+<meta name="description" content="Self-paced unit 6.1 of Linear Control Systems with an auto-graded quiz.">
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/mooc.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body>
+<!--
+  SELF-PACED UNIT 6.1: Frequency response and Bode plots  (Linear Control Systems, EACT 533)
+  This page only refers to the full lesson; it does not change it.
+  The unit list, the left menu and previous / next come from course.js in this folder.
+  Equations: LaTeX between $ ... $. Quiz format: see the comment above the quiz, or guide section 31.
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links" aria-label="Course"><a href="index.html">Course home</a><a href="index.html#units">Units</a><a href="index.html#progress">My progress</a><a href="../../courses/linear-control-systems.html">Full lessons</a><a href="../../teaching.html">All courses</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="index.html">← Linear Control Systems · self-paced course</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Module 6 · Frequency response · Unit 6.1</div>
+    <h1>Frequency response and Bode plots</h1>
+    <p>About 15 minutes · short notes, a live simulation, links to the full lesson and a 5-question quiz.</p>
+  </div>
+</div></div>
+<main class="wrap lesson-layout">
+  <aside class="lside" id="mc-side"></aside>
+  <div class="lmain">
+    <div class="mc-status" id="mc-status" data-unit="6.1"></div>
+    <div class="objectives card"><h3>In this unit you will</h3><ul><li>Find the steady-state output for a sine input</li><li>Sketch Bode asymptotes factor by factor</li><li>Use decibels</li></ul></div>
+    <section class="lsec"><h2>Key ideas</h2>
+    <!-- KEY IDEAS: one <li> per idea -->
+    <article class="notes">
+      <ul class="mc-key">
+        <li>A stable $G(s)$ driven by $A\sin\omega t$ settles to $A|G(j\omega)|\sin(\omega t + \angle G(j\omega))$: same frequency, scaled and shifted. Just put $s = j\omega$.</li>
+        <li>A <b>Bode plot</b> shows $20\log_{10}|G(j\omega)|$ in dB and the phase in degrees against $\log\omega$. Products become sums, so you add the plots of the factors.</li>
+        <li>Integrator $1/s$: $-20$ dB/decade, $-90°$. First-order pole $1/(1 + sT)$: flat, then $-20$ dB/decade after the corner $1/T$ ($-3$ dB and $-45°$ at the corner). A quadratic pole: $-40$ dB/decade after $\omega_n$.</li>
+        <li>Zeros do the opposite: $+20$ dB/decade and up to $+90°$ each.</li>
+        <li>Hand sketch: write $G$ in time-constant form, list the corners, start with slope $-20N$ dB/decade for $N$ integrators, and change the slope at each corner.</li>
+      </ul>
+      <figure class="diagram"><img src="../../assets/img/diagrams/bode-first-order.svg" alt="Bode plot of a first-order lag: asymptotes and the exact curve." loading="lazy"><figcaption>Bode plot of a first-order lag: asymptotes and the exact curve.</figcaption></figure>
+    </article>
+    </section>
+    <section class="lsec mc-try"><h2>Try it</h2>
+    <p class="note">Change the input frequency and compare input and output sine waves.</p>
+    <div class="sim" data-sim="frequency"></div>
+    </section>
+    <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
+    <div class="card"><ul>
+      <li><a href="../../courses/linear-control-systems/06-frequency-response.html#specs">Lesson 6 · Frequency-domain specifications</a> · resonant peak and bandwidth</li>
+      <li><a href="../../courses/linear-control-systems/06-frequency-response.html#bode">Lesson 6 · Bode plots</a> · factor table and sketch steps</li>
+      <li><a href="../../courses/linear-control-systems/06-frequency-response.html#exercises">Lesson 6 · Exercises with solutions</a> · for more practice</li>
+    </ul></div>
+    </section>
+    <section class="lsec" id="quiz"><h2>Unit quiz</h2>
+    <p class="note">5 questions · pass mark 70% · try as many times as you like; your best score counts. For number answers, a fraction such as 1/21 is fine.</p>
+    <!-- QUIZ: each question is one <div class="qq">. How to write one (guide section 31):
+       Multiple choice:  data-type="one"  data-answer="2"      (the 2nd <li> is right; options are shuffled for the learner)
+       Several answers:  data-type="many" data-answer="1,3"
+       True / false:     data-type="tf"   data-answer="true"   (no list needed)
+       Number:           data-type="num"  data-answer="0.354" data-tol="0.01"  (or data-tol="2%"; data-unit-label="rad/s")
+       Optional: data-hint="..." is shown after a wrong answer; <div class="why"> is the worked answer. -->
+    <form class="quiz" data-unit="6.1" novalidate>
+      <div class="qq" data-type="num" data-answer="0.707" data-tol="0.01">
+        <div class="qt">$G(s) = \dfrac{10}{s + 10}$ is driven by $\sin 10t$. What is the amplitude of the output?</div>
+        <div class="why">$|G(j10)| = 10/\sqrt{100 + 100} = 0.707$.</div>
+      </div>
+      <div class="qq" data-type="num" data-answer="-45" data-tol="1" data-unit-label="degrees">
+        <div class="qt">For the same input, what is the phase of the output relative to the input?</div>
+        <div class="why">$\angle G(j10) = -\tan^{-1}(10/10) = -45°$.</div>
+      </div>
+      <div class="qq" data-type="one" data-answer="1">
+        <div class="qt">Above its corner frequency, a single real pole makes the magnitude fall at</div>
+        <ol><li>$-20$ dB/decade</li><li>$-40$ dB/decade</li><li>$+20$ dB/decade</li><li>$0$ dB/decade</li></ol>
+        <div class="why">Each pole adds $-20$ dB/decade; a quadratic pole adds $-40$.</div>
+      </div>
+      <div class="qq" data-type="num" data-answer="40" data-tol="0.1" data-unit-label="dB">
+        <div class="qt">Express a gain of 100 in decibels.</div>
+        <div class="why">$20\log_{10}100 = 40$ dB.</div>
+      </div>
+      <div class="qq" data-type="one" data-answer="1">
+        <div class="qt">The phase of an integrator $1/s$ is</div>
+        <ol><li>$-90°$ at all frequencies</li><li>$0°$</li><li>$-180°$</li><li>$+90°$</li></ol>
+        <div class="why">$1/(j\omega) = -j/\omega$.</div>
+      </div>
+    </form>
+    </section>
+    <nav class="prevnext" id="mc-pn"></nav>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a> · Your progress is saved only in this browser.</div></footer>
+<script src="../../assets/js/site.js"></script>
+<script src="course.js"></script>
+<script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/sims.js"></script>
+</body>
+</html>

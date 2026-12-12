@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 5.1: What a root locus shows · Linear Control Systems (self-paced)</title>
+<meta name="description" content="Self-paced unit 5.1 of Linear Control Systems with an auto-graded quiz.">
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/mooc.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body>
+<!--
+  SELF-PACED UNIT 5.1: What a root locus shows  (Linear Control Systems, EACT 533)
+  This page only refers to the full lesson; it does not change it.
+  The unit list, the left menu and previous / next come from course.js in this folder.
+  Equations: LaTeX between $ ... $. Quiz format: see the comment above the quiz, or guide section 31.
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links" aria-label="Course"><a href="index.html">Course home</a><a href="index.html#units">Units</a><a href="index.html#progress">My progress</a><a href="../../courses/linear-control-systems.html">Full lessons</a><a href="../../teaching.html">All courses</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="index.html">← Linear Control Systems · self-paced course</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Module 5 · Root locus · Unit 5.1</div>
+    <h1>What a root locus shows</h1>
+    <p>About 10 minutes · short notes, a live simulation, links to the full lesson and a 5-question quiz.</p>
+  </div>
+</div></div>
+<main class="wrap lesson-layout">
+  <aside class="lside" id="mc-side"></aside>
+  <div class="lmain">
+    <div class="mc-status" id="mc-status" data-unit="5.1"></div>
+    <div class="objectives card"><h3>In this unit you will</h3><ul><li>Explain what the root locus plots</li><li>Use the angle and magnitude conditions</li><li>Find the gain for a chosen pole position</li></ul></div>
+    <section class="lsec"><h2>Key ideas</h2>
+    <!-- KEY IDEAS: one <li> per idea -->
+    <article class="notes">
+      <ul class="mc-key">
+        <li>The <b>root locus</b> is the path of the closed-loop poles as the gain $K$ goes from 0 to $\infty$.</li>
+        <li>For $\dfrac{K}{s(s + 2)}$: the poles are $-1 \pm \sqrt{1 - K}$. They start at 0 and $-2$, meet at $-1$ when $K = 1$, then move up and down the line $\text{Re}\,s = -1$.</li>
+        <li>A point $s_1$ is on the locus if it satisfies the <b>angle condition</b> $\angle G(s_1)H(s_1) = \pm 180°, \pm 540°, \dots$ (an odd multiple of $180°$).</li>
+        <li>The <b>magnitude condition</b> then gives the gain there: $K = \dfrac{\text{product of distances from the poles}}{\text{product of distances from the zeros}}$.</li>
+        <li>There are as many branches as open-loop poles. Branches start at the poles ($K = 0$) and end at the zeros or at infinity.</li>
+      </ul>
+      <figure class="diagram"><img src="../../assets/img/diagrams/rl-example.svg" alt="A root locus: the closed-loop poles move as the gain rises." loading="lazy"><figcaption>A root locus: the closed-loop poles move as the gain rises.</figcaption></figure>
+    </article>
+    </section>
+    <section class="lsec mc-try"><h2>Try it</h2>
+    <p class="note">Drag the gain and watch the closed-loop poles move along the locus.</p>
+    <div class="sim" data-sim="root-locus"></div>
+    </section>
+    <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
+    <div class="card"><ul>
+      <li><a href="../../courses/linear-control-systems/05-root-locus.html#first">Lesson 5 · A first example</a></li>
+      <li><a href="../../courses/linear-control-systems/05-root-locus.html#conditions">Lesson 5 · Angle and magnitude conditions</a></li>
+      <li><a href="../../courses/linear-control-systems/05-root-locus.html#exercises">Lesson 5 · Exercises with solutions</a> · for more practice</li>
+    </ul></div>
+    </section>
+    <section class="lsec" id="quiz"><h2>Unit quiz</h2>
+    <p class="note">5 questions · pass mark 70% · try as many times as you like; your best score counts. For number answers, a fraction such as 1/21 is fine.</p>
+    <!-- QUIZ: each question is one <div class="qq">. How to write one (guide section 31):
+       Multiple choice:  data-type="one"  data-answer="2"      (the 2nd <li> is right; options are shuffled for the learner)
+       Several answers:  data-type="many" data-answer="1,3"
+       True / false:     data-type="tf"   data-answer="true"   (no list needed)
+       Number:           data-type="num"  data-answer="0.354" data-tol="0.01"  (or data-tol="2%"; data-unit-label="rad/s")
+       Optional: data-hint="..." is shown after a wrong answer; <div class="why"> is the worked answer. -->
+    <form class="quiz" data-unit="5.1" novalidate>
+      <div class="qq" data-type="one" data-answer="1">
+        <div class="qt">For $G(s) = \dfrac{K}{s(s + 2)}$ with unity feedback, where are the closed-loop poles when $K = 1$?</div>
+        <ol><li>A double pole at $-1$</li><li>At $0$ and $-2$</li><li>At $-1 \pm j$</li><li>At $-1 \pm j\sqrt{2}$</li></ol>
+        <div class="why">$s^2 + 2s + 1 = (s + 1)^2$.</div>
+      </div>
+      <div class="qq" data-type="num" data-answer="2" data-tol="0.01">
+        <div class="qt">Same loop with $K = 5$. What is the imaginary part of the upper closed-loop pole?</div>
+        <div class="why">Poles $-1 \pm j\sqrt{K - 1} = -1 \pm j2$.</div>
+      </div>
+      <div class="qq" data-type="one" data-answer="1">
+        <div class="qt">The angle condition says a point is on the root locus when $\angle G(s)H(s)$ equals</div>
+        <ol><li>An odd multiple of $180°$</li><li>$0°$</li><li>$\pm 90°$</li><li>A multiple of $360°$</li></ol>
+        <div class="why">From $KGH = -1$, and $-1$ has angle $180°$.</div>
+      </div>
+      <div class="qq" data-type="num" data-answer="10" data-tol="0.05">
+        <div class="qt">For $\dfrac{K}{s(s + 2)}$, what gain puts the closed-loop poles at $-1 \pm j3$?</div>
+        <div class="why">Magnitude condition: $|s||s + 2| = \sqrt{10}\sqrt{10} = 10$. Check: $K - 1 = 9$.</div>
+      </div>
+      <div class="qq" data-type="tf" data-answer="false">
+        <div class="qt">Root locus branches start at the open-loop zeros and end at the open-loop poles.</div>
+        <div class="why">It is the other way round: they start at the poles ($K = 0$) and end at the zeros ($K \to \infty$).</div>
+      </div>
+    </form>
+    </section>
+    <nav class="prevnext" id="mc-pn"></nav>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a> · Your progress is saved only in this browser.</div></footer>
+<script src="../../assets/js/site.js"></script>
+<script src="course.js"></script>
+<script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/sims.js"></script>
+</body>
+</html>

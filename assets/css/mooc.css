@@ -1,0 +1,127 @@
+/* Self-paced (MOOC) course pages. Loaded only by pages in mooc/, after style.css. */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;border:1px solid transparent;background:var(--accent);color:#fff;font:500 15px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+[data-skin="glass"] .btn{background:linear-gradient(135deg,#4f46e5,#db2777)}
+.btn.ghost,[data-skin="glass"] .btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn[hidden]{display:none}
+
+/* status icons */
+.st{font-style:normal;display:inline-block;width:14px;height:14px;border-radius:50%;flex:none;box-sizing:border-box;margin-top:4px;position:relative}
+.st-0{border:2px solid var(--muted);opacity:.6}
+.st-1{border:2px solid #d97706;background:linear-gradient(90deg,#d97706 50%,transparent 50%)}
+.st-2{background:#16a34a}
+.st-2::after{content:"";position:absolute;left:4px;top:1.5px;width:3px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.st-n{width:auto;height:auto;margin-top:0;border-radius:0;color:var(--muted)}
+ul.lessons .st{margin-top:0}
+.lside li.on .st-0{border-color:#fff;opacity:1}
+.mc-legend .st{margin:0 4px 0 10px;vertical-align:-2px}
+
+/* status strip on unit pages */
+.mc-status{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:14px;color:var(--muted);margin:0 0 18px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.mc-status a{margin-left:auto;font-weight:500}
+.mc-bar{flex:1;min-width:90px;max-width:220px;height:8px;border-radius:99px;background:var(--accent-soft);overflow:hidden}
+.mc-bar b{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#22c55e);border-radius:99px}
+.mc-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.mc-meta span{font:500 12.5px var(--mono);padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+
+/* key ideas */
+.mc-key{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:10px}
+.mc-key li{padding:12px 16px 12px 44px;border:1px solid var(--line);border-radius:12px;background:var(--surface);position:relative}
+.mc-key li::before{content:"";position:absolute;left:16px;top:19px;width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,#4f46e5,#db2777)}
+.mc-ref ul{margin:0;padding-left:20px}.mc-ref li{margin:6px 0}
+.mc-ref .card{padding:16px 20px}
+.mc-try .note{margin-top:-8px}
+
+/* quiz */
+form.quiz{display:grid;gap:16px}
+.qq{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:16px 18px;transition:border-color .2s}
+:root form.quiz .qq.ok.ok,:root form.quiz .qq.bad.bad{color:var(--ink);font-weight:400}
+.qq.ok{border-color:#16a34a;box-shadow:inset 4px 0 0 #16a34a}
+.qq.bad{border-color:#dc2626;box-shadow:inset 4px 0 0 #dc2626}
+.qhead{display:flex;justify-content:space-between;gap:10px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:6px}
+.qq.ok .qmark{color:#16a34a}.qq.bad .qmark{color:#dc2626}
+.qt{font-weight:500;margin-bottom:10px;overflow-x:auto}
+.qhint{font-weight:400;color:var(--muted);font-size:14px}
+ol.qopts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ol.qopts label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:color-mix(in srgb,var(--surface) 70%,transparent)}
+ol.qopts label:hover{border-color:var(--accent)}
+ol.qopts input{margin-top:5px;accent-color:var(--accent);flex:none}
+ol.qopts label span{min-width:0;flex:1}
+ol.qopts li.right label{border-color:#16a34a;background:rgba(22,163,74,.10)}
+ol.qopts li.wrong label{border-color:#dc2626;background:rgba(220,38,38,.08)}
+.qnum{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.qnum label{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+.qnum input{width:150px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:500 16px var(--mono)}
+.qnum span{color:var(--muted)}
+.qfb{margin-top:10px;font-size:14.5px;color:var(--muted)}
+.why{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--accent-soft);font-size:15px}
+.why::before{content:"Why: ";font-weight:600}
+.qbar{display:flex;flex-wrap:wrap;gap:10px}
+.qres{padding:14px 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.qres b{font:600 20px var(--display)}
+.qres small{flex-basis:100%;color:var(--muted)}
+.qres.pass{border-color:#16a34a;background:rgba(22,163,74,.10)}
+.qres.fail{border-color:#d97706;background:rgba(217,119,6,.10)}
+.qres .btn{margin-left:auto}
+
+/* course home dashboard */
+.mc-dash{display:grid;grid-template-columns:auto 1fr;gap:20px 30px;align-items:center}
+.mc-ring{position:relative;width:150px;height:150px}
+.mc-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.mc-ring circle{fill:none;stroke-width:12}
+.mc-ring .bg{stroke:var(--accent-soft)}
+.mc-ring .fg{stroke:#16a34a;stroke-linecap:round;transition:stroke-dasharray .6s}
+.mc-ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.mc-ring b{font:700 32px var(--display)}.mc-ring small{color:var(--muted);font-size:13px}
+.mc-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mc-kpis div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.mc-kpis b{display:block;font:700 28px var(--display);color:var(--accent)}
+.mc-kpis b span{font-size:16px;color:var(--muted)}
+.mc-kpis small{color:var(--muted);font-size:13px}
+.mc-next{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.mc-next .note{margin:0;flex:1;min-width:240px}
+.mc-badges{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:20px}
+.mc-badge{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:12px 6px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+.mc-badge span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:700 18px var(--display);border:2px solid var(--line)}
+.mc-badge small{font-size:12px;line-height:1.3}
+.mc-badge.on{border-style:solid;border-color:#16a34a;color:var(--ink)}
+.mc-badge.on span{background:linear-gradient(135deg,#f59e0b,#db2777);color:#fff;border-color:transparent}
+.mc-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:st}
+.mc-steps .card{padding:16px 18px}
+.mc-steps h3{font-size:16px;margin-bottom:6px}
+.mc-steps h3::before{counter-increment:st;content:counter(st);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;margin-right:8px;background:var(--accent-soft);color:var(--accent);font-size:14px}
+.mc-steps p{margin:0;font-size:14.5px;color:var(--muted)}
+.mc-ulist .mc-sc{font:500 12.5px var(--mono);color:var(--muted)}
+.mc-tblwrap{overflow-x:auto}
+.mc-tbl td,.mc-tbl th{white-space:nowrap}
+.mc-data{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mc-data input[type=text]{flex:1;min-width:220px;max-width:380px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+.mc-file{position:relative;overflow:hidden}
+.mc-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+#mc-datamsg{flex-basis:100%;margin:0}
+
+/* certificate */
+.mc-locked{display:flex;gap:14px;align-items:center;padding:18px 20px;border:2px dashed var(--line);border-radius:14px;color:var(--muted)}
+.mc-locked span{font-size:28px}
+.mc-certcard{max-width:760px;margin:0 auto 16px;text-align:center;padding:36px 30px;border-radius:18px;background:var(--surface);border:3px double var(--accent);position:relative}
+.mc-ctop{font:600 12.5px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--gold)}
+.mc-certcard h3{font-size:clamp(24px,4vw,34px);margin:6px 0}
+.mc-certcard h4{font:600 20px var(--display);margin:6px 0 18px}
+.mc-certcard p{margin:6px 0;color:var(--muted)}
+.mc-crow{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 36px;margin:10px 0 18px}
+.mc-crow b{display:block;font:700 22px var(--display)}.mc-crow small{color:var(--muted);font-size:13px}
+.mc-sig{font-family:var(--display);font-style:italic}
+.mc-fine{font-size:12px}
+.mc-noname{color:#dc2626;font-size:18px}
+
+@media (max-width:900px){.mc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.mc-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.mc-badges{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.mc-dash{grid-template-columns:1fr;justify-items:center}.mc-kpis{width:100%}.mc-steps{grid-template-columns:1fr}.mc-status a{margin-left:0}.mc-kpis b{font-size:24px}}
+@media print{
+  html.mc-printing body *{visibility:hidden}
+  html.mc-printing #mc-print,html.mc-printing #mc-print *{visibility:visible}
+  html.mc-printing #mc-print{position:fixed;left:0;right:0;top:40px;margin:auto;background:#fff;color:#000;border-color:#4f46e5}
+  html.mc-printing #mc-print p,html.mc-printing #mc-print small{color:#333}
+}
+/* phone header: keep only "My progress" (the line above the title links back to the course home) so nothing is cut off */
+@media (max-width:560px){header.nav nav.links[aria-label="Course"] a:not(:nth-child(3)){display:none}}
+.mc-certcard + .qbar{justify-content:center}
