@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 12: Data acquisition systems · Fundamentals of Industrial Automation</title>
+<meta name="description" content="Data acquisition systems: objectives, configuration factors, single- and multi-channel structures, signal conditioning, ratiometric conversion, logarithmic compression, successive-approximation and dual-slope A/D converters, operator aids.">
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body>
+<!--
+  LESSON 12: Data acquisition systems  (Fundamentals of Industrial Automation, EEE3102, Module 3)
+  Edit the notes between the NOTES START and NOTES END markers below.
+  Equations: write LaTeX between $ ... $ (inline) or $$ ... $$ (on its own line).
+  Figures live in assets/img/diagrams/ (names start with fia-) and are drawn by tools/eee3102_diagrams.py (Module 1) and tools/eee3102_diagrams_m23.py (Modules 2 and 3).
+  To add an exercise, copy one list item inside the list of class "exlist".
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links"><a href="../fundamentals-of-industrial-automation.html">Course home</a><a href="../fundamentals-of-industrial-automation.html#lessons">Lessons</a><a href="../fundamentals-of-industrial-automation.html#figures">Figures</a><a href="../../teaching.html">All courses</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="../fundamentals-of-industrial-automation.html">← Fundamentals of Industrial Automation</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Lesson 12 of 15 · Module 3 · Data acquisition</div>
+    <h1>Data acquisition systems</h1>
+    <p>Fundamentals of Industrial Automation · EEE3102 · B.Tech open elective</p>
+  </div>
+</div></div>
+<main class="wrap lesson-layout">
+  <aside class="lside"><details open><summary>All lessons</summary><div class="mod"><div class="modname">EEE3102 · Module 1 · Programmable logic controllers</div><ol><li><a href="01-what-is-a-plc.html"><span class="n">1</span>What is a PLC?</a></li><li><a href="02-parts-and-operation.html"><span class="n">2</span>Parts and operation</a></li><li><a href="03-scan-cycle.html"><span class="n">3</span>Scan cycle</a></li><li><a href="04-cpu-power-memory.html"><span class="n">4</span>CPU, power and memory</a></li><li><a href="05-io-racks-discrete.html"><span class="n">5</span>Racks, addressing, discrete I/O</a></li><li><a href="06-analog-special-io.html"><span class="n">6</span>Analog and special I/O</a></li></ol></div><div class="mod"><div class="modname">EEE3102 · Module 2 · PLC programming: ladder logic, timers and counters</div><ol><li><a href="07-ladder-basics.html"><span class="n">7</span>Ladder logic basics</a></li><li><a href="08-relay-to-ladder.html"><span class="n">8</span>Relay to ladder</a></li><li><a href="09-timers.html"><span class="n">9</span>Timers</a></li><li><a href="10-counters.html"><span class="n">10</span>Counters</a></li><li><a href="11-program-control.html"><span class="n">11</span>Program control</a></li></ol></div><div class="mod"><div class="modname">EEE3102 · Module 3 · Data acquisition and SCADA</div><ol><li class="on"><a href="12-data-acquisition.html"><span class="n">12</span>Data acquisition</a></li><li><a href="13-scada-introduction.html"><span class="n">13</span>SCADA architecture</a></li><li><a href="14-rtu-and-mtu.html"><span class="n">14</span>RTU and MTU</a></li><li><a href="15-scada-communication.html"><span class="n">15</span>SCADA communication</a></li></ol></div><div class="mod"><div class="modname">Practice</div><ol><li><a href="tutorial-worksheet.html"><span class="n">T</span>Tutorial worksheet</a></li></ol></div></details></aside>
+  <script>if(innerWidth<900)document.querySelector(".lside details").open=false</script>
+  <div class="lmain">
+    <div class="objectives card"><h3>By the end of this lesson you can</h3><ul><li>Define a data acquisition system and state its objectives</li><li>Draw the generalized block diagram and explain each stage</li><li>Compare the three multi-channel configurations and choose one for a given plant</li><li>Explain signal conditioning, ratiometric conversion and logarithmic compression</li><li>Work through a successive-approximation conversion and compare it with dual-slope conversion</li></ul></div>
+    <nav class="figstrip" aria-label="Figures in this lesson"><a href="#fig-das"><img src="../../assets/img/diagrams/fia-das-block.svg" alt="" loading="lazy"><span>DAS block diagram</span></a><a href="#fig-mux"><img src="../../assets/img/diagrams/fia-mux-configs.svg" alt="" loading="lazy"><span>Multi-channel configurations</span></a><a href="#fig-ratio"><img src="../../assets/img/diagrams/fia-ratiometric.svg" alt="" loading="lazy"><span>Ratiometric conversion</span></a><a href="#fig-sar"><img src="../../assets/img/diagrams/fia-sar.svg" alt="" loading="lazy"><span>Successive approximation</span></a></nav>
+    <section class="lsec"><h2>Notes</h2>
+    <!-- NOTES START -->
+    <article class="notes">
+<p>A PLC reads a handful of signals to control one machine. A large plant, a power station or a test bench may need to record hundreds of measurements, store them, display trends and raise alarms. That is the job of a <b>data acquisition system (DAS)</b>.</p>
+
+<h3 id="definition">Definition and objectives</h3>
+<p>Data acquisition is <b>the process of collecting input data in digital form as rapidly, accurately and economically as necessary</b>. "As necessary" matters: a temperature in a large tank changes over minutes and needs one reading every few seconds, while a vibration signal needs thousands of samples per second. Analog data is converted to digital form because digital data is easier to process, transmit and store.</p>
+<p>A DAS in a plant should:</p>
+<ul>
+<li>acquire each signal at the correct speed and at the correct time;</li>
+<li>monitor the complete plant for optimum and safe operation;</li>
+<li>communicate clearly with the operators and point out problem areas, to reduce downtime;</li>
+<li>compute performance indices (efficiency, heat rate, energy use) from real-time data;</li>
+<li>be highly reliable: a typical target is downtime below 0.1 %.</li>
+</ul>
+<p>The configuration you choose depends on the <b>accuracy and resolution</b> needed, the <b>number of channels</b>, whether signals are <b>analog or digital</b>, the <b>sampling rate per channel</b>, the <b>environment</b> (a quiet laboratory or a hostile plant floor or aircraft) and the <b>cost</b>.</p>
+
+<h3 id="block">Generalized block diagram</h3>
+<figure class="diagram" id="fig-das"><img src="../../assets/img/diagrams/fia-das-block.svg" alt="Transducers, signal conditioners, multiplexer, sample and hold, A/D converter, computer and display" loading="lazy"><figcaption>The stages of a data acquisition system.</figcaption></figure>
+<ul>
+<li><b>Transducers</b> convert physical quantities (temperature, pressure, flow, strain, displacement) into electrical signals.</li>
+<li><b>Signal conditioners</b> prepare each signal individually for the converter (next section).</li>
+<li>The <b>multiplexer</b> connects one channel at a time to the shared converter.</li>
+<li>The <b>sample-and-hold (S/H)</b> circuit freezes the voltage while the converter works, so the input does not change during conversion.</li>
+<li>The <b>A/D converter</b> turns the held voltage into a binary number.</li>
+<li>The <b>output stage</b>: computer processing, digital displays, printers and storage.</li>
+</ul>
+
+<h3 id="configs">Single- and multi-channel configurations</h3>
+<p>A <b>single-channel</b> system converts one signal, either directly or after a pre-amplifier, and adds an S/H when the signal changes quickly. With many channels there are three common structures:</p>
+<figure class="diagram" id="fig-mux"><img src="../../assets/img/diagrams/fia-mux-configs.svg" alt="Three structures: analog multiplexing to shared S/H and ADC; per-channel S/H then multiplexer and ADC; per-channel ADC with digital multiplexing" loading="lazy"><figcaption>Three ways to share (or not share) the converter.</figcaption></figure>
+<table class="tbl"><tr><th>Configuration</th><th>How it works</th><th>Strength</th><th>Weakness</th></tr>
+<tr><td>A. Analog multiplexing</td><td>MUX in front of one S/H and one ADC</td><td>Cheapest: one converter</td><td>Channels are sampled one after another, so slower; low-level signals switched by the MUX pick up noise</td></tr>
+<tr><td>B. Multiplexed S/H outputs</td><td>One S/H per channel, all triggered together, then MUX and ADC</td><td>All channels sampled at the <b>same instant</b> (needed for phase or power measurements)</td><td>More hardware; held values droop while waiting</td></tr>
+<tr><td>C. Digital multiplexing</td><td>One ADC at each source; digital data multiplexed</td><td>Best in <b>noisy plants</b>: signals travel digitally</td><td>Most expensive</td></tr></table>
+<p>A variation of A, <b>low-level multiplexing</b>, switches the small transducer signals before amplification and then uses one high-quality amplifier. It saves amplifiers but needs very good multiplexer switches.</p>
+
+<h3 id="conditioning">Signal conditioning</h3>
+<p>Signals from different transducers are rarely alike, and the converter expects one range (for example 0-5 V). Signal conditioning does four jobs:</p>
+<ul>
+<li><b>Scaling and offsetting</b>: amplifiers and attenuators match the signal span to the converter range, so the full resolution is used.</li>
+<li><b>Linearization</b>: correcting non-linear sensors such as thermocouples, in hardware or in software.</li>
+<li><b>Filtering</b>: removing noise and high-frequency interference (including mains pick-up) and preventing aliasing.</li>
+<li><b>Isolation</b>: breaking the conductive path between the field and the system, for safety and to break ground loops.</li>
+</ul>
+<p><b>Example.</b> A pressure transducer gives 0-50 mV for 0-10 bar. The ADC range is 0-5 V. A gain of $5 / 0.05 = 100$ scales the signal to the full range.</p>
+
+<h3 id="ratio">Ratiometric conversion</h3>
+<figure class="diagram" id="fig-ratio"><img src="../../assets/img/diagrams/fia-ratiometric.svg" alt="Bridge excitation voltage V is also the A/D reference; output count N depends only on the ratio" loading="lazy"><figcaption>Use the excitation as the reference, and excitation drift cancels.</figcaption></figure>
+<p>A strain-gauge bridge gives an output proportional to its excitation voltage $V$. If $V$ drifts by 2 %, the reading would drift by 2 %. In <b>ratiometric conversion</b> the same $V$ is fed to the converter as its reference. The count is then</p>
+<p class="eq">$$N \propto \frac{V_{\text{bridge}}}{V_{\text{ref}}} = \frac{k\,V\,\varepsilon}{V} = k\,\varepsilon$$</p>
+<p>so the sensitivity no longer depends on the excitation. A cheaper, less stable supply can be used without losing accuracy.</p>
+
+<h3 id="log">Logarithmic compression</h3>
+<p>Some signals span several decades, for example 10 mV to 10 V. With a linear converter a small signal uses only a few counts. A <b>logarithmic amplifier</b> gives an output of a fixed number of volts per decade of input, typically <b>1 V per decade</b>. Then 10 mV to 10 V (three decades) becomes a 3 V span, and a given <i>percentage</i> change gives the same output change at any level: a 1 % change in the input always gives $1 \times \log_{10}(1.01) \approx 4.3$ mV.</p>
+<div class="card warn"><b>Note on the slides.</b> The slide calls this "1 % per decade gain". The usual figure is a gain of <b>1 V per decade</b>; 1 % of input then corresponds to about 4.3 mV of output, whatever the input level.</div>
+
+<h3 id="adc">A/D converters: successive approximation and dual slope</h3>
+<p>The <b>successive-approximation (SAR)</b> converter is the most common in DAS hardware. It works like a balance with weights: it tries the most significant bit first, keeps it if the trial voltage is not more than the input, and then tries each smaller bit in turn. An $n$-bit SAR finishes in $n$ steps.</p>
+<figure class="diagram" id="fig-sar"><img src="../../assets/img/diagrams/fia-sar.svg" alt="Converting 3.0 V with 4 bits and 5 V reference: tries 2.5 keep, 1.25 no, 0.625 no, 0.3125 keep, result 1001" loading="lazy"><figcaption>Successive approximation of 3.0 V with a 4-bit, 5 V converter.</figcaption></figure>
+<p><b>Worked example.</b> Convert 3.0 V with a 4-bit converter, full scale 5 V (bit weights 2.5, 1.25, 0.625 and 0.3125 V):</p>
+<ol>
+<li>3.0 ≥ 2.5: bit 3 = 1, remainder 0.5 V.</li>
+<li>0.5 &lt; 1.25: bit 2 = 0.</li>
+<li>0.5 &lt; 0.625: bit 1 = 0.</li>
+<li>0.5 ≥ 0.3125: bit 0 = 1, remainder 0.1875 V.</li>
+</ol>
+<p>Result 1001 = 9 steps × 0.3125 V = 2.8125 V. The remaining 0.1875 V is smaller than one step: it is the <b>quantization error</b>.</p>
+<div class="card warn"><b>Note on the slides.</b> The SAR slide gives the remainder after the last step as 0.5 V. After keeping the 0.3125 V bit the remainder is $0.5 - 0.3125 = 0.1875$ V.</div>
+<div class="sim plcw" data-widget="sar"></div>
+<p>The <b>dual-slope (integrating)</b> converter integrates the input for a fixed time $T_1$, then integrates a reference of opposite sign until the integrator returns to zero, which takes a time $T_2$. Then $V_{in} = V_{ref}\,T_2/T_1$. It is slow (tens of conversions per second) but very accurate, and if $T_1$ is a whole number of mains cycles it rejects 50 Hz noise. That is why digital multimeters and slow process inputs use it.</p>
+<table class="tbl"><tr><th></th><th>Successive approximation</th><th>Dual slope</th></tr>
+<tr><td>Speed</td><td>Fast: $n$ clock steps (microseconds)</td><td>Slow: milliseconds to tens of ms</td></tr>
+<tr><td>Noise rejection</td><td>Needs an S/H and filtering</td><td>Excellent (integrates the noise away)</td></tr>
+<tr><td>Typical use</td><td>Multi-channel DAS, PLC analog cards</td><td>Digital voltmeters, thermocouple inputs</td></tr></table>
+
+<h3 id="aids">Computer-based DAS and operator aids</h3>
+<p>Modern systems use a computer at the output stage, which gives the operator:</p>
+<ul>
+<li><b>Graphic displays</b> of the plant with live values (once CRTs, now LCD operator stations).</li>
+<li><b>Real-time analysis</b> that presents the highest-priority problems first (alarm management).</li>
+<li><b>Data logging</b>: shift logs and a <b>sequence-of-events</b> record during emergencies, to find what tripped first.</li>
+<li><b>Trending</b>: short- and long-term trends as strip charts and histograms.</li>
+</ul>
+</article>
+    <!-- NOTES END -->
+    </section>
+    <section class="lsec"><h2>Lecture</h2>
+    <!-- LECTURE VIDEO: replace the div below with
+     <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO-ID" allowfullscreen></iframe></div> -->
+    <div class="video-slot"><span>🎬</span><div><b>Lecture video</b><br>Coming soon. The recorded lecture for this lesson will appear here.</div></div></section>
+    <section class="lsec" id="exercises"><h2>Exercises</h2>
+    <ol class="exlist"><li><div class="q">A DAS must sample 32 thermocouples in a noisy steel plant. Which multi-channel configuration would you choose, and why?</div><details><summary>Show solution</summary><div class="sol">Digital multiplexing (an A/D at each source, or remote I/O near the sensors): low-level thermocouple signals pick up noise on long cables, and sending digital data avoids that. Temperatures change slowly, so speed is not the issue.</div></details></li><li><div class="q">Three-phase voltages and currents must be sampled at the same instant to compute power. Which configuration?</div><details><summary>Show solution</summary><div class="sol">Multiplexed sample-and-hold outputs: all S/H circuits are triggered together, so all channels are captured at the same instant, then converted one by one.</div></details></li><li><div class="q">Convert 4.1 V with a 4-bit SAR converter, full scale 5 V. Give each step and the result.</div><details><summary>Show solution</summary><div class="sol">Weights 2.5, 1.25, 0.625, 0.3125. 4.1 ≥ 2.5 → 1, rem 1.6; 1.6 ≥ 1.25 → 1, rem 0.35; 0.35 &lt; 0.625 → 0; 0.35 ≥ 0.3125 → 1, rem 0.0375. Result 1101 = 13 × 0.3125 = 4.0625 V.</div></details></li><li><div class="q">How many steps does a 12-bit SAR converter need? What is its resolution on a 0-10 V range?</div><details><summary>Show solution</summary><div class="sol">12 steps (one per bit). Resolution $10/4096 = 2.44$ mV.</div></details></li><li><div class="q">A log amplifier has a gain of 1 V/decade. The input goes from 20 mV to 2 V. What is the change in output?</div><details><summary>Show solution</summary><div class="sol">Two decades ($2/0.02 = 100$), so the output changes by 2 V.</div></details></li><li><div class="q">Explain in one sentence why ratiometric conversion makes the reading independent of excitation voltage.</div><details><summary>Show solution</summary><div class="sol">Both the bridge output and the converter reference are proportional to the same excitation, so their ratio, which is what the converter outputs, does not change when the excitation drifts.</div></details></li></ol>
+    </section>
+    <nav class="prevnext"><a class="pn prev" href="11-program-control.html"><small>← Lesson 11</small>Program control instructions and safety</a><a class="pn next" href="13-scada-introduction.html"><small>Lesson 13 →</small>SCADA: purpose, applications and architecture</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a></div></footer>
+<script src="../../assets/js/site.js"></script>
+<script src="../../assets/js/plc-module1.js"></script>
+</body>
+</html>

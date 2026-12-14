@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" width="760" height="230" role="img" aria-label="Latch and unlatch: one rung with OTL sets the output and keeps it set; a second rung with OTU resets it.">
+<title>Latch and unlatch: one rung with OTL sets the output and keeps it set; a second rung with OTU resets it.</title>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#db2777"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea7a1f"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="760" height="230" fill="#ffffff"/>
+<g font-family="Inter, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M44.0 8.0 L44.0 196.0" fill="none" stroke="#0f172a" stroke-width="3"/>
+<path d="M736.0 8.0 L736.0 196.0" fill="none" stroke="#0f172a" stroke-width="3"/>
+<text x="32.0" y="64.0" font-size="11" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, Consolas, monospace">0</text>
+<path d="M44.0 60.0 L85.0 60.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M107.0 60.0 L148.0 60.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M85.0 47.0 L85.0 73.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M107.0 47.0 L107.0 73.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="96.0" y="30.0" font-size="11" text-anchor="middle" fill="#64748b">Start PB</text>
+<text x="96.0" y="90.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">I:1/0</text>
+<path d="M148.0 60.0 L632.0 60.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M632.0 60.0 L670.0 60.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M698.0 60.0 L736.0 60.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M680.0 46 A14 14 0 0 0 680.0 74" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M688.0 46 A14 14 0 0 1 688.0 74" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<text x="684.0" y="64.0" font-size="11" text-anchor="middle" fill="#ea7a1f" font-weight="600">L</text>
+<text x="684.0" y="30.0" font-size="11" text-anchor="middle" fill="#64748b">Pump</text>
+<text x="684.0" y="90.0" font-size="11" text-anchor="middle" fill="#ea7a1f" font-family="JetBrains Mono, Consolas, monospace">O:2/0</text>
+<text x="32.0" y="156.0" font-size="11" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, Consolas, monospace">1</text>
+<path d="M44.0 152.0 L85.0 152.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M107.0 152.0 L148.0 152.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M85.0 139.0 L85.0 165.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M107.0 139.0 L107.0 165.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="96.0" y="122.0" font-size="11" text-anchor="middle" fill="#64748b">Stop PB</text>
+<text x="96.0" y="182.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">I:1/1</text>
+<path d="M148.0 152.0 L632.0 152.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M632.0 152.0 L670.0 152.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M698.0 152.0 L736.0 152.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M680.0 138 A14 14 0 0 0 680.0 166" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M688.0 138 A14 14 0 0 1 688.0 166" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<text x="684.0" y="156.0" font-size="11" text-anchor="middle" fill="#ea7a1f" font-weight="600">U</text>
+<text x="684.0" y="122.0" font-size="11" text-anchor="middle" fill="#64748b">Pump</text>
+<text x="684.0" y="182.0" font-size="11" text-anchor="middle" fill="#ea7a1f" font-family="JetBrains Mono, Consolas, monospace">O:2/0</text>
+<text x="380.0" y="218.0" font-size="12" text-anchor="middle" fill="#64748b" font-style="italic">A latched output stays ON through a power loss (retentive) until the unlatch rung goes true</text>
+</g>
+</svg>

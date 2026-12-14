@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 14: Remote terminal units and the master station · Fundamentals of Industrial Automation</title>
+<meta name="description" content="Inside an RTU, discrete, analog and pulse signals, analog monitoring with 4-20 mA, discrete and analog control outputs, MTU addressing, the volume-balance leak detection program and the six-phase SCADA control loop.">
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body>
+<!--
+  LESSON 14: Remote terminal units and the master station  (Fundamentals of Industrial Automation, EEE3102, Module 3)
+  Edit the notes between the NOTES START and NOTES END markers below.
+  Equations: write LaTeX between $ ... $ (inline) or $$ ... $$ (on its own line).
+  Figures live in assets/img/diagrams/ (names start with fia-) and are drawn by tools/eee3102_diagrams.py (Module 1) and tools/eee3102_diagrams_m23.py (Modules 2 and 3).
+  To add an exercise, copy one list item inside the list of class "exlist".
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links"><a href="../fundamentals-of-industrial-automation.html">Course home</a><a href="../fundamentals-of-industrial-automation.html#lessons">Lessons</a><a href="../fundamentals-of-industrial-automation.html#figures">Figures</a><a href="../../teaching.html">All courses</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="../fundamentals-of-industrial-automation.html">← Fundamentals of Industrial Automation</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Lesson 14 of 15 · Module 3 · SCADA</div>
+    <h1>Remote terminal units and the master station</h1>
+    <p>Fundamentals of Industrial Automation · EEE3102 · B.Tech open elective</p>
+  </div>
+</div></div>
+<main class="wrap lesson-layout">
+  <aside class="lside"><details open><summary>All lessons</summary><div class="mod"><div class="modname">EEE3102 · Module 1 · Programmable logic controllers</div><ol><li><a href="01-what-is-a-plc.html"><span class="n">1</span>What is a PLC?</a></li><li><a href="02-parts-and-operation.html"><span class="n">2</span>Parts and operation</a></li><li><a href="03-scan-cycle.html"><span class="n">3</span>Scan cycle</a></li><li><a href="04-cpu-power-memory.html"><span class="n">4</span>CPU, power and memory</a></li><li><a href="05-io-racks-discrete.html"><span class="n">5</span>Racks, addressing, discrete I/O</a></li><li><a href="06-analog-special-io.html"><span class="n">6</span>Analog and special I/O</a></li></ol></div><div class="mod"><div class="modname">EEE3102 · Module 2 · PLC programming: ladder logic, timers and counters</div><ol><li><a href="07-ladder-basics.html"><span class="n">7</span>Ladder logic basics</a></li><li><a href="08-relay-to-ladder.html"><span class="n">8</span>Relay to ladder</a></li><li><a href="09-timers.html"><span class="n">9</span>Timers</a></li><li><a href="10-counters.html"><span class="n">10</span>Counters</a></li><li><a href="11-program-control.html"><span class="n">11</span>Program control</a></li></ol></div><div class="mod"><div class="modname">EEE3102 · Module 3 · Data acquisition and SCADA</div><ol><li><a href="12-data-acquisition.html"><span class="n">12</span>Data acquisition</a></li><li><a href="13-scada-introduction.html"><span class="n">13</span>SCADA architecture</a></li><li class="on"><a href="14-rtu-and-mtu.html"><span class="n">14</span>RTU and MTU</a></li><li><a href="15-scada-communication.html"><span class="n">15</span>SCADA communication</a></li></ol></div><div class="mod"><div class="modname">Practice</div><ol><li><a href="tutorial-worksheet.html"><span class="n">T</span>Tutorial worksheet</a></li></ol></div></details></aside>
+  <script>if(innerWidth<900)document.querySelector(".lside details").open=false</script>
+  <div class="lmain">
+    <div class="objectives card"><h3>By the end of this lesson you can</h3><ul><li>Describe the parts of an RTU and the role of its protocol driver and memories</li><li>Calculate RTU analog input counts and analog output currents</li><li>Explain how the MTU addresses one point in one RTU</li><li>Follow a volume-balance leak calculation and the six phases of the SCADA loop</li></ul></div>
+    <nav class="figstrip" aria-label="Figures in this lesson"><a href="#fig-rtu"><img src="../../assets/img/diagrams/fia-rtu-block.svg" alt="" loading="lazy"><span>Inside an RTU</span></a><a href="#fig-address"><img src="../../assets/img/diagrams/fia-mtu-address.svg" alt="" loading="lazy"><span>MTU addressing</span></a><a href="#fig-ain"><img src="../../assets/img/diagrams/fia-rtu-analog-in.svg" alt="" loading="lazy"><span>Analog monitoring</span></a><a href="#fig-aout"><img src="../../assets/img/diagrams/fia-rtu-analog-out.svg" alt="" loading="lazy"><span>Analog control</span></a><a href="#fig-balance"><img src="../../assets/img/diagrams/fia-volume-balance.svg" alt="" loading="lazy"><span>Volume balance</span></a><a href="#fig-loop"><img src="../../assets/img/diagrams/fia-scada-loop.svg" alt="" loading="lazy"><span>SCADA loop</span></a></nav>
+    <section class="lsec"><h2>Notes</h2>
+    <!-- NOTES START -->
+    <article class="notes">
+<p>This lesson opens the boxes of Lesson 13. What is inside an RTU, how does it turn a 4-20 mA signal into a number the master can read, how does the master address one valve among thousands, and what does the master do with the data?</p>
+
+<h3 id="rtu">Inside an RTU</h3>
+<figure class="diagram" id="fig-rtu"><img src="../../assets/img/diagrams/fia-rtu-block.svg" alt="RTU: comms interface, CPU with protocol driver, memory for program, configuration and field data, output and input conditioners" loading="lazy"><figcaption>The main blocks of a remote terminal unit.</figcaption></figure>
+<ul>
+<li><b>Communications interface</b>: a modem or network port to the MTU.</li>
+<li><b>CPU with protocol driver</b>: the driver recognizes messages addressed to this RTU, checks them, and builds the replies.</li>
+<li><b>Memory</b>: the <b>program</b>, the <b>configuration</b> (which point is wired where, scaling, alarm limits) and the latest <b>field data</b>.</li>
+<li><b>Input and output conditioners</b>: isolation, filtering and level shifting between field signals and the electronics.</li>
+</ul>
+<p>A modern RTU is often a PLC with a communication module, and many RTUs can also run local control logic.</p>
+
+<h3 id="signals">The three kinds of field signal</h3>
+<table class="tbl"><tr><th>Signal</th><th>Examples</th><th>Size of data</th></tr>
+<tr><td>Discrete (digital)</td><td>Pump running, valve open, breaker tripped, alarm contact</td><td>1 bit per point</td></tr>
+<tr><td>Analog</td><td>Level, pressure, flow, temperature, current</td><td>8 to 32 bits per point (from the A/D)</td></tr>
+<tr><td>Pulse</td><td>Flow meter or energy meter pulses, totalized</td><td>A counter, e.g. 16 bits, of accumulated counts</td></tr></table>
+
+<h3 id="ain">Analog monitoring</h3>
+<figure class="diagram" id="fig-ain"><img src="../../assets/img/diagrams/fia-rtu-analog-in.svg" alt="Level transmitter 4-20 mA through 250 ohm resistor gives 1-5 V to an 8-bit ADC, register value 1100 0000 = 192" loading="lazy"><figcaption>From level to an 8-bit number.</figcaption></figure>
+<p>A 4-20 mA transmitter drives its current through a 250 Ω precision resistor, which gives 1 to 5 V ($V = IR$). An 8-bit A/D converter divides the 4 V span into 256 steps:</p>
+<p class="eq">$$\text{one count} = \frac{4\ \text{V}}{256} \approx 15.6\ \text{mV} \approx 0.4\ \%\ \text{of span}$$</p>
+<p><b>Example.</b> The register reads 1100 0000 = 192. Then $V = 1 + 192 \times 15.6\ \text{mV} = 4.0$ V, $I = 4.0 / 250 = 16$ mA, and the level is $192/256 = 75$ % of the transmitter range.</p>
+
+<h3 id="control">Discrete and analog control</h3>
+<p>For <b>discrete control</b> the RTU usually drives <b>latching (bistable) relays</b>. A latching relay stays in its last position if the RTU or the link fails, so a "close" command is a pulse to one coil and "open" is a pulse to the other. Whether that is fail-safe depends on the process: for some valves the safe state on failure is to stay put, for others it is to close, and the designer must decide.</p>
+<figure class="diagram" id="fig-aout"><img src="../../assets/img/diagrams/fia-rtu-analog-out.svg" alt="DAC with bit weights 5, 2.5, 1.25 V ...; 1100 0000 gives 7.5 V, 75 percent, 16 mA, valve 75 percent open" loading="lazy"><figcaption>An 8-bit weighted DAC with 10 V full scale.</figcaption></figure>
+<p>For <b>analog control</b> the MTU sends an 8-bit value, and a digital-to-analog converter in the RTU adds a voltage for each 1 bit. With 10 V full scale the bit weights are 5, 2.5, 1.25, 0.625, 0.3125, 0.156, 0.078 and 0.039 V. The value 1100 0000 gives $5 + 2.5 = 7.5$ V, which is 75 % of full scale. A voltage-to-current amplifier then outputs $4 + 0.75 \times 16 = 16$ mA, and the valve opens 75 %.</p>
+<div class="card warn"><b>Note on the slides.</b> The analog-output slide lists one bit weight as 0.78 V. With a 10 V full scale the seventh weight (bit 1) is 0.078 V.</div>
+
+<h3 id="address">How the MTU addresses a point</h3>
+<figure class="diagram" id="fig-address"><img src="../../assets/img/diagrams/fia-mtu-address.svg" alt="MTU to RTU 1, 2, 3 with addresses; inside RTU 1 point types discrete out, discrete in, analog in; points pump 1, pump 2, valve" loading="lazy"><figcaption>Address tree: RTU, point type, point.</figcaption></figure>
+<p>Every RTU has an address. Inside it, each <b>type</b> of point (discrete output, discrete input, analog input ...) has a code, and each <b>point</b> has a number. A command therefore names exactly one device, for example "RTU 1, discrete output, point 4 (valve), OFF": 0000 0001 | 001 | 0100 | OFF. The MTU's database links each code to a plant name, so the operator only sees "Valve 4 at station 1".</p>
+
+<h3 id="balance">Using the data: volume-balance leak detection</h3>
+<figure class="diagram" id="fig-balance"><img src="../../assets/img/diagrams/fia-volume-balance.svg" alt="Flow chart: scan RTUs, average inflow and outflow, difference, error percent, compare with alarm limit, leak alarm or meter error" loading="lazy"><figcaption>A simple MTU program for pipeline leak detection.</figcaption></figure>
+<p>On a pipeline, what goes in should come out. Every scan (for example every 10 minutes) the MTU averages the last five inflow and outflow readings, computes the difference and expresses it as a percentage of inflow. If the error exceeds the alarm limit:</p>
+<ul>
+<li>a <b>positive</b> difference (more in than out) means product is being lost: a possible <b>leak alarm</b>;</li>
+<li>a <b>negative</b> difference (more out than in) cannot be a leak; it points to a <b>meter error</b> and a need to recalibrate.</li>
+</ul>
+<p><b>Example.</b> Average inflow 1000 m³/h, outflow 970 m³/h, limit 2 %. Difference = 30 m³/h, error = 3 % &gt; 2 %, positive: leak alarm.</p>
+
+<h3 id="loop">The SCADA control loop</h3>
+<figure class="diagram" id="fig-loop"><img src="../../assets/img/diagrams/fia-scada-loop.svg" alt="Six phases in a circle: event, perception, transmission, cognition, command, execution" loading="lazy"><figcaption>Six phases from a field event to the corrective action.</figcaption></figure>
+<ol>
+<li><b>Event</b>: something happens in the field, for example the pipeline pressure drops.</li>
+<li><b>Perception</b>: the RTU's A/D converter reads the transmitter and stores the new value.</li>
+<li><b>Transmission</b>: when the MTU polls, the RTU sends the value.</li>
+<li><b>Cognition</b>: the MTU program (or the operator) recognizes the problem, for example a leak.</li>
+<li><b>Command</b>: the MTU sends "close valve" to the RTU.</li>
+<li><b>Execution</b>: the RTU operates its latching relay and the valve closes.</li>
+</ol>
+<p>The total response time is dominated by the polling cycle, which is why SCADA is supervisory: anything that must react in milliseconds is handled locally in the RTU or a PLC.</p>
+</article>
+    <!-- NOTES END -->
+    </section>
+    <section class="lsec"><h2>Lecture</h2>
+    <!-- LECTURE VIDEO: replace the div below with
+     <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO-ID" allowfullscreen></iframe></div> -->
+    <div class="video-slot"><span>🎬</span><div><b>Lecture video</b><br>Coming soon. The recorded lecture for this lesson will appear here.</div></div></section>
+    <section class="lsec" id="exercises"><h2>Exercises</h2>
+    <ol class="exlist"><li><div class="q">An RTU uses a 250 Ω resistor and an 8-bit ADC on a 4-20 mA pressure transmitter (0-10 bar). The register reads 64. Find the voltage, current and pressure.</div><details><summary>Show solution</summary><div class="sol">One count = 4/256 V = 15.6 mV. $V = 1 + 64 \times 0.0156 = 2.0$ V; $I = 2.0/250 = 8$ mA; pressure = $64/256 \times 10 = 2.5$ bar.</div></details></li><li><div class="q">What 8-bit value must the MTU send for a valve to be 50 % open? What current does the RTU output?</div><details><summary>Show solution</summary><div class="sol">1000 0000 (128): 5 V of 10 V = 50 %, so $4 + 0.5 \times 16 = 12$ mA.</div></details></li><li><div class="q">The RTU analog output register holds 1010 0000. Find the DAC voltage and the output current.</div><details><summary>Show solution</summary><div class="sol">$5 + 1.25 = 6.25$ V = 62.5 % of 10 V; current $4 + 0.625 \times 16 = 14$ mA.</div></details></li><li><div class="q">Average inflow 500 m³/h, average outflow 515 m³/h, alarm limit 2 %. What does the volume-balance program report?</div><details><summary>Show solution</summary><div class="sol">Difference −15 m³/h, error −3 %. The size exceeds 2 % but it is negative, so it is a meter error (recalibrate), not a leak.</div></details></li><li><div class="q">Why do RTUs often use latching relays for discrete outputs?</div><details><summary>Show solution</summary><div class="sol">A latching relay keeps its position without coil power, so a valve or breaker stays where it was put if the RTU or the communication link fails; commands are short pulses.</div></details></li></ol>
+    </section>
+    <nav class="prevnext"><a class="pn prev" href="13-scada-introduction.html"><small>← Lesson 13</small>SCADA: purpose, applications and architecture</a><a class="pn next" href="15-scada-communication.html"><small>Lesson 15 →</small>SCADA communication</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a></div></footer>
+<script src="../../assets/js/site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-label="Hard-wired relay control circuit: start, stop and limit switch energize control relay CR; CR contacts switch a red stop lamp, a green run lamp and the motor starter.">
+<title>Hard-wired relay control circuit: start, stop and limit switch energize control relay CR; CR contacts switch a red stop lamp, a green run lamp and the motor starter.</title>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#db2777"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea7a1f"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="720" height="340" fill="#ffffff"/>
+<g font-family="Inter, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50.0 40.0 L50.0 310.0" fill="none" stroke="#0f172a" stroke-width="3"/>
+<path d="M670.0 40.0 L670.0 310.0" fill="none" stroke="#0f172a" stroke-width="3"/>
+<text x="50.0" y="30.0" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="600">L1</text>
+<text x="670.0" y="30.0" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="600">L2</text>
+<path d="M50.0 80.0 L110.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<circle cx="112.0" cy="80.0" r="3" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<circle cx="148.0" cy="80.0" r="3" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<path d="M108.0 70.0 L152.0 70.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M130.0 70.0 L130.0 56.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<text x="130.0" y="48.0" font-size="11" text-anchor="middle" fill="#64748b">PB1 Start</text>
+<path d="M151.0 80.0 L230.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<circle cx="232.0" cy="80.0" r="3" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<circle cx="268.0" cy="80.0" r="3" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<path d="M228.0 86.0 L272.0 86.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M250.0 86.0 L250.0 60.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<text x="250.0" y="48.0" font-size="11" text-anchor="middle" fill="#64748b">PB2 Stop</text>
+<path d="M271.0 80.0 L350.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<circle cx="352.0" cy="80.0" r="3" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<circle cx="388.0" cy="80.0" r="3" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<path d="M355.0 80.0 L390.0 86.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M370 74 l -6 10 l 12 0 z" fill="none" stroke="#0077b6" stroke-width="1.6"/>
+<text x="370.0" y="48.0" font-size="11" text-anchor="middle" fill="#64748b">LS limit switch</text>
+<path d="M391.0 80.0 L585.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<circle cx="600.0" cy="80.0" r="15" fill="#fff" stroke="#ea7a1f" stroke-width="2.5"/>
+<text x="600.0" y="83.8" font-size="11" text-anchor="middle" fill="#ea7a1f">CR</text>
+<text x="600.0" y="54.0" font-size="11" text-anchor="middle" fill="#64748b">Control relay</text>
+<path d="M615.0 80.0 L670.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M80.0 80.0 L80.0 130.0 L98.0 130.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M98.0 118.0 L98.0 142.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M122.0 118.0 L122.0 142.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="110.0" y="160.0" font-size="11" text-anchor="middle" fill="#64748b">CR-1</text>
+<path d="M122.0 130.0 L190.0 130.0 L190.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<circle cx="80.0" cy="80.0" r="4" fill="#0f172a"/>
+<circle cx="190.0" cy="80.0" r="4" fill="#0f172a"/>
+<path d="M50.0 185.0 L98.0 185.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M98.0 173.0 L98.0 197.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M122.0 173.0 L122.0 197.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M93.0 198.0 L127.0 172.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<text x="110.0" y="215.0" font-size="11" text-anchor="middle" fill="#64748b">CR-2</text>
+<path d="M122.0 185.0 L585.0 185.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<circle cx="600.0" cy="185.0" r="15" fill="#fff" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M589.0 174.0 L611.0 196.0" fill="none" stroke="#dc2626" stroke-width="2"/>
+<path d="M589.0 196.0 L611.0 174.0" fill="none" stroke="#dc2626" stroke-width="2"/>
+<text x="560.0" y="167.0" font-size="11" text-anchor="end" fill="#64748b">Stop lamp</text>
+<path d="M615.0 185.0 L670.0 185.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M50.0 240.0 L98.0 240.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M98.0 228.0 L98.0 252.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M122.0 228.0 L122.0 252.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="110.0" y="270.0" font-size="11" text-anchor="middle" fill="#64748b">CR-3</text>
+<path d="M122.0 240.0 L585.0 240.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<circle cx="600.0" cy="240.0" r="15" fill="#fff" stroke="#059669" stroke-width="2.5"/>
+<path d="M589.0 229.0 L611.0 251.0" fill="none" stroke="#059669" stroke-width="2"/>
+<path d="M589.0 251.0 L611.0 229.0" fill="none" stroke="#059669" stroke-width="2"/>
+<text x="560.0" y="222.0" font-size="11" text-anchor="end" fill="#64748b">Run lamp</text>
+<path d="M615.0 240.0 L670.0 240.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M50.0 295.0 L98.0 295.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M98.0 283.0 L98.0 307.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M122.0 283.0 L122.0 307.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="110.0" y="325.0" font-size="11" text-anchor="middle" fill="#64748b">CR-4</text>
+<path d="M122.0 295.0 L585.0 295.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<circle cx="600.0" cy="295.0" r="15" fill="#fff" stroke="#ea7a1f" stroke-width="2.5"/>
+<text x="600.0" y="299.2" font-size="12" text-anchor="middle" fill="#ea7a1f">M</text>
+<text x="560.0" y="277.0" font-size="11" text-anchor="end" fill="#64748b">Motor starter</text>
+<path d="M615.0 295.0 L670.0 295.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<rect x="505" y="290" width="30" height="10" fill="#fff"/>
+<path d="M508.0 283.0 L508.0 307.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M532.0 283.0 L532.0 307.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M503.0 308.0 L537.0 282.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<text x="520.0" y="325.0" font-size="11" text-anchor="middle" fill="#64748b">OL</text>
+</g>
+</svg>

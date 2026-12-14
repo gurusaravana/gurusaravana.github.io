@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 904" width="760" height="904" role="img" aria-label="Question 2 solution: continuous filling. Run bit, run and standby lamps, conveyor motor, fill solenoid and a sealed FULL lamp.">
+<title>Question 2 solution: continuous filling. Run bit, run and standby lamps, conveyor motor, fill solenoid and a sealed FULL lamp.</title>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#db2777"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea7a1f"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="760" height="904" fill="#ffffff"/>
+<g font-family="Inter, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M44.0 8.0 L44.0 896.0" fill="none" stroke="#0f172a" stroke-width="3"/>
+<path d="M736.0 8.0 L736.0 896.0" fill="none" stroke="#0f172a" stroke-width="3"/>
+<text x="54.0" y="22.0" font-size="11.5" text-anchor="start" fill="#64748b" font-style="italic">Process running</text>
+<text x="32.0" y="84.0" font-size="11" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, Consolas, monospace">0</text>
+<path d="M44.0 80.0 L85.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M107.0 80.0 L148.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M85.0 67.0 L85.0 93.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M107.0 67.0 L107.0 93.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="96.0" y="50.0" font-size="11" text-anchor="middle" fill="#64748b">Stop (NC)</text>
+<text x="96.0" y="110.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">I:1/1</text>
+<path d="M148.0 80.0 L162.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M162.0 80.0 L203.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M225.0 80.0 L266.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M203.0 67.0 L203.0 93.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M225.0 67.0 L225.0 93.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="214.0" y="50.0" font-size="11" text-anchor="middle" fill="#64748b">Start</text>
+<text x="214.0" y="110.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">I:1/0</text>
+<path d="M266.0 80.0 L280.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M148.0 172.0 L162.0 172.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M162.0 172.0 L203.0 172.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M225.0 172.0 L266.0 172.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M203.0 159.0 L203.0 185.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M225.0 159.0 L225.0 185.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="214.0" y="142.0" font-size="11" text-anchor="middle" fill="#64748b">Running</text>
+<text x="214.0" y="202.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">B3:0/0</text>
+<path d="M266.0 172.0 L280.0 172.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M148.0 80.0 L148.0 172.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M280.0 80.0 L280.0 172.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<circle cx="148.0" cy="172.0" r="3" fill="#0f172a"/>
+<circle cx="280.0" cy="172.0" r="3" fill="#0f172a"/>
+<path d="M280.0 80.0 L632.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M632.0 80.0 L670.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M698.0 80.0 L736.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M680.0 66 A14 14 0 0 0 680.0 94" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M688.0 66 A14 14 0 0 1 688.0 94" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<text x="684.0" y="50.0" font-size="11" text-anchor="middle" fill="#64748b">Running</text>
+<text x="684.0" y="110.0" font-size="11" text-anchor="middle" fill="#ea7a1f" font-family="JetBrains Mono, Consolas, monospace">B3:0/0</text>
+<text x="32.0" y="268.0" font-size="11" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, Consolas, monospace">1</text>
+<path d="M44.0 264.0 L85.0 264.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M107.0 264.0 L148.0 264.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M85.0 251.0 L85.0 277.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M107.0 251.0 L107.0 277.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="96.0" y="234.0" font-size="11" text-anchor="middle" fill="#64748b">Running</text>
+<text x="96.0" y="294.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">B3:0/0</text>
+<path d="M148.0 264.0 L632.0 264.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M632.0 264.0 L670.0 264.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M698.0 264.0 L736.0 264.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M680.0 250 A14 14 0 0 0 680.0 278" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M688.0 250 A14 14 0 0 1 688.0 278" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<text x="684.0" y="234.0" font-size="11" text-anchor="middle" fill="#64748b">RUN lamp</text>
+<text x="684.0" y="294.0" font-size="11" text-anchor="middle" fill="#ea7a1f" font-family="JetBrains Mono, Consolas, monospace">O:2/2</text>
+<text x="32.0" y="360.0" font-size="11" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, Consolas, monospace">2</text>
+<path d="M44.0 356.0 L85.0 356.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M107.0 356.0 L148.0 356.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M85.0 343.0 L85.0 369.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M107.0 343.0 L107.0 369.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M80.0 370.0 L112.0 342.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<text x="96.0" y="326.0" font-size="11" text-anchor="middle" fill="#64748b">Running</text>
+<text x="96.0" y="386.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">B3:0/0</text>
+<path d="M148.0 356.0 L632.0 356.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M632.0 356.0 L670.0 356.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M698.0 356.0 L736.0 356.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M680.0 342 A14 14 0 0 0 680.0 370" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M688.0 342 A14 14 0 0 1 688.0 370" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<text x="684.0" y="326.0" font-size="11" text-anchor="middle" fill="#64748b">STANDBY lamp</text>
+<text x="684.0" y="386.0" font-size="11" text-anchor="middle" fill="#ea7a1f" font-family="JetBrains Mono, Consolas, monospace">O:2/3</text>
+<text x="54.0" y="410.0" font-size="11.5" text-anchor="start" fill="#64748b" font-style="italic">Conveyor runs when no box is at the sensor, or the box at the sensor is full</text>
+<text x="32.0" y="472.0" font-size="11" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, Consolas, monospace">3</text>
+<path d="M44.0 468.0 L85.0 468.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M107.0 468.0 L148.0 468.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M85.0 455.0 L85.0 481.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M107.0 455.0 L107.0 481.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="96.0" y="438.0" font-size="11" text-anchor="middle" fill="#64748b">Running</text>
+<text x="96.0" y="498.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">B3:0/0</text>
+<path d="M148.0 468.0 L162.0 468.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M162.0 468.0 L203.0 468.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M225.0 468.0 L266.0 468.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M203.0 455.0 L203.0 481.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M225.0 455.0 L225.0 481.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M198.0 482.0 L230.0 454.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<text x="214.0" y="438.0" font-size="11" text-anchor="middle" fill="#64748b">Photo</text>
+<text x="214.0" y="498.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">I:1/2</text>
+<path d="M266.0 468.0 L280.0 468.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M148.0 560.0 L162.0 560.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M162.0 560.0 L203.0 560.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M225.0 560.0 L266.0 560.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M203.0 547.0 L203.0 573.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M225.0 547.0 L225.0 573.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="214.0" y="530.0" font-size="11" text-anchor="middle" fill="#64748b">Full</text>
+<text x="214.0" y="590.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">O:2/4</text>
+<path d="M266.0 560.0 L280.0 560.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M148.0 468.0 L148.0 560.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M280.0 468.0 L280.0 560.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<circle cx="148.0" cy="560.0" r="3" fill="#0f172a"/>
+<circle cx="280.0" cy="560.0" r="3" fill="#0f172a"/>
+<path d="M280.0 468.0 L632.0 468.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M632.0 468.0 L670.0 468.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M698.0 468.0 L736.0 468.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M680.0 454 A14 14 0 0 0 680.0 482" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M688.0 454 A14 14 0 0 1 688.0 482" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<text x="684.0" y="438.0" font-size="11" text-anchor="middle" fill="#64748b">Conveyor</text>
+<text x="684.0" y="498.0" font-size="11" text-anchor="middle" fill="#ea7a1f" font-family="JetBrains Mono, Consolas, monospace">O:2/0</text>
+<text x="32.0" y="656.0" font-size="11" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, Consolas, monospace">4</text>
+<path d="M44.0 652.0 L85.0 652.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M107.0 652.0 L148.0 652.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M85.0 639.0 L85.0 665.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M107.0 639.0 L107.0 665.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="96.0" y="622.0" font-size="11" text-anchor="middle" fill="#64748b">Running</text>
+<text x="96.0" y="682.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">B3:0/0</text>
+<path d="M148.0 652.0 L189.0 652.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M211.0 652.0 L252.0 652.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M189.0 639.0 L189.0 665.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M211.0 639.0 L211.0 665.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="200.0" y="622.0" font-size="11" text-anchor="middle" fill="#64748b">Photo</text>
+<text x="200.0" y="682.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">I:1/2</text>
+<path d="M252.0 652.0 L293.0 652.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M315.0 652.0 L356.0 652.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M293.0 639.0 L293.0 665.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M315.0 639.0 L315.0 665.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M288.0 666.0 L320.0 638.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<text x="304.0" y="622.0" font-size="11" text-anchor="middle" fill="#64748b">Full</text>
+<text x="304.0" y="682.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">O:2/4</text>
+<path d="M356.0 652.0 L632.0 652.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M632.0 652.0 L670.0 652.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M698.0 652.0 L736.0 652.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M680.0 638 A14 14 0 0 0 680.0 666" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M688.0 638 A14 14 0 0 1 688.0 666" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<text x="684.0" y="622.0" font-size="11" text-anchor="middle" fill="#64748b">Fill solenoid</text>
+<text x="684.0" y="682.0" font-size="11" text-anchor="middle" fill="#ea7a1f" font-family="JetBrains Mono, Consolas, monospace">O:2/1</text>
+<text x="54.0" y="706.0" font-size="11.5" text-anchor="start" fill="#64748b" font-style="italic">FULL is sealed in until the box clears the photosensor</text>
+<text x="32.0" y="768.0" font-size="11" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, Consolas, monospace">5</text>
+<path d="M44.0 764.0 L85.0 764.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M107.0 764.0 L148.0 764.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M85.0 751.0 L85.0 777.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M107.0 751.0 L107.0 777.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="96.0" y="734.0" font-size="11" text-anchor="middle" fill="#64748b">Photo</text>
+<text x="96.0" y="794.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">I:1/2</text>
+<path d="M148.0 764.0 L162.0 764.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M162.0 764.0 L203.0 764.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M225.0 764.0 L266.0 764.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M203.0 751.0 L203.0 777.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M225.0 751.0 L225.0 777.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="214.0" y="734.0" font-size="11" text-anchor="middle" fill="#64748b">Level</text>
+<text x="214.0" y="794.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">I:1/3</text>
+<path d="M266.0 764.0 L280.0 764.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M148.0 856.0 L162.0 856.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M162.0 856.0 L203.0 856.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M225.0 856.0 L266.0 856.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M203.0 843.0 L203.0 869.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M225.0 843.0 L225.0 869.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="214.0" y="826.0" font-size="11" text-anchor="middle" fill="#64748b">Full</text>
+<text x="214.0" y="886.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">O:2/4</text>
+<path d="M266.0 856.0 L280.0 856.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M148.0 764.0 L148.0 856.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M280.0 764.0 L280.0 856.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<circle cx="148.0" cy="856.0" r="3" fill="#0f172a"/>
+<circle cx="280.0" cy="856.0" r="3" fill="#0f172a"/>
+<path d="M280.0 764.0 L632.0 764.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M632.0 764.0 L670.0 764.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M698.0 764.0 L736.0 764.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M680.0 750 A14 14 0 0 0 680.0 778" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M688.0 750 A14 14 0 0 1 688.0 778" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<text x="684.0" y="734.0" font-size="11" text-anchor="middle" fill="#64748b">FULL lamp</text>
+<text x="684.0" y="794.0" font-size="11" text-anchor="middle" fill="#ea7a1f" font-family="JetBrains Mono, Consolas, monospace">O:2/4</text>
+</g>
+</svg>
