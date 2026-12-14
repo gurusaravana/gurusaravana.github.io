@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="The same logic, Motor equals Start or Motor, and not Stop, written in ladder diagram, function block diagram and structured text.">
+<title>The same logic, Motor equals Start or Motor, and not Stop, written in ladder diagram, function block diagram and structured text.</title>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#db2777"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea7a1f"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="720" height="320" fill="#ffffff"/>
+<g font-family="Inter, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="130.0" y="28.0" font-size="13" text-anchor="middle" fill="#059669" font-weight="600">Ladder diagram (LD)</text>
+<path d="M20.0 50.0 L20.0 170.0" fill="none" stroke="#0f172a" stroke-width="3"/>
+<path d="M240.0 50.0 L240.0 170.0" fill="none" stroke="#0f172a" stroke-width="3"/>
+<path d="M20.0 90.0 L44.0 90.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M44.0 79.0 L44.0 101.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M68.0 79.0 L68.0 101.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="56.0" y="70.0" font-size="10" text-anchor="middle" fill="#64748b">Start</text>
+<path d="M68.0 90.0 L110.0 90.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M110.0 79.0 L110.0 101.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M134.0 79.0 L134.0 101.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M106.0 102.0 L138.0 78.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<text x="122.0" y="70.0" font-size="10" text-anchor="middle" fill="#64748b">Stop</text>
+<path d="M134.0 90.0 L190.0 90.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<circle cx="202.0" cy="90.0" r="12" fill="#fff" stroke="#ea7a1f" stroke-width="2.5"/>
+<text x="202.0" y="70.0" font-size="10" text-anchor="middle" fill="#64748b">Motor</text>
+<path d="M214.0 90.0 L240.0 90.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M32.0 90.0 L32.0 140.0 L44.0 140.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M44.0 129.0 L44.0 151.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M68.0 129.0 L68.0 151.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="56.0" y="165.0" font-size="10" text-anchor="middle" fill="#64748b">Motor</text>
+<path d="M68.0 140.0 L90.0 140.0 L90.0 90.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<text x="360.0" y="28.0" font-size="13" text-anchor="middle" fill="#db2777" font-weight="600">Function block diagram (FBD)</text>
+<rect x="330.0" y="70.0" width="60.0" height="70.0" rx="6" fill="#fff" stroke="#db2777" stroke-width="2"/>
+<text x="360.0" y="110.2" font-size="15" text-anchor="middle" fill="#db2777" font-weight="600">≥1</text>
+<rect x="420.0" y="80.0" width="60.0" height="70.0" rx="6" fill="#fff" stroke="#db2777" stroke-width="2"/>
+<text x="450.0" y="120.2" font-size="15" text-anchor="middle" fill="#db2777" font-weight="600">&amp;</text>
+<path d="M280.0 90.0 L330.0 90.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<text x="276.0" y="94.0" font-size="12" text-anchor="end" fill="#0f172a">Start</text>
+<path d="M280.0 120.0 L330.0 120.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<text x="276.0" y="124.0" font-size="12" text-anchor="end" fill="#0f172a">Motor</text>
+<path d="M390.0 105.0 L420.0 105.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M280.0 165.0 L400.0 165.0 L400.0 140.0 L408.0 140.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<circle cx="414.0" cy="140.0" r="5" fill="#fff" stroke="#db2777" stroke-width="2"/>
+<text x="276.0" y="169.0" font-size="12" text-anchor="end" fill="#0f172a">Stop</text>
+<path d="M480.0 115.0 L520.0 115.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ak)"/>
+<text x="526.0" y="119.0" font-size="12" text-anchor="start" fill="#0f172a">Motor</text>
+<text x="620.0" y="28.0" font-size="13" text-anchor="middle" fill="#0077b6" font-weight="600">Structured text (ST)</text>
+<rect x="568.0" y="66.0" width="144.0" height="74.0" rx="6" fill="#e0f2fe" stroke="#0077b6" stroke-width="2"/>
+<text x="578.0" y="90.0" font-size="11" text-anchor="start" fill="#0f172a" font-family="JetBrains Mono, Consolas, monospace">Motor := (Start</text>
+<text x="578.0" y="107.0" font-size="11" text-anchor="start" fill="#0f172a" font-family="JetBrains Mono, Consolas, monospace">  OR Motor)</text>
+<text x="578.0" y="124.0" font-size="11" text-anchor="start" fill="#0f172a" font-family="JetBrains Mono, Consolas, monospace">  AND NOT Stop;</text>
+<text x="40.0" y="224.0" font-size="12" text-anchor="start" fill="#059669" font-weight="600">LD</text>
+<text x="90.0" y="224.0" font-size="12" text-anchor="start" fill="#0f172a">Ladder diagram: graphical, relay style</text>
+<text x="40.0" y="242.0" font-size="12" text-anchor="start" fill="#059669" font-weight="600">FBD</text>
+<text x="90.0" y="242.0" font-size="12" text-anchor="start" fill="#0f172a">Function block diagram: graphical, logic gates and blocks</text>
+<text x="40.0" y="260.0" font-size="12" text-anchor="start" fill="#059669" font-weight="600">ST</text>
+<text x="90.0" y="260.0" font-size="12" text-anchor="start" fill="#0f172a">Structured text: textual, like Pascal</text>
+<text x="40.0" y="278.0" font-size="12" text-anchor="start" fill="#059669" font-weight="600">IL</text>
+<text x="90.0" y="278.0" font-size="12" text-anchor="start" fill="#0f172a">Instruction list: textual, like assembly (now deprecated)</text>
+<text x="40.0" y="296.0" font-size="12" text-anchor="start" fill="#059669" font-weight="600">SFC</text>
+<text x="90.0" y="296.0" font-size="12" text-anchor="start" fill="#0f172a">Sequential function chart: steps and transitions for sequences</text>
+<text x="40.0" y="202.0" font-size="13" text-anchor="start" fill="#64748b" font-weight="600">The five IEC 61131-3 languages</text>
+</g>
+</svg>

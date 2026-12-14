@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 9: Programming timers · Fundamentals of Industrial Automation</title>
+<meta name="description" content="Mechanical and electronic timing relays, PLC timer words and bits, on-delay, off-delay and retentive timers, timing diagrams, cascading timers for long delays and oscillator circuits.">
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body>
+<!--
+  LESSON 9: Programming timers  (Fundamentals of Industrial Automation, EEE3102, Module 2)
+  Edit the notes between the NOTES START and NOTES END markers below.
+  Equations: write LaTeX between $ ... $ (inline) or $$ ... $$ (on its own line).
+  Figures live in assets/img/diagrams/ (names start with fia-) and are drawn by tools/eee3102_diagrams.py (Module 1) and tools/eee3102_diagrams_m23.py (Modules 2 and 3).
+  To add an exercise, copy one list item inside the list of class "exlist".
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links"><a href="../fundamentals-of-industrial-automation.html">Course home</a><a href="../fundamentals-of-industrial-automation.html#lessons">Lessons</a><a href="../fundamentals-of-industrial-automation.html#figures">Figures</a><a href="../../teaching.html">All courses</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="../fundamentals-of-industrial-automation.html">← Fundamentals of Industrial Automation</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Lesson 9 of 15 · Module 2 · Timers and counters</div>
+    <h1>Programming timers</h1>
+    <p>Fundamentals of Industrial Automation · EEE3102 · B.Tech open elective</p>
+  </div>
+</div></div>
+<main class="wrap lesson-layout">
+  <aside class="lside"><details open><summary>All lessons</summary><div class="mod"><div class="modname">EEE3102 · Module 1 · Programmable logic controllers</div><ol><li><a href="01-what-is-a-plc.html"><span class="n">1</span>What is a PLC?</a></li><li><a href="02-parts-and-operation.html"><span class="n">2</span>Parts and operation</a></li><li><a href="03-scan-cycle.html"><span class="n">3</span>Scan cycle</a></li><li><a href="04-cpu-power-memory.html"><span class="n">4</span>CPU, power and memory</a></li><li><a href="05-io-racks-discrete.html"><span class="n">5</span>Racks, addressing, discrete I/O</a></li><li><a href="06-analog-special-io.html"><span class="n">6</span>Analog and special I/O</a></li></ol></div><div class="mod"><div class="modname">EEE3102 · Module 2 · PLC programming: ladder logic, timers and counters</div><ol><li><a href="07-ladder-basics.html"><span class="n">7</span>Ladder logic basics</a></li><li><a href="08-relay-to-ladder.html"><span class="n">8</span>Relay to ladder</a></li><li class="on"><a href="09-timers.html"><span class="n">9</span>Timers</a></li><li><a href="10-counters.html"><span class="n">10</span>Counters</a></li><li><a href="11-program-control.html"><span class="n">11</span>Program control</a></li></ol></div><div class="mod"><div class="modname">EEE3102 · Module 3 · Data acquisition and SCADA</div><ol><li><a href="12-data-acquisition.html"><span class="n">12</span>Data acquisition</a></li><li><a href="13-scada-introduction.html"><span class="n">13</span>SCADA architecture</a></li><li><a href="14-rtu-and-mtu.html"><span class="n">14</span>RTU and MTU</a></li><li><a href="15-scada-communication.html"><span class="n">15</span>SCADA communication</a></li></ol></div><div class="mod"><div class="modname">Practice</div><ol><li><a href="tutorial-worksheet.html"><span class="n">T</span>Tutorial worksheet</a></li></ol></div></details></aside>
+  <script>if(innerWidth<900)document.querySelector(".lside details").open=false</script>
+  <div class="lmain">
+    <div class="objectives card"><h3>By the end of this lesson you can</h3><ul><li>Explain the preset, accumulated value and EN, TT and DN bits of a PLC timer</li><li>Draw timing diagrams for TON, TOF and RTO instructions</li><li>Use cascaded timers for long delays and two timers as an oscillator</li><li>Write timer programs for sequencing problems such as motor start-up and traffic lights</li></ul></div>
+    <nav class="figstrip" aria-label="Figures in this lesson"><a href="#fig-ton"><img src="../../assets/img/diagrams/fia-ton-timing.svg" alt="" loading="lazy"><span>TON timing</span></a><a href="#fig-tof"><img src="../../assets/img/diagrams/fia-tof-timing.svg" alt="" loading="lazy"><span>TOF timing</span></a><a href="#fig-rto"><img src="../../assets/img/diagrams/fia-rto-timing.svg" alt="" loading="lazy"><span>RTO timing</span></a><a href="#fig-bits"><img src="../../assets/img/diagrams/fia-timer-ladder.svg" alt="" loading="lazy"><span>Using timer bits</span></a><a href="#fig-cascade"><img src="../../assets/img/diagrams/fia-cascade-timers.svg" alt="" loading="lazy"><span>Cascaded timers</span></a><a href="#fig-osc"><img src="../../assets/img/diagrams/fia-oscillator.svg" alt="" loading="lazy"><span>Oscillator</span></a></nav>
+    <section class="lsec"><h2>Notes</h2>
+    <!-- NOTES START -->
+    <article class="notes">
+<p>Almost every machine needs time delays: run the lube pump for 15 s before the main drive, keep the cooling fan on for 2 minutes after the motor stops, flash an alarm lamp once a second. In relay panels this was done with <b>timing relays</b> (pneumatic, motor-driven or electronic). In a PLC, the timer is an instruction, and you can have hundreds of them.</p>
+
+<h3 id="relays">Timing relays: on-delay and off-delay</h3>
+<p>A timing relay has <b>timed contacts</b> that change state some time after the coil is energized or de-energized:</p>
+<ul>
+<li><b>On-delay</b>: when the coil is energized, the timed contacts change state after the set time. When the coil is de-energized, they return at once.</li>
+<li><b>Off-delay</b>: when the coil is energized, the timed contacts change state at once. When the coil is de-energized, they return after the set time.</li>
+</ul>
+<p>Each type has NO and NC timed contacts, giving four combinations (NOTC, NCTO, NOTO, NCTC: normally open timed closed, and so on). PLC timers reproduce these with the timer's done bit and XIC or XIO.</p>
+
+<h3 id="parts">Parts of a PLC timer</h3>
+<p>A timer occupies a small block of memory (in Allen-Bradley PLC-5 and SLC 500 controllers, three words in file 4, addressed T4:0, T4:1 and so on):</p>
+<ul>
+<li><b>Preset value (.PRE)</b>: the delay you want, as a number of <b>time-base</b> units. With a 0.01 s base, a 5 s delay needs a preset of 500.</li>
+<li><b>Accumulated value (.ACC)</b>: how many time-base units have passed.</li>
+<li><b>EN, enable bit</b>: 1 while the rung is true.</li>
+<li><b>TT, timer-timing bit</b>: 1 while the accumulated value is changing.</li>
+<li><b>DN, done bit</b>: changes state when the accumulated value reaches the preset.</li>
+</ul>
+<figure class="diagram" id="fig-bits"><img src="../../assets/img/diagrams/fia-timer-ladder.svg" alt="TON T4:1 preset 10 s; T4:1/DN lights lamp 1; T4:1/TT lights lamp 2; XIO T4:1/DN lights lamp 3" loading="lazy"><figcaption>The bits of a timer are used like any other contact.</figcaption></figure>
+<p>The preset is limited by the word size: a 16-bit signed word holds at most 32 767, so with a 1 s base the longest single delay is about 9 hours. Longer delays need cascaded timers or counters.</p>
+
+<h3 id="ton">On-delay timer (TON)</h3>
+<figure class="diagram" id="fig-ton"><img src="../../assets/img/diagrams/fia-ton-timing.svg" alt="Timing diagram for TON: rung, EN, TT and DN bits over two pulses" loading="lazy"><figcaption>TON timing. The accumulated value is lost each time the rung goes false.</figcaption></figure>
+<p>When the rung goes true the TON starts to accumulate. When ACC reaches PRE, DN turns on and stays on while the rung stays true. As soon as the rung goes false, ACC is reset to zero and DN goes off. A rung that is true for less than the preset never sets DN, which is useful for ignoring short glitches.</p>
+<p><b>Example.</b> A conveyor must start 10 s after its start button is pressed, and a warning horn must sound during those 10 s. Seal in a run bit with Start/Stop; drive TON T4:1 (preset 10 s) from the run bit; drive the conveyor from T4:1/DN and the horn from T4:1/TT.</p>
+
+<h3 id="tof">Off-delay timer (TOF)</h3>
+<figure class="diagram" id="fig-tof"><img src="../../assets/img/diagrams/fia-tof-timing.svg" alt="Timing diagram for TOF: DN on with the rung, timing after the rung goes false, DN off after preset" loading="lazy"><figcaption>TOF timing. Going true again before the preset is reached cancels the timing.</figcaption></figure>
+<p>The TOF's DN bit turns on as soon as the rung is true. When the rung goes false, the timer starts to time; when ACC reaches PRE, DN turns off. If the rung goes true again before then, ACC resets and DN stays on. Use it for run-on: fans, pumps and conveyors that must keep running for a while after a stop command.</p>
+<div class="card tutlink"><b>Tutorial practice.</b> Try <a href="tutorial-worksheet.html#q4">question 4</a> of the tutorial worksheet before you open the worked solution.</div>
+
+<h3 id="rto">Retentive timer (RTO)</h3>
+<figure class="diagram" id="fig-rto"><img src="../../assets/img/diagrams/fia-rto-timing.svg" alt="RTO timing: accumulated time held while the rung is false, DN set after a total of 3 s, cleared by RES" loading="lazy"><figcaption>RTO timing. The accumulated value is kept until a RES instruction.</figcaption></figure>
+<p>The RTO keeps its accumulated value when the rung goes false, and when power is lost. It adds up the total time the rung has been true. DN stays on until a separate <b>RES (reset)</b> instruction with the same address is made true. A typical use is a running-hours meter that calls for maintenance after, for example, 500 hours of operation, or a step that must have heated for a total of 20 minutes even if heating was interrupted.</p>
+
+<div class="sim plcw" data-widget="timer"></div>
+
+<h3 id="cascade">Cascading timers</h3>
+<figure class="diagram" id="fig-cascade"><img src="../../assets/img/diagrams/fia-cascade-timers.svg" alt="T4:1 preset 30000 s; T4:1/DN enables T4:2 preset 12000 s; T4:2/DN turns on output" loading="lazy"><figcaption>The second timer starts when the first is done: the delays add.</figcaption></figure>
+<p>Programming one timer from the done bit of another is called <b>cascading</b>. It is used for delays longer than one preset can hold, and for <b>sequences</b>: each step lasts until its timer is done, which starts the next timer. The traffic-light problems are sequences of this kind, with the last timer resetting the first so the cycle repeats.</p>
+<p><b>Example.</b> A delay of 42 000 s (11 h 40 min) is too long for one 16-bit timer with a 1 s base. Cascade T4:1 = 30 000 s and T4:2 = 12 000 s: the output turns on 30 000 + 12 000 = 42 000 s after the switch closes.</p>
+<div class="card tutlink"><b>Tutorial practice.</b> Try <a href="tutorial-worksheet.html#q3">question 3</a>, <a href="tutorial-worksheet.html#q5">question 5</a>, <a href="tutorial-worksheet.html#q9">question 9</a> of the tutorial worksheet before you open the worked solution.</div>
+
+<h3 id="osc">Oscillator (flasher) circuit</h3>
+<figure class="diagram" id="fig-osc"><img src="../../assets/img/diagrams/fia-oscillator.svg" alt="Two timers reset each other: XIO T4:2/DN enables T4:1; T4:1/DN enables T4:2; alarm and T4:1/DN drive the flashing lamp" loading="lazy"><figcaption>Two timers that reset each other make a pulse train.</figcaption></figure>
+<p>T4:1 times while T4:2 is not done. When T4:1 is done it starts T4:2. When T4:2 is done, its XIO goes false, T4:1 resets, which resets T4:2, and the cycle starts again. T4:1/DN is therefore OFF for T4:1's preset and ON for T4:2's preset. Put T4:1/DN in series with an alarm condition and the alarm lamp flashes.</p>
+<div class="card tutlink"><b>Tutorial practice.</b> Try <a href="tutorial-worksheet.html#q7">question 7</a>, <a href="tutorial-worksheet.html#q10">question 10</a> of the tutorial worksheet before you open the worked solution.</div>
+</article>
+    <!-- NOTES END -->
+    </section>
+    <section class="lsec"><h2>Lecture</h2>
+    <!-- LECTURE VIDEO: replace the div below with
+     <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO-ID" allowfullscreen></iframe></div> -->
+    <div class="video-slot"><span>🎬</span><div><b>Lecture video</b><br>Coming soon. The recorded lecture for this lesson will appear here.</div></div></section>
+    <section class="lsec" id="exercises"><h2>Exercises</h2>
+    <ol class="exlist"><li><div class="q">A TON has a time base of 0.01 s. What preset gives a delay of 7.5 s? What is the longest delay with a 16-bit preset?</div><details><summary>Show solution</summary><div class="sol">Preset $= 7.5/0.01 = 750$. Longest: $32\,767 \times 0.01 = 327.67$ s.</div></details></li><li><div class="q">A TON with preset 6 s is enabled for 4 s, disabled for 1 s, then enabled for 5 s. When does DN turn on? What if it were an RTO?</div><details><summary>Show solution</summary><div class="sol">TON: the 4 s are lost when the rung goes false, so after re-enabling it needs 6 s; the rung is only true for 5 s, so DN never turns on. RTO: 4 s are kept; DN turns on 2 s into the second period, i.e. 7 s after the start.</div></details></li><li><div class="q">A cooling fan must keep running for 3 minutes after a furnace burner switches off. Which timer do you use and how is the fan programmed?</div><details><summary>Show solution</summary><div class="sol">TOF with preset 180 s, enabled by the burner-on bit. Drive the fan from the TOF DN bit: DN is on while the burner is on and for 180 s afterwards.</div></details></li><li><div class="q">In the oscillator, T4:1 has preset 2 s and T4:2 has preset 0.5 s. Describe the output if the lamp is driven by T4:1/DN. Ignore scan time.</div><details><summary>Show solution</summary><div class="sol">The lamp is OFF for 2 s (while T4:1 times) and ON for 0.5 s (while T4:2 times): a 2.5 s period with a short flash.</div></details></li><li><div class="q">What instruction clears an RTO, and why is it needed?</div><details><summary>Show solution</summary><div class="sol">RES with the same timer address. An RTO keeps its accumulated value and DN bit when its rung goes false, so the program must reset it explicitly.</div></details></li><li><div class="q">Write the rungs for: lube pump starts with Start/Stop; main motor may start only when the oil pressure switch PS1 is made and 15 s after that the feed motor starts.</div><details><summary>Show solution</summary><div class="sol">See question 3 of the tutorial worksheet: seal-in rung for the lube pump; rung with XIC pump and XIC PS1 drives the main motor and TON T4:1 (15 s); rung with XIC main motor and XIC T4:1/DN drives the feed motor.</div></details></li></ol>
+    </section>
+    <nav class="prevnext"><a class="pn prev" href="08-relay-to-ladder.html"><small>← Lesson 8</small>Converting relay schematics and writing ladder programs</a><a class="pn next" href="10-counters.html"><small>Lesson 10 →</small>Programming counters</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a></div></footer>
+<script src="../../assets/js/site.js"></script>
+<script src="../../assets/js/plc-module1.js"></script>
+</body>
+</html>

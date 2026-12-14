@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" height="270" role="img" aria-label="Subroutines: the main program calls file 3 with JSR; the processor runs the subroutine from SBR to RET and then returns to the rung after the JSR.">
+<title>Subroutines: the main program calls file 3 with JSR; the processor runs the subroutine from SBR to RET and then returns to the rung after the JSR.</title>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#db2777"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea7a1f"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="720" height="270" fill="#ffffff"/>
+<g font-family="Inter, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="40.0" y="40.0" width="260.0" height="190.0" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="170.0" y="62.0" font-size="13" text-anchor="middle" fill="#059669" font-weight="600">Main program (file 2)</text>
+<rect x="60.0" y="76.0" width="220.0" height="28.0" rx="6" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+<text x="170.0" y="94.2" font-size="12" text-anchor="middle" fill="#0f172a">rung 0</text>
+<rect x="60.0" y="112.0" width="220.0" height="28.0" rx="6" fill="#fff" stroke="#db2777" stroke-width="2"/>
+<text x="170.0" y="130.2" font-size="12" text-anchor="middle" fill="#db2777">rung 1: JSR file 3</text>
+<rect x="60.0" y="148.0" width="220.0" height="28.0" rx="6" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+<text x="170.0" y="166.2" font-size="12" text-anchor="middle" fill="#0f172a">rung 2</text>
+<rect x="60.0" y="184.0" width="220.0" height="28.0" rx="6" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+<text x="170.0" y="202.2" font-size="12" text-anchor="middle" fill="#0f172a">rung 3 ...</text>
+<rect x="420.0" y="40.0" width="260.0" height="190.0" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+<text x="550.0" y="62.0" font-size="13" text-anchor="middle" fill="#db2777" font-weight="600">Subroutine (file 3)</text>
+<rect x="440.0" y="76.0" width="220.0" height="28.0" rx="6" fill="#fff" stroke="#db2777" stroke-width="2"/>
+<text x="550.0" y="94.2" font-size="12" text-anchor="middle" fill="#db2777">SBR (start)</text>
+<rect x="440.0" y="112.0" width="220.0" height="28.0" rx="6" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+<text x="550.0" y="130.2" font-size="12" text-anchor="middle" fill="#0f172a">rungs of the routine</text>
+<rect x="440.0" y="148.0" width="220.0" height="28.0" rx="6" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+<text x="550.0" y="166.2" font-size="12" text-anchor="middle" fill="#0f172a">...</text>
+<rect x="440.0" y="184.0" width="220.0" height="28.0" rx="6" fill="#fff" stroke="#db2777" stroke-width="2"/>
+<text x="550.0" y="202.2" font-size="12" text-anchor="middle" fill="#db2777">RET (return)</text>
+<path d="M280.0 126.0 L440.0 90.0" fill="none" stroke="#db2777" stroke-width="2" marker-end="url(#ap)"/>
+<text x="360.0" y="96.0" font-size="12" text-anchor="middle" fill="#db2777">call</text>
+<path d="M440.0 198.0 L280.0 162.0" fill="none" stroke="#db2777" stroke-width="2" marker-end="url(#ap)"/>
+<text x="360.0" y="200.0" font-size="12" text-anchor="middle" fill="#db2777">return</text>
+<text x="360.0" y="258.0" font-size="12" text-anchor="middle" fill="#64748b" font-style="italic">Write a routine once and call it from many places; the main program stays short and readable</text>
+</g>
+</svg>

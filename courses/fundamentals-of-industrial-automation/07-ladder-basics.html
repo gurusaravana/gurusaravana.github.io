@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7: Field devices and ladder logic basics · Fundamentals of Industrial Automation</title>
+<meta name="description" content="Ladder symbols for field devices, examine-if-closed and examine-if-open, the start/stop seal-in rung, latching outputs, and the five IEC 61131-3 programming languages.">
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body>
+<!--
+  LESSON 7: Field devices and ladder logic basics  (Fundamentals of Industrial Automation, EEE3102, Module 2)
+  Edit the notes between the NOTES START and NOTES END markers below.
+  Equations: write LaTeX between $ ... $ (inline) or $$ ... $$ (on its own line).
+  Figures live in assets/img/diagrams/ (names start with fia-) and are drawn by tools/eee3102_diagrams.py (Module 1) and tools/eee3102_diagrams_m23.py (Modules 2 and 3).
+  To add an exercise, copy one list item inside the list of class "exlist".
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links"><a href="../fundamentals-of-industrial-automation.html">Course home</a><a href="../fundamentals-of-industrial-automation.html#lessons">Lessons</a><a href="../fundamentals-of-industrial-automation.html#figures">Figures</a><a href="../../teaching.html">All courses</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="../fundamentals-of-industrial-automation.html">← Fundamentals of Industrial Automation</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Lesson 7 of 15 · Module 2 · PLC programming</div>
+    <h1>Field devices and ladder logic basics</h1>
+    <p>Fundamentals of Industrial Automation · EEE3102 · B.Tech open elective</p>
+  </div>
+</div></div>
+<main class="wrap lesson-layout">
+  <aside class="lside"><details open><summary>All lessons</summary><div class="mod"><div class="modname">EEE3102 · Module 1 · Programmable logic controllers</div><ol><li><a href="01-what-is-a-plc.html"><span class="n">1</span>What is a PLC?</a></li><li><a href="02-parts-and-operation.html"><span class="n">2</span>Parts and operation</a></li><li><a href="03-scan-cycle.html"><span class="n">3</span>Scan cycle</a></li><li><a href="04-cpu-power-memory.html"><span class="n">4</span>CPU, power and memory</a></li><li><a href="05-io-racks-discrete.html"><span class="n">5</span>Racks, addressing, discrete I/O</a></li><li><a href="06-analog-special-io.html"><span class="n">6</span>Analog and special I/O</a></li></ol></div><div class="mod"><div class="modname">EEE3102 · Module 2 · PLC programming: ladder logic, timers and counters</div><ol><li class="on"><a href="07-ladder-basics.html"><span class="n">7</span>Ladder logic basics</a></li><li><a href="08-relay-to-ladder.html"><span class="n">8</span>Relay to ladder</a></li><li><a href="09-timers.html"><span class="n">9</span>Timers</a></li><li><a href="10-counters.html"><span class="n">10</span>Counters</a></li><li><a href="11-program-control.html"><span class="n">11</span>Program control</a></li></ol></div><div class="mod"><div class="modname">EEE3102 · Module 3 · Data acquisition and SCADA</div><ol><li><a href="12-data-acquisition.html"><span class="n">12</span>Data acquisition</a></li><li><a href="13-scada-introduction.html"><span class="n">13</span>SCADA architecture</a></li><li><a href="14-rtu-and-mtu.html"><span class="n">14</span>RTU and MTU</a></li><li><a href="15-scada-communication.html"><span class="n">15</span>SCADA communication</a></li></ol></div><div class="mod"><div class="modname">Practice</div><ol><li><a href="tutorial-worksheet.html"><span class="n">T</span>Tutorial worksheet</a></li></ol></div></details></aside>
+  <script>if(innerWidth<900)document.querySelector(".lside details").open=false</script>
+  <div class="lmain">
+    <div class="objectives card"><h3>By the end of this lesson you can</h3><ul><li>Recognise the ladder symbols for common input and output field devices</li><li>Explain how XIC and XIO instructions test an input bit, whatever the contact type in the field</li><li>Write a start/stop seal-in rung with a normally closed stop button and overload contact</li><li>Use latch and unlatch outputs, and name the five IEC 61131-3 programming languages</li></ul></div>
+    <nav class="figstrip" aria-label="Figures in this lesson"><a href="#fig-symbols"><img src="../../assets/img/diagrams/fia-symbols.svg" alt="" loading="lazy"><span>Field device symbols</span></a><a href="#fig-examine"><img src="../../assets/img/diagrams/fia-examine.svg" alt="" loading="lazy"><span>XIC and XIO</span></a><a href="#fig-seal"><img src="../../assets/img/diagrams/fia-seal-in.svg" alt="" loading="lazy"><span>Seal-in rung</span></a><a href="#fig-latch"><img src="../../assets/img/diagrams/fia-latch.svg" alt="" loading="lazy"><span>Latch / unlatch</span></a><a href="#fig-iec"><img src="../../assets/img/diagrams/fia-iec-languages.svg" alt="" loading="lazy"><span>IEC 61131-3 languages</span></a></nav>
+    <section class="lsec"><h2>Notes</h2>
+    <!-- NOTES START -->
+    <article class="notes">
+<p>Module 1 showed what a PLC is made of. Module 2 is about <b>programming</b> it. Most PLC programs in industry are still written in <b>ladder logic</b>, a graphical language that looks like the relay drawings electricians already knew. This lesson sets out the building blocks: the field devices we connect, the two basic contact instructions, the output instructions and the classic start/stop rung.</p>
+
+<h3 id="devices">Field devices and their symbols</h3>
+<p>A field device is anything wired to an I/O terminal. <b>Input devices</b> sense something and open or close a contact: push buttons, selector switches, limit switches, pressure, temperature and level (float) switches, proximity sensors and photoelectric sensors. <b>Output devices</b> do something when energized: relay coils and motor starters, pilot lamps, solenoid valves, alarms and small motors.</p>
+<figure class="diagram" id="fig-symbols"><img src="../../assets/img/diagrams/fia-symbols.svg" alt="Symbols for push buttons, limit switches, pressure, temperature and level switches, proximity sensor, relay coil, pilot lamp, solenoid and motor" loading="lazy"><figcaption>Electrical symbols for common field devices, as they appear on relay and wiring diagrams.</figcaption></figure>
+<p>Each switch is either <b>normally open (NO)</b> or <b>normally closed (NC)</b>. "Normal" means the state of the contact when nothing is acting on it: the button is not pressed, the tank is not full, the guard is not at the limit. A process switch (pressure, temperature, level) changes over when the process variable crosses its set point.</p>
+
+<h3 id="examine">Examine if closed and examine if open</h3>
+<p>The PLC does not see a contact. It sees a <b>bit</b> in the input image table: 1 if there is voltage at the terminal, 0 if there is not. Ladder logic has two instructions that ask a question about that bit:</p>
+<ul>
+<li><b>XIC, examine if closed</b> <code>-| |-</code>: true when the bit is 1.</li>
+<li><b>XIO, examine if open</b> <code>-|/|-</code>: true when the bit is 0.</li>
+</ul>
+<figure class="diagram" id="fig-examine"><img src="../../assets/img/diagrams/fia-examine.svg" alt="Table: open field device gives bit 0, XIC false, XIO true; closed device gives bit 1, XIC true, XIO false" loading="lazy"><figcaption>The instruction tests the bit; it is the program, not the field device, that decides which instruction to use.</figcaption></figure>
+<p>A rung is <b>true</b> (has logical continuity) when there is at least one path of true instructions from the left rail to the output, and the output then turns on. Series instructions give AND logic, parallel branches give OR logic.</p>
+<div class="card warn"><b>The most common beginner error.</b> Do not copy the contact type from the wiring drawing into the program. A stop button is wired <b>normally closed</b>, so its input bit is 1 while nobody touches it. To let the rung be true until the button is pressed, program it as <b>XIC</b> (examine if closed). If you program it as XIO, the motor can never start.</div>
+
+<h3 id="outputs">Output instructions</h3>
+<ul>
+<li><b>OTE, output energize</b> <code>-( )-</code>: the bit is 1 while the rung is true and 0 while it is false. Use each OTE address <b>once</b> in a program; two rungs writing the same output fight each other and the last one scanned wins.</li>
+<li><b>OTL, output latch</b> <code>-(L)-</code> and <b>OTU, output unlatch</b> <code>-(U)-</code>: a true OTL rung sets the bit and it stays set when the rung goes false. Only a true OTU rung with the same address clears it. Latched bits are <b>retentive</b>: they keep their state through a power cycle.</li>
+</ul>
+
+<h3 id="sealin">The start/stop seal-in rung</h3>
+<figure class="diagram" id="fig-seal"><img src="../../assets/img/diagrams/fia-seal-in.svg" alt="Seal-in rung: Stop (NC, XIC) in series with Start in parallel with motor contact, and overload, driving motor starter O:2/0" loading="lazy"><figcaption>The rung every PLC programmer writes first.</figcaption></figure>
+<p>A start push button is momentary: it is closed only while pressed. To keep the motor running after it is released, a contact of the output itself (an XIC with address O:2/0) is put in parallel with the start button. This is called <b>sealing in</b> or a <b>holding contact</b>.</p>
+<ol>
+<li>Press Start: I:1/0 goes to 1, the rung is true, O:2/0 turns on.</li>
+<li>On the next scan the O:2/0 contact is true, so the rung stays true when Start is released.</li>
+<li>Press Stop (wired NC): I:1/1 goes to 0, its XIC goes false, the rung goes false and the seal is broken.</li>
+<li>An overload trip opens the NC overload contact and stops the motor in the same way.</li>
+</ol>
+<p>Why wire the stop button NC? If a wire to the stop button breaks, the input goes to 0 and the motor stops. A broken wire to an NO stop button would go unnoticed until someone needed to stop the machine. This is the <b>fail-safe</b> principle.</p>
+
+<h3 id="latch">Latching outputs</h3>
+<figure class="diagram" id="fig-latch"><img src="../../assets/img/diagrams/fia-latch.svg" alt="Two rungs: Start drives OTL Pump O:2/0, Stop drives OTU Pump O:2/0" loading="lazy"><figcaption>OTL and OTU work as a pair with the same address.</figcaption></figure>
+<p>The OTL/OTU pair does the same job as a seal-in rung, with one difference: after a power failure a latched output comes back ON. That is useful for a value that must be remembered (an alarm that has not been acknowledged, a step in a sequence) and dangerous for a motor that might restart by itself. For motors, use the seal-in rung.</p>
+
+<h3 id="languages">The IEC 61131-3 languages</h3>
+<p>The international standard IEC 61131-3 defines the programming languages that PLC makers support. The same logic can be written in any of them:</p>
+<figure class="diagram" id="fig-iec"><img src="../../assets/img/diagrams/fia-iec-languages.svg" alt="Motor = (Start OR Motor) AND NOT Stop in ladder, function block diagram and structured text" loading="lazy"><figcaption>One seal-in rung in three languages.</figcaption></figure>
+<table class="tbl"><tr><th>Language</th><th>Type</th><th>Best for</th></tr>
+<tr><td>Ladder diagram (LD)</td><td>Graphical</td><td>Discrete logic; easy for electricians to troubleshoot</td></tr>
+<tr><td>Function block diagram (FBD)</td><td>Graphical</td><td>Process control, signal flow, PID loops</td></tr>
+<tr><td>Structured text (ST)</td><td>Textual</td><td>Calculations, loops, data handling</td></tr>
+<tr><td>Instruction list (IL)</td><td>Textual</td><td>Compact low-level code (deprecated in the 2013 edition)</td></tr>
+<tr><td>Sequential function chart (SFC)</td><td>Graphical</td><td>Sequences of steps and transitions (batch processes, machines)</td></tr></table>
+<p>In this course we use ladder logic and Allen-Bradley style addresses (I:1/0 for slot 1 input 0, O:2/0 for slot 2 output 0, B3:0/0 for an internal bit) because they are the ones used in the textbook and most lab trainers.</p>
+</article>
+    <!-- NOTES END -->
+    </section>
+    <section class="lsec"><h2>Lecture</h2>
+    <!-- LECTURE VIDEO: replace the div below with
+     <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO-ID" allowfullscreen></iframe></div> -->
+    <div class="video-slot"><span>🎬</span><div><b>Lecture video</b><br>Coming soon. The recorded lecture for this lesson will appear here.</div></div></section>
+    <section class="lsec" id="exercises"><h2>Exercises</h2>
+    <ol class="exlist"><li><div class="q">A float switch is wired normally open and closes when the tank is full. Which instruction makes a rung true (a) when the tank is full, (b) when it is not full?</div><details><summary>Show solution</summary><div class="sol">(a) XIC with the float switch address: the bit is 1 when the switch is closed (tank full). (b) XIO with the same address.</div></details></li><li><div class="q">A student programs the NC stop button as XIO in a seal-in rung. Describe what happens when Start is pressed.</div><details><summary>Show solution</summary><div class="sol">The stop button is closed, so its bit is 1 and the XIO is false. The rung can never be true, so the motor never starts. Pressing Stop makes the XIO true, but Start is no longer pressed: the motor still does not run (unless both are pressed together).</div></details></li><li><div class="q">Write the Boolean expression for a rung with Start in parallel with Motor, in series with Stop (XIC) and Overload (XIC).</div><details><summary>Show solution</summary><div class="sol">$\text{Motor} = (\text{Start} + \text{Motor})\cdot\text{Stop}\cdot\text{OL}$, where the Stop and OL bits are 1 when the NC contacts are closed (healthy).</div></details></li><li><div class="q">Why is a seal-in rung safer than OTL/OTU for a conveyor motor?</div><details><summary>Show solution</summary><div class="sol">A latched output is retentive, so after a power failure the conveyor would restart by itself when power returns. A sealed rung drops out when power is lost and needs Start to be pressed again.</div></details></li><li><div class="q">Two rungs both write OTE O:2/3, one with input I:1/0 and one with I:1/1. I:1/0 is ON and I:1/1 is OFF. What is O:2/3?</div><details><summary>Show solution</summary><div class="sol">The last rung scanned wins. If the I:1/1 rung is below the I:1/0 rung, O:2/3 is OFF even though the first rung is true. Combine both conditions in one rung with a parallel branch instead.</div></details></li></ol>
+    </section>
+    <nav class="prevnext"><a class="pn prev" href="06-analog-special-io.html"><small>← Lesson 6</small>Analog I/O and special I/O modules</a><a class="pn next" href="08-relay-to-ladder.html"><small>Lesson 8 →</small>Converting relay schematics and writing ladder programs</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a></div></footer>
+<script src="../../assets/js/site.js"></script>
+
+</body>
+</html>

@@ -642,21 +642,33 @@ The self-paced Linear Control Systems course lives in `mooc/linear-control-syste
 
 ## 32. Fundamentals of Industrial Automation (EEE3102) lessons
 
-Module 1 (PLC hardware) has six lessons in `courses/fundamentals-of-industrial-automation/`:
-01 What is a PLC, 02 Parts and operation, 03 Scan cycle, 04 CPU, power supply and memory,
-05 Racks, addressing and discrete I/O, 06 Analog and special I/O.
+Fifteen lessons and a tutorial page live in `courses/fundamentals-of-industrial-automation/`:
+
+- Module 1 (PLC hardware): 01 What is a PLC, 02 Parts and operation, 03 Scan cycle, 04 CPU, power supply and memory,
+  05 Racks, addressing and discrete I/O, 06 Analog and special I/O.
+- Module 2 (PLC programming): 07 Ladder logic basics, 08 Relay schematics to ladder, 09 Timers, 10 Counters,
+  11 Program control and safety.
+- Module 3 (DAS and SCADA): 12 Data acquisition, 13 SCADA architecture, 14 RTU and MTU, 15 SCADA communication.
+- `tutorial-worksheet.html`: the 14 questions of the tutorial question bank, each with an I/O table, a ladder
+  solution and an explanation inside "Show worked solution". Question 8 repeats question 3, so it points to it.
 
 - **Edit a lesson:** open its `.html` file and change the text between `NOTES START` and `NOTES END`.
   Exercises are the `<li>` items inside `<ol class="exlist">`.
-- **Course page:** the lesson list and figure gallery sit between `LESSONS START` and `LESSONS END`
-  in `courses/fundamentals-of-industrial-automation.html`. A second card, "Next modules", is ready for Module 2.
-- **Add Module 2 lessons:** copy a lesson file, rename it (e.g. `07-ladder-basics.html`), change the title,
+- **Course page:** the three module cards and the figure gallery sit between `LESSONS START` and `LESSONS END`
+  in `courses/fundamentals-of-industrial-automation.html`.
+- **Add a lesson:** copy a lesson file, rename it (e.g. `16-dcs-introduction.html`), change the title,
   notes and exercises, then add a `<li>` line to the course page list and to the "All lessons" side list of every lesson.
-- **Diagrams:** the 35 figures are `assets/img/diagrams/fia-*.svg`. They are drawn by
-  `tools/eee3102_diagrams.py` (run `python3 tools/eee3102_diagrams.py` from the repository root to redraw them).
+- **Diagrams:** figures are `assets/img/diagrams/fia-*.svg`. Module 1 figures are drawn by `tools/eee3102_diagrams.py`;
+  Module 2 and 3 figures and the tutorial ladder solutions by `tools/eee3102_diagrams_m23.py`, which uses
+  `tools/ladder_svg.py` to draw ladder rungs from a short list (see the `tut()` function for examples).
+  Run `python3 tools/eee3102_diagrams_m23.py` from the repository root to redraw them.
   You can also edit an SVG file directly as text.
-- **Interactive widgets:** `assets/js/plc-module1.js` adds two widgets. Put either line in a lesson and load the script
+- **Interactive widgets:** `assets/js/plc-module1.js`. Put one line in a lesson and load the script
   at the bottom of the page (`<script src="../../assets/js/plc-module1.js"></script>`):
-  - `<div class="sim plcw" data-widget="scan"></div>` step through a PLC scan (mixer example, Lesson 3)
+  - `<div class="sim plcw" data-widget="scan"></div>` step through a PLC scan (Lesson 3)
   - `<div class="sim plcw" data-widget="adc"></div>` ADC resolution and scaling calculator (Lesson 6)
-- Corrections to the slides are shown in pink "warn" boxes in Lessons 1 and 4.
+  - `<div class="sim plcw" data-widget="timer"></div>` TON / TOF / RTO timer trainer (Lesson 9)
+  - `<div class="sim plcw" data-widget="counter"></div>` up/down counter trainer (Lesson 10)
+  - `<div class="sim plcw" data-widget="sar"></div>` successive-approximation A/D stepper (Lesson 12)
+- Corrections to the slides are shown in pink "warn" boxes (Lessons 1, 4, 12, 14 and 15).
+- The Petruzella textbook chapters were used only as a topic reference: no text or figures are copied.

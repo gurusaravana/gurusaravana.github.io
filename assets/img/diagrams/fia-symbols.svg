@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-label="Ladder symbols for common field devices: push buttons, selector and limit switches, pressure, temperature, level and proximity switches, and output coils, lamps, solenoids and motors.">
+<title>Ladder symbols for common field devices: push buttons, selector and limit switches, pressure, temperature, level and proximity switches, and output coils, lamps, solenoids and motors.</title>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#db2777"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea7a1f"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="720" height="360" fill="#ffffff"/>
+<g font-family="Inter, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50.0 66.0 L68.0 66.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<path d="M112.0 66.0 L130.0 66.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<circle cx="70.0" cy="66.0" r="3" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<circle cx="110.0" cy="66.0" r="3" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<path d="M68.0 56.0 L112.0 56.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M90.0 56.0 L90.0 40.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<path d="M82.0 40.0 L98.0 40.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<text x="90.0" y="112.0" font-size="12.5" text-anchor="middle" fill="#0f172a">Push button NO</text>
+<path d="M230.0 66.0 L248.0 66.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<path d="M292.0 66.0 L310.0 66.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<circle cx="250.0" cy="66.0" r="3" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<circle cx="290.0" cy="66.0" r="3" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<path d="M248.0 72.0 L292.0 72.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M270.0 72.0 L270.0 40.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<path d="M262.0 40.0 L278.0 40.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<text x="270.0" y="112.0" font-size="12.5" text-anchor="middle" fill="#0f172a">Push button NC</text>
+<path d="M410.0 66.0 L428.0 66.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<path d="M472.0 66.0 L490.0 66.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<circle cx="430.0" cy="66.0" r="3" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<circle cx="470.0" cy="66.0" r="3" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<path d="M433.0 66.0 L468.0 52.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M450 59 l -6 10 l 12 0 z" fill="none" stroke="#0077b6" stroke-width="1.6"/>
+<text x="450.0" y="112.0" font-size="12.5" text-anchor="middle" fill="#0f172a">Limit switch NO</text>
+<path d="M590.0 66.0 L608.0 66.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<path d="M652.0 66.0 L670.0 66.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<circle cx="610.0" cy="66.0" r="3" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<circle cx="650.0" cy="66.0" r="3" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<path d="M613.0 66.0 L652.0 72.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M630 59 l -6 10 l 12 0 z" fill="none" stroke="#0077b6" stroke-width="1.6"/>
+<text x="630.0" y="112.0" font-size="12.5" text-anchor="middle" fill="#0f172a">Limit switch NC</text>
+<path d="M50.0 160.0 L68.0 160.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<path d="M112.0 160.0 L130.0 160.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<circle cx="70.0" cy="160.0" r="3" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<circle cx="110.0" cy="160.0" r="3" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<path d="M73.0 160.0 L108.0 146.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M81 180 q 9 -16 18 0 z" fill="none" stroke="#0077b6" stroke-width="1.6"/>
+<path d="M90.0 172.0 L90.0 156.0" fill="none" stroke="#0077b6" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="90.0" y="206.0" font-size="12.5" text-anchor="middle" fill="#0f172a">Pressure switch</text>
+<path d="M230.0 160.0 L248.0 160.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<path d="M292.0 160.0 L310.0 160.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<circle cx="250.0" cy="160.0" r="3" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<circle cx="290.0" cy="160.0" r="3" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<path d="M253.0 160.0 L288.0 146.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M258 180 q 6 -8 12 0 t 12 0" fill="none" stroke="#0077b6" stroke-width="1.6"/>
+<path d="M270.0 174.0 L270.0 156.0" fill="none" stroke="#0077b6" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="270.0" y="206.0" font-size="12.5" text-anchor="middle" fill="#0f172a">Temperature switch</text>
+<path d="M410.0 160.0 L428.0 160.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<path d="M472.0 160.0 L490.0 160.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<circle cx="430.0" cy="160.0" r="3" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<circle cx="470.0" cy="160.0" r="3" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<path d="M433.0 160.0 L468.0 146.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<circle cx="450.0" cy="182.0" r="7" fill="#fff" stroke="#0077b6" stroke-width="1.6"/>
+<path d="M450.0 175.0 L450.0 156.0" fill="none" stroke="#0077b6" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="450.0" y="206.0" font-size="12.5" text-anchor="middle" fill="#0f172a">Level (float) switch</text>
+<path d="M600 146 h 60 v 28 h -60 z" fill="none" stroke="#0077b6" stroke-width="2"/>
+<path d="M612 166 l 8 -12 l 8 12 l 8 -12 l 8 12" fill="none" stroke="#0077b6" stroke-width="1.6"/>
+<text x="630.0" y="206.0" font-size="12.5" text-anchor="middle" fill="#0f172a">Proximity sensor</text>
+<circle cx="90.0" cy="290.0" r="16" fill="#fff" stroke="#ea7a1f" stroke-width="2.5"/>
+<text x="90.0" y="294.2" font-size="12" text-anchor="middle" fill="#ea7a1f">CR</text>
+<text x="90.0" y="336.0" font-size="12.5" text-anchor="middle" fill="#0f172a">Relay / starter coil</text>
+<circle cx="270.0" cy="290.0" r="16" fill="#fff" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M259.0 279.0 L281.0 301.0" fill="none" stroke="#ea7a1f" stroke-width="2"/>
+<path d="M259.0 301.0 L281.0 279.0" fill="none" stroke="#ea7a1f" stroke-width="2"/>
+<text x="270.0" y="336.0" font-size="12.5" text-anchor="middle" fill="#0f172a">Pilot lamp</text>
+<path d="M420.0 290.0 L432.0 290.0" fill="none" stroke="#ea7a1f" stroke-width="2"/>
+<path d="M432 290 a 4.5 6 0 0 1 9 0" fill="none" stroke="#ea7a1f" stroke-width="2"/>
+<path d="M441 290 a 4.5 6 0 0 1 9 0" fill="none" stroke="#ea7a1f" stroke-width="2"/>
+<path d="M450 290 a 4.5 6 0 0 1 9 0" fill="none" stroke="#ea7a1f" stroke-width="2"/>
+<path d="M459 290 a 4.5 6 0 0 1 9 0" fill="none" stroke="#ea7a1f" stroke-width="2"/>
+<path d="M468.0 290.0 L480.0 290.0" fill="none" stroke="#ea7a1f" stroke-width="2"/>
+<text x="450.0" y="336.0" font-size="12.5" text-anchor="middle" fill="#0f172a">Solenoid</text>
+<circle cx="630.0" cy="290.0" r="16" fill="#fff" stroke="#ea7a1f" stroke-width="2.5"/>
+<text x="630.0" y="294.6" font-size="13" text-anchor="middle" fill="#ea7a1f">M</text>
+<text x="630.0" y="336.0" font-size="12.5" text-anchor="middle" fill="#0f172a">Motor</text>
+<text x="30.0" y="26.0" font-size="13" text-anchor="start" fill="#0077b6" font-weight="600">Inputs (sensing devices)</text>
+<text x="30.0" y="254.0" font-size="13" text-anchor="start" fill="#ea7a1f" font-weight="600">Outputs (actuating devices)</text>
+<path d="M20.0 232.0 L700.0 232.0" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="6 4"/>
+</g>
+</svg>

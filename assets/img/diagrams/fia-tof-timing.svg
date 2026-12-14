@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 312" width="720" height="312" role="img" aria-label="TOF timing: DN turns on at once with the rung; when the rung goes false the timer times and DN turns off when the preset is reached.">
+<title>TOF timing: DN turns on at once with the rung; when the rung goes false the timer times and DN turns off when the preset is reached.</title>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#db2777"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea7a1f"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="720" height="312" fill="#ffffff"/>
+<g font-family="Inter, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="138.0" y="72.0" font-size="12.5" text-anchor="end" fill="#0f172a" font-weight="600">Rung (input)</text>
+<path d="M150.0 80.0 L199.1 80.0 L199.1 54.0 L346.4 54.0 L346.4 80.0 L444.5 80.0 L444.5 54.0 L493.6 54.0 L493.6 80.0 L690.0 80.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M150.0 80.0 L690.0 80.0" fill="none" stroke="#64748b" stroke-width="0.6"/>
+<text x="138.0" y="124.0" font-size="12.5" text-anchor="end" fill="#0f172a" font-weight="600">EN bit</text>
+<path d="M150.0 132.0 L199.1 132.0 L199.1 106.0 L346.4 106.0 L346.4 132.0 L444.5 132.0 L444.5 106.0 L493.6 106.0 L493.6 132.0 L690.0 132.0" fill="none" stroke="#059669" stroke-width="2.5"/>
+<path d="M150.0 132.0 L690.0 132.0" fill="none" stroke="#64748b" stroke-width="0.6"/>
+<text x="138.0" y="176.0" font-size="12.5" text-anchor="end" fill="#0f172a" font-weight="600">TT bit</text>
+<path d="M150.0 184.0 L346.4 184.0 L346.4 158.0 L444.5 158.0 L444.5 184.0 L493.6 184.0 L493.6 158.0 L640.9 158.0 L640.9 184.0 L690.0 184.0" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M150.0 184.0 L690.0 184.0" fill="none" stroke="#64748b" stroke-width="0.6"/>
+<text x="138.0" y="228.0" font-size="12.5" text-anchor="end" fill="#0f172a" font-weight="600">DN bit</text>
+<path d="M150.0 236.0 L199.1 236.0 L199.1 210.0 L640.9 210.0 L640.9 236.0 L690.0 236.0" fill="none" stroke="#db2777" stroke-width="2.5"/>
+<path d="M150.0 236.0 L690.0 236.0" fill="none" stroke="#64748b" stroke-width="0.6"/>
+<path d="M199.1 30.0 L199.1 254.0" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="199.1" y="270.0" font-size="11" text-anchor="middle" fill="#64748b">true</text>
+<path d="M346.4 30.0 L346.4 254.0" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="346.4" y="270.0" font-size="11" text-anchor="middle" fill="#64748b">false: timing</text>
+<path d="M444.5 30.0 L444.5 254.0" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="444.5" y="270.0" font-size="11" text-anchor="middle" fill="#64748b">true again</text>
+<path d="M493.6 30.0 L493.6 254.0" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="493.6" y="270.0" font-size="11" text-anchor="middle" fill="#64748b">false</text>
+<path d="M640.9 30.0 L640.9 254.0" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="640.9" y="270.0" font-size="11" text-anchor="middle" fill="#64748b">preset 3 s</text>
+<text x="360.0" y="300.0" font-size="12" text-anchor="middle" fill="#64748b" font-style="italic">Use DN for &quot;keep running for a while after the switch opens&quot; (fans, pumps, conveyors run-out)</text>
+</g>
+</svg>

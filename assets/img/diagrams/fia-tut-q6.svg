@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 700" width="760" height="700" role="img" aria-label="Question 6 solution: garage door. Up and down motor rungs with seal-in, stop, limit switches and interlocks, plus open, shut and ajar lamps.">
+<title>Question 6 solution: garage door. Up and down motor rungs with seal-in, stop, limit switches and interlocks, plus open, shut and ajar lamps.</title>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#db2777"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea7a1f"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="760" height="700" fill="#ffffff"/>
+<g font-family="Inter, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M44.0 8.0 L44.0 692.0" fill="none" stroke="#0f172a" stroke-width="3"/>
+<path d="M736.0 8.0 L736.0 692.0" fill="none" stroke="#0f172a" stroke-width="3"/>
+<text x="54.0" y="22.0" font-size="11.5" text-anchor="start" fill="#64748b" font-style="italic">UP: stops at the up limit; locked out while DOWN runs</text>
+<text x="32.0" y="84.0" font-size="11" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, Consolas, monospace">0</text>
+<path d="M44.0 80.0 L85.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M107.0 80.0 L148.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M85.0 67.0 L85.0 93.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M107.0 67.0 L107.0 93.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="96.0" y="50.0" font-size="11" text-anchor="middle" fill="#64748b">Stop (NC)</text>
+<text x="96.0" y="110.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">I:1/2</text>
+<path d="M148.0 80.0 L189.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M211.0 80.0 L252.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M189.0 67.0 L189.0 93.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M211.0 67.0 L211.0 93.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="200.0" y="50.0" font-size="11" text-anchor="middle" fill="#64748b">LS1 up (NC)</text>
+<text x="200.0" y="110.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">I:1/3</text>
+<path d="M252.0 80.0 L266.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M266.0 80.0 L307.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M329.0 80.0 L370.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M307.0 67.0 L307.0 93.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M329.0 67.0 L329.0 93.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="318.0" y="50.0" font-size="11" text-anchor="middle" fill="#64748b">OPEN PB</text>
+<text x="318.0" y="110.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">I:1/0</text>
+<path d="M370.0 80.0 L384.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M252.0 172.0 L266.0 172.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M266.0 172.0 L307.0 172.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M329.0 172.0 L370.0 172.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M307.0 159.0 L307.0 185.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M329.0 159.0 L329.0 185.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="318.0" y="142.0" font-size="11" text-anchor="middle" fill="#64748b">Up</text>
+<text x="318.0" y="202.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">O:2/0</text>
+<path d="M370.0 172.0 L384.0 172.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M252.0 80.0 L252.0 172.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M384.0 80.0 L384.0 172.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<circle cx="252.0" cy="172.0" r="3" fill="#0f172a"/>
+<circle cx="384.0" cy="172.0" r="3" fill="#0f172a"/>
+<path d="M384.0 80.0 L425.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M447.0 80.0 L488.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M425.0 67.0 L425.0 93.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M447.0 67.0 L447.0 93.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M420.0 94.0 L452.0 66.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<text x="436.0" y="50.0" font-size="11" text-anchor="middle" fill="#64748b">Down</text>
+<text x="436.0" y="110.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">O:2/1</text>
+<path d="M488.0 80.0 L632.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M632.0 80.0 L670.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M698.0 80.0 L736.0 80.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M680.0 66 A14 14 0 0 0 680.0 94" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M688.0 66 A14 14 0 0 1 688.0 94" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<text x="684.0" y="50.0" font-size="11" text-anchor="middle" fill="#64748b">MOTOR UP</text>
+<text x="684.0" y="110.0" font-size="11" text-anchor="middle" fill="#ea7a1f" font-family="JetBrains Mono, Consolas, monospace">O:2/0</text>
+<text x="54.0" y="226.0" font-size="11.5" text-anchor="start" fill="#64748b" font-style="italic">DOWN: stops at the down limit; locked out while UP runs</text>
+<text x="32.0" y="288.0" font-size="11" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, Consolas, monospace">1</text>
+<path d="M44.0 284.0 L85.0 284.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M107.0 284.0 L148.0 284.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M85.0 271.0 L85.0 297.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M107.0 271.0 L107.0 297.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="96.0" y="254.0" font-size="11" text-anchor="middle" fill="#64748b">Stop (NC)</text>
+<text x="96.0" y="314.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">I:1/2</text>
+<path d="M148.0 284.0 L189.0 284.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M211.0 284.0 L252.0 284.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M189.0 271.0 L189.0 297.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M211.0 271.0 L211.0 297.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="200.0" y="254.0" font-size="11" text-anchor="middle" fill="#64748b">LS2 down (NC)</text>
+<text x="200.0" y="314.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">I:1/4</text>
+<path d="M252.0 284.0 L266.0 284.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M266.0 284.0 L307.0 284.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M329.0 284.0 L370.0 284.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M307.0 271.0 L307.0 297.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M329.0 271.0 L329.0 297.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="318.0" y="254.0" font-size="11" text-anchor="middle" fill="#64748b">CLOSE PB</text>
+<text x="318.0" y="314.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">I:1/1</text>
+<path d="M370.0 284.0 L384.0 284.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M252.0 376.0 L266.0 376.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M266.0 376.0 L307.0 376.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M329.0 376.0 L370.0 376.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M307.0 363.0 L307.0 389.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M329.0 363.0 L329.0 389.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="318.0" y="346.0" font-size="11" text-anchor="middle" fill="#64748b">Down</text>
+<text x="318.0" y="406.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">O:2/1</text>
+<path d="M370.0 376.0 L384.0 376.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M252.0 284.0 L252.0 376.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M384.0 284.0 L384.0 376.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<circle cx="252.0" cy="376.0" r="3" fill="#0f172a"/>
+<circle cx="384.0" cy="376.0" r="3" fill="#0f172a"/>
+<path d="M384.0 284.0 L425.0 284.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M447.0 284.0 L488.0 284.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M425.0 271.0 L425.0 297.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M447.0 271.0 L447.0 297.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M420.0 298.0 L452.0 270.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<text x="436.0" y="254.0" font-size="11" text-anchor="middle" fill="#64748b">Up</text>
+<text x="436.0" y="314.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">O:2/0</text>
+<path d="M488.0 284.0 L632.0 284.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M632.0 284.0 L670.0 284.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M698.0 284.0 L736.0 284.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M680.0 270 A14 14 0 0 0 680.0 298" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M688.0 270 A14 14 0 0 1 688.0 298" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<text x="684.0" y="254.0" font-size="11" text-anchor="middle" fill="#64748b">MOTOR DOWN</text>
+<text x="684.0" y="314.0" font-size="11" text-anchor="middle" fill="#ea7a1f" font-family="JetBrains Mono, Consolas, monospace">O:2/1</text>
+<text x="32.0" y="472.0" font-size="11" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, Consolas, monospace">2</text>
+<path d="M44.0 468.0 L85.0 468.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M107.0 468.0 L148.0 468.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M85.0 455.0 L85.0 481.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M107.0 455.0 L107.0 481.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M80.0 482.0 L112.0 454.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<text x="96.0" y="438.0" font-size="11" text-anchor="middle" fill="#64748b">LS1 actuated</text>
+<text x="96.0" y="498.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">I:1/3</text>
+<path d="M148.0 468.0 L632.0 468.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M632.0 468.0 L670.0 468.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M698.0 468.0 L736.0 468.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M680.0 454 A14 14 0 0 0 680.0 482" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M688.0 454 A14 14 0 0 1 688.0 482" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<text x="684.0" y="425.0" font-size="11" text-anchor="middle" fill="#64748b">OPEN lamp</text>
+<text x="684.0" y="438.0" font-size="11" text-anchor="middle" fill="#64748b">(green)</text>
+<text x="684.0" y="498.0" font-size="11" text-anchor="middle" fill="#ea7a1f" font-family="JetBrains Mono, Consolas, monospace">O:2/3</text>
+<text x="32.0" y="564.0" font-size="11" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, Consolas, monospace">3</text>
+<path d="M44.0 560.0 L85.0 560.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M107.0 560.0 L148.0 560.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M85.0 547.0 L85.0 573.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M107.0 547.0 L107.0 573.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M80.0 574.0 L112.0 546.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<text x="96.0" y="530.0" font-size="11" text-anchor="middle" fill="#64748b">LS2 actuated</text>
+<text x="96.0" y="590.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">I:1/4</text>
+<path d="M148.0 560.0 L632.0 560.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M632.0 560.0 L670.0 560.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M698.0 560.0 L736.0 560.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M680.0 546 A14 14 0 0 0 680.0 574" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M688.0 546 A14 14 0 0 1 688.0 574" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<text x="684.0" y="517.0" font-size="11" text-anchor="middle" fill="#64748b">SHUT lamp</text>
+<text x="684.0" y="530.0" font-size="11" text-anchor="middle" fill="#64748b">(yellow)</text>
+<text x="684.0" y="590.0" font-size="11" text-anchor="middle" fill="#ea7a1f" font-family="JetBrains Mono, Consolas, monospace">O:2/4</text>
+<text x="32.0" y="656.0" font-size="11" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, Consolas, monospace">4</text>
+<path d="M44.0 652.0 L85.0 652.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M107.0 652.0 L148.0 652.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M85.0 639.0 L85.0 665.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M107.0 639.0 L107.0 665.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="96.0" y="622.0" font-size="11" text-anchor="middle" fill="#64748b">LS1 (NC)</text>
+<text x="96.0" y="682.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">I:1/3</text>
+<path d="M148.0 652.0 L189.0 652.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M211.0 652.0 L252.0 652.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M189.0 639.0 L189.0 665.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M211.0 639.0 L211.0 665.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="200.0" y="622.0" font-size="11" text-anchor="middle" fill="#64748b">LS2 (NC)</text>
+<text x="200.0" y="682.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">I:1/4</text>
+<path d="M252.0 652.0 L632.0 652.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M632.0 652.0 L670.0 652.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M698.0 652.0 L736.0 652.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M680.0 638 A14 14 0 0 0 680.0 666" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M688.0 638 A14 14 0 0 1 688.0 666" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<text x="684.0" y="622.0" font-size="11" text-anchor="middle" fill="#64748b">AJAR lamp (red)</text>
+<text x="684.0" y="682.0" font-size="11" text-anchor="middle" fill="#ea7a1f" font-family="JetBrains Mono, Consolas, monospace">O:2/2</text>
+</g>
+</svg>

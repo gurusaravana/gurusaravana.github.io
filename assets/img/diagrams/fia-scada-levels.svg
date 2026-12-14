@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img" aria-label="The five hierarchical levels of SCADA hardware: field devices, RTUs and marshalling, communications, master stations, and commercial data processing.">
+<title>The five hierarchical levels of SCADA hardware: field devices, RTUs and marshalling, communications, master stations, and commercial data processing.</title>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#db2777"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea7a1f"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="720" height="330" fill="#ffffff"/>
+<g font-family="Inter, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="110.0" y="24.0" width="480.0" height="48.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="130.0" y="54.0" font-size="14" text-anchor="start" fill="#64748b" font-weight="600">Level 5</text>
+<text x="240.0" y="46.0" font-size="13.5" text-anchor="start" fill="#0f172a" font-weight="600">Commercial data processing</text>
+<text x="240.0" y="63.0" font-size="12" text-anchor="start" fill="#64748b">corporate IT: reports, planning, billing</text>
+<rect x="88.0" y="82.0" width="524.0" height="48.0" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+<text x="108.0" y="112.0" font-size="14" text-anchor="start" fill="#db2777" font-weight="600">Level 4</text>
+<text x="240.0" y="104.0" font-size="13.5" text-anchor="start" fill="#0f172a" font-weight="600">Master stations (MTU)</text>
+<text x="240.0" y="121.0" font-size="12" text-anchor="start" fill="#64748b">operator HMI, alarms, database, sub-masters</text>
+<rect x="66.0" y="140.0" width="568.0" height="48.0" rx="6" fill="#e0f2fe" stroke="#0077b6" stroke-width="2"/>
+<text x="86.0" y="170.0" font-size="14" text-anchor="start" fill="#0077b6" font-weight="600">Level 3</text>
+<text x="240.0" y="162.0" font-size="13.5" text-anchor="start" fill="#0f172a" font-weight="600">Communications</text>
+<text x="240.0" y="179.0" font-size="12" text-anchor="start" fill="#64748b">wire, fibre, radio, microwave, satellite</text>
+<rect x="44.0" y="198.0" width="612.0" height="48.0" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="64.0" y="228.0" font-size="14" text-anchor="start" fill="#059669" font-weight="600">Level 2</text>
+<text x="240.0" y="220.0" font-size="13.5" text-anchor="start" fill="#0f172a" font-weight="600">RTUs and marshalling</text>
+<text x="240.0" y="237.0" font-size="12" text-anchor="start" fill="#64748b">collect field data, execute commands</text>
+<rect x="22.0" y="256.0" width="656.0" height="48.0" rx="6" fill="#ffedd5" stroke="#ea7a1f" stroke-width="2"/>
+<text x="42.0" y="286.0" font-size="14" text-anchor="start" fill="#ea7a1f" font-weight="600">Level 1</text>
+<text x="240.0" y="278.0" font-size="13.5" text-anchor="start" fill="#0f172a" font-weight="600">Field devices</text>
+<text x="240.0" y="295.0" font-size="12" text-anchor="start" fill="#64748b">sensors, transmitters, valves, motors, IEDs</text>
+<path d="M690.0 300.0 L690.0 30.0" fill="none" stroke="#0f172a" stroke-width="2.5" marker-end="url(#ak)"/>
+<text transform="translate(705 165) rotate(-90)" font-size="12" text-anchor="middle" fill="#0f172a">data flows up, commands flow down</text>
+</g>
+</svg>

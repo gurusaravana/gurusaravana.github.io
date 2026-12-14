@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" role="img" aria-label="Examine-if-closed and examine-if-open: how the state of the field device sets the input bit, and whether each instruction is true.">
+<title>Examine-if-closed and examine-if-open: how the state of the field device sets the input bit, and whether each instruction is true.</title>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#db2777"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea7a1f"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="720" height="250" fill="#ffffff"/>
+<g font-family="Inter, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="35.0" y="30.0" width="150.0" height="36.0" rx="6" fill="#f1f5f9" stroke="#0f172a" stroke-width="2"/>
+<text x="110.0" y="52.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="600">Field device</text>
+<rect x="195.0" y="30.0" width="150.0" height="36.0" rx="6" fill="#f1f5f9" stroke="#0f172a" stroke-width="2"/>
+<text x="270.0" y="52.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="600">Input bit</text>
+<rect x="355.0" y="30.0" width="150.0" height="36.0" rx="6" fill="#f1f5f9" stroke="#0f172a" stroke-width="2"/>
+<text x="430.0" y="52.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="600">XIC  -| |-</text>
+<rect x="515.0" y="30.0" width="150.0" height="36.0" rx="6" fill="#f1f5f9" stroke="#0f172a" stroke-width="2"/>
+<text x="590.0" y="52.5" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="600">XIO  -|/|-</text>
+<rect x="35.0" y="80.0" width="150.0" height="40.0" rx="6" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+<text x="110.0" y="104.5" font-size="13" text-anchor="middle" fill="#0f172a">open (no voltage)</text>
+<rect x="195.0" y="80.0" width="150.0" height="40.0" rx="6" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+<text x="270.0" y="104.5" font-size="13" text-anchor="middle" fill="#0f172a">0</text>
+<rect x="355.0" y="80.0" width="150.0" height="40.0" rx="6" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+<text x="430.0" y="104.5" font-size="13" text-anchor="middle" fill="#dc2626" font-weight="600">FALSE</text>
+<rect x="515.0" y="80.0" width="150.0" height="40.0" rx="6" fill="#fff" stroke="#059669" stroke-width="2"/>
+<text x="590.0" y="104.5" font-size="13" text-anchor="middle" fill="#059669" font-weight="600">TRUE</text>
+<rect x="35.0" y="136.0" width="150.0" height="40.0" rx="6" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+<text x="110.0" y="160.6" font-size="13" text-anchor="middle" fill="#0f172a">closed (voltage)</text>
+<rect x="195.0" y="136.0" width="150.0" height="40.0" rx="6" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+<text x="270.0" y="160.6" font-size="13" text-anchor="middle" fill="#0f172a">1</text>
+<rect x="355.0" y="136.0" width="150.0" height="40.0" rx="6" fill="#fff" stroke="#059669" stroke-width="2"/>
+<text x="430.0" y="160.6" font-size="13" text-anchor="middle" fill="#059669" font-weight="600">TRUE</text>
+<rect x="515.0" y="136.0" width="150.0" height="40.0" rx="6" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+<text x="590.0" y="160.6" font-size="13" text-anchor="middle" fill="#dc2626" font-weight="600">FALSE</text>
+<text x="360.0" y="238.0" font-size="12" text-anchor="middle" fill="#64748b" font-style="italic">The instruction asks a question about the bit; it does not care whether the field device is NO or NC</text>
+</g>
+</svg>

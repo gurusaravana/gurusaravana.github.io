@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" width="720" height="240" role="img" aria-label="RTU analog input: a level transmitter sends 4 to 20 mA through a 250 ohm resistor, giving 1 to 5 V, which an 8-bit ADC converts to a count from 0 to 255.">
+<title>RTU analog input: a level transmitter sends 4 to 20 mA through a 250 ohm resistor, giving 1 to 5 V, which an 8-bit ADC converts to a count from 0 to 255.</title>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#db2777"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea7a1f"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="720" height="240" fill="#ffffff"/>
+<g font-family="Inter, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="20.0" y="70.0" width="110.0" height="64.0" rx="6" fill="#fff" stroke="#ea7a1f" stroke-width="2"/>
+<text x="75.0" y="98.4" font-size="13" text-anchor="middle" fill="#ea7a1f">Level</text>
+<text x="75.0" y="114.7" font-size="13" text-anchor="middle" fill="#ea7a1f">transmitter</text>
+<rect x="190.0" y="70.0" width="110.0" height="64.0" rx="6" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<text x="245.0" y="98.4" font-size="13" text-anchor="middle" fill="#0077b6">250 Ω</text>
+<text x="245.0" y="114.7" font-size="13" text-anchor="middle" fill="#0077b6">resistor</text>
+<rect x="360.0" y="70.0" width="110.0" height="64.0" rx="6" fill="#fff" stroke="#059669" stroke-width="2"/>
+<text x="415.0" y="98.4" font-size="13" text-anchor="middle" fill="#059669">8-bit</text>
+<text x="415.0" y="114.7" font-size="13" text-anchor="middle" fill="#059669">ADC</text>
+<rect x="530.0" y="70.0" width="170.0" height="64.0" rx="6" fill="#fff" stroke="#059669" stroke-width="2"/>
+<text x="615.0" y="98.4" font-size="13" text-anchor="middle" fill="#059669">RTU register</text>
+<text x="615.0" y="114.7" font-size="13" text-anchor="middle" fill="#059669">1100 0000 = 192</text>
+<path d="M130.0 102.0 L190.0 102.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ak)"/>
+<text x="160.0" y="92.0" font-size="12" text-anchor="middle" fill="#db2777" font-weight="600">4-20 mA</text>
+<path d="M300.0 102.0 L360.0 102.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ak)"/>
+<text x="330.0" y="92.0" font-size="12" text-anchor="middle" fill="#db2777" font-weight="600">1-5 V</text>
+<path d="M470.0 102.0 L530.0 102.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ak)"/>
+<text x="500.0" y="92.0" font-size="12" text-anchor="middle" fill="#db2777" font-weight="600">0-255</text>
+<text x="360.0" y="171.6" font-size="12.5" text-anchor="middle" fill="#0f172a">V = I × R: 4 mA × 250 Ω = 1 V, 20 mA × 250 Ω = 5 V</text>
+<text x="360.0" y="187.2" font-size="12.5" text-anchor="middle" fill="#0f172a">One count = 4 V / 256 ≈ 15.6 mV ≈ 0.4 % of span</text>
+</g>
+</svg>

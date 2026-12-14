@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 11: Program control instructions and safety · Fundamentals of Industrial Automation</title>
+<meta name="description" content="Master control reset (MCR), jump and label, subroutines (JSR, SBR, RET), immediate I/O and the hard-wired emergency stop and master control relay.">
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body>
+<!--
+  LESSON 11: Program control instructions and safety  (Fundamentals of Industrial Automation, EEE3102, Module 2)
+  Edit the notes between the NOTES START and NOTES END markers below.
+  Equations: write LaTeX between $ ... $ (inline) or $$ ... $$ (on its own line).
+  Figures live in assets/img/diagrams/ (names start with fia-) and are drawn by tools/eee3102_diagrams.py (Module 1) and tools/eee3102_diagrams_m23.py (Modules 2 and 3).
+  To add an exercise, copy one list item inside the list of class "exlist".
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links"><a href="../fundamentals-of-industrial-automation.html">Course home</a><a href="../fundamentals-of-industrial-automation.html#lessons">Lessons</a><a href="../fundamentals-of-industrial-automation.html#figures">Figures</a><a href="../../teaching.html">All courses</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="../fundamentals-of-industrial-automation.html">← Fundamentals of Industrial Automation</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Lesson 11 of 15 · Module 2 · Program control</div>
+    <h1>Program control instructions and safety</h1>
+    <p>Fundamentals of Industrial Automation · EEE3102 · B.Tech open elective</p>
+  </div>
+</div></div>
+<main class="wrap lesson-layout">
+  <aside class="lside"><details open><summary>All lessons</summary><div class="mod"><div class="modname">EEE3102 · Module 1 · Programmable logic controllers</div><ol><li><a href="01-what-is-a-plc.html"><span class="n">1</span>What is a PLC?</a></li><li><a href="02-parts-and-operation.html"><span class="n">2</span>Parts and operation</a></li><li><a href="03-scan-cycle.html"><span class="n">3</span>Scan cycle</a></li><li><a href="04-cpu-power-memory.html"><span class="n">4</span>CPU, power and memory</a></li><li><a href="05-io-racks-discrete.html"><span class="n">5</span>Racks, addressing, discrete I/O</a></li><li><a href="06-analog-special-io.html"><span class="n">6</span>Analog and special I/O</a></li></ol></div><div class="mod"><div class="modname">EEE3102 · Module 2 · PLC programming: ladder logic, timers and counters</div><ol><li><a href="07-ladder-basics.html"><span class="n">7</span>Ladder logic basics</a></li><li><a href="08-relay-to-ladder.html"><span class="n">8</span>Relay to ladder</a></li><li><a href="09-timers.html"><span class="n">9</span>Timers</a></li><li><a href="10-counters.html"><span class="n">10</span>Counters</a></li><li class="on"><a href="11-program-control.html"><span class="n">11</span>Program control</a></li></ol></div><div class="mod"><div class="modname">EEE3102 · Module 3 · Data acquisition and SCADA</div><ol><li><a href="12-data-acquisition.html"><span class="n">12</span>Data acquisition</a></li><li><a href="13-scada-introduction.html"><span class="n">13</span>SCADA architecture</a></li><li><a href="14-rtu-and-mtu.html"><span class="n">14</span>RTU and MTU</a></li><li><a href="15-scada-communication.html"><span class="n">15</span>SCADA communication</a></li></ol></div><div class="mod"><div class="modname">Practice</div><ol><li><a href="tutorial-worksheet.html"><span class="n">T</span>Tutorial worksheet</a></li></ol></div></details></aside>
+  <script>if(innerWidth<900)document.querySelector(".lside details").open=false</script>
+  <div class="lmain">
+    <div class="objectives card"><h3>By the end of this lesson you can</h3><ul><li>Explain how a master control reset zone affects the outputs inside it</li><li>Use jump/label instructions and subroutines to change the order of the scan</li><li>Explain why immediate input and output instructions exist</li><li>Describe the hard-wired safety circuit that must back up any PLC program</li></ul></div>
+    <nav class="figstrip" aria-label="Figures in this lesson"><a href="#fig-mcr"><img src="../../assets/img/diagrams/fia-mcr.svg" alt="" loading="lazy"><span>MCR zone</span></a><a href="#fig-jump"><img src="../../assets/img/diagrams/fia-jump.svg" alt="" loading="lazy"><span>Jump and label</span></a><a href="#fig-sub"><img src="../../assets/img/diagrams/fia-subroutine.svg" alt="" loading="lazy"><span>Subroutine</span></a><a href="#fig-safety"><img src="../../assets/img/diagrams/fia-safety.svg" alt="" loading="lazy"><span>Safety circuit</span></a></nav>
+    <section class="lsec"><h2>Notes</h2>
+    <!-- NOTES START -->
+    <article class="notes">
+<p>Normally the processor scans every rung from top to bottom, in order. <b>Program control instructions</b> change that order: they switch a whole zone of rungs off, skip rungs, or call a separate routine. They make big programs easier to organize, but they also make them harder to read, so use them with care.</p>
+
+<h3 id="mcr">Master control reset (MCR)</h3>
+<figure class="diagram" id="fig-mcr"><img src="../../assets/img/diagrams/fia-mcr.svg" alt="MCR rung with Zone enable input, two rungs inside the zone driving valves, and an unconditional MCR rung ending the zone" loading="lazy"><figcaption>An MCR zone is fenced by two MCR instructions.</figcaption></figure>
+<p>A zone starts with a conditional MCR rung and ends with an unconditional MCR rung. While the starting rung is true, the rungs in the zone work normally. When it is false, every <b>non-retentive output</b> (OTE) in the zone is turned off, whatever its own conditions. Latched outputs and retentive timers and counters keep their state.</p>
+<p>A typical use: an "automatic mode" zone that is disabled while the machine is in manual mode.</p>
+<div class="card warn"><b>Not an emergency stop.</b> An MCR is software. If the processor or an output module fails, the outputs may stay on. The emergency stop must always be a hard-wired circuit that removes power from the outputs.</div>
+
+<h3 id="jump">Jump and label (JMP / LBL)</h3>
+<figure class="diagram" id="fig-jump"><img src="../../assets/img/diagrams/fia-jump.svg" alt="JMP to Q2:1 skips the rung with lamp O:2/0; the rung with LBL Q2:1 is always scanned" loading="lazy"><figcaption>When the jump is taken, the skipped rungs are not scanned at all.</figcaption></figure>
+<p>When a JMP rung is true, the processor skips forward to the rung with the matching LBL. The skipped rungs are <b>not scanned</b>, so their outputs are <b>frozen</b> in their last state, and timers in the skipped section stop updating. Jumps can save scan time by skipping code that is not needed, for example a section that runs only once per batch.</p>
+
+<h3 id="sub">Subroutines (JSR, SBR, RET)</h3>
+<figure class="diagram" id="fig-sub"><img src="../../assets/img/diagrams/fia-subroutine.svg" alt="Main program calls subroutine file 3 with JSR; the subroutine runs from SBR to RET and returns to the next rung" loading="lazy"><figcaption>A subroutine is a separate program file that runs only when it is called.</figcaption></figure>
+<p>A <b>jump to subroutine (JSR)</b> sends the processor to another program file. The subroutine starts with SBR and ends with RET, which returns to the rung after the JSR. Subroutines keep a large program tidy: one file for each machine section or each repeated task. As with jumps, a subroutine that is not called is not scanned and its outputs stay as they were.</p>
+
+<h3 id="immediate">Immediate input and output</h3>
+<p>Inputs are read and outputs are written only once per scan (Lesson 3). For a very fast event that cannot wait, an <b>immediate input (IIN)</b> instruction reads an input module in the middle of the program, and an <b>immediate output (IOT)</b> writes to an output module straight away. They lengthen the scan slightly but cut the response time.</p>
+
+<h3 id="safety">Safety circuits</h3>
+<figure class="diagram" id="fig-safety"><img src="../../assets/img/diagrams/fia-safety.svg" alt="Emergency stop buttons in series with start and a master control relay MCR; MCR contacts switch the power to the output modules" loading="lazy"><figcaption>The hard-wired master control relay sits outside the PLC.</figcaption></figure>
+<p>Every PLC installation must have a <b>hard-wired emergency stop</b>. Emergency stop push buttons (NC, mushroom head) are wired in series with a <b>master control relay</b>. When any one of them is pressed, the relay drops out and its contacts cut power to the output modules (and therefore to all actuators), no matter what the program or the processor is doing. The PLC is told about the stop through an input so the program can reset its sequence, but it is not relied on to stop the machine.</p>
+<p>Other good practice: NC wiring of stop and limit switches (fail-safe), using a guard or two-hand control where people work near moving parts, and checking that the machine does not restart by itself when power or the emergency stop is restored.</p>
+</article>
+    <!-- NOTES END -->
+    </section>
+    <section class="lsec"><h2>Lecture</h2>
+    <!-- LECTURE VIDEO: replace the div below with
+     <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO-ID" allowfullscreen></iframe></div> -->
+    <div class="video-slot"><span>🎬</span><div><b>Lecture video</b><br>Coming soon. The recorded lecture for this lesson will appear here.</div></div></section>
+    <section class="lsec" id="exercises"><h2>Exercises</h2>
+    <ol class="exlist"><li><div class="q">An OTE, a latched output and a TON are all inside an MCR zone. The MCR rung goes false. What happens to each?</div><details><summary>Show solution</summary><div class="sol">The OTE is turned off. The latched output keeps its state. The TON is reset (non-retentive timer: its rung is treated as false). An RTO would keep its accumulated value.</div></details></li><li><div class="q">A lamp output is inside a section skipped by a JMP. It was ON when the jump was taken. Is it ON or OFF while the jump is active?</div><details><summary>Show solution</summary><div class="sol">ON. Skipped rungs are not scanned, so their outputs stay in their last state.</div></details></li><li><div class="q">Give two reasons to use subroutines.</div><details><summary>Show solution</summary><div class="sol">They organize a large program into smaller files (one per machine section), and code that is used in several places, or only sometimes, is written once and called when needed, which can also shorten the scan.</div></details></li><li><div class="q">Why must the emergency stop not be just an input to the PLC program?</div><details><summary>Show solution</summary><div class="sol">If the processor, program or an output module fails (for example a welded output transistor), the program cannot turn the output off. A hard-wired circuit removes power from the outputs directly.</div></details></li></ol>
+    </section>
+    <nav class="prevnext"><a class="pn prev" href="10-counters.html"><small>← Lesson 10</small>Programming counters</a><a class="pn next" href="12-data-acquisition.html"><small>Lesson 12 →</small>Data acquisition systems</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a></div></footer>
+<script src="../../assets/js/site.js"></script>
+
+</body>
+</html>

@@ -1059,3 +1059,11 @@ footer.site-foot{padding:36px 0 30px}
 .plcw-adc span{font-size:12.5px;color:var(--muted)}
 .plcw-adc b{font-variant-numeric:tabular-nums;word-break:break-all}
 .notes blockquote{margin:12px 0 16px;padding:10px 16px;border-left:4px solid var(--accent);background:var(--surface);border-radius:0 10px 10px 0;font-style:italic}
+.plcw-adc div.on{background:rgba(5,150,105,.13);border-color:#059669}
+.sim .btns button.on{background:#059669;border-color:#059669;color:#fff}
+.tq{margin:0 0 16px}
+.tq h3{margin:0 0 8px}
+.tq h3 small{font-weight:500;font-size:13px;color:var(--muted)}
+.tq details{margin-top:10px}
+.tq summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.tutlink{margin:14px 0;font-size:15px}
