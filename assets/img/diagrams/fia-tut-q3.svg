@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 504" width="760" height="504" role="img" aria-label="Question 3 solution: lube-oil pump sealed in by start, main drive starts on oil pressure with a 15 second timer, feed motor starts when the timer is done.">
+<title>Question 3 solution: lube-oil pump sealed in by start, main drive starts on oil pressure with a 15 second timer, feed motor starts when the timer is done.</title>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#db2777"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea7a1f"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="760" height="504" fill="#ffffff"/>
+<g font-family="Inter, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M44.0 8.0 L44.0 496.0" fill="none" stroke="#0f172a" stroke-width="3"/>
+<path d="M736.0 8.0 L736.0 496.0" fill="none" stroke="#0f172a" stroke-width="3"/>
+<text x="32.0" y="64.0" font-size="11" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, Consolas, monospace">0</text>
+<path d="M44.0 60.0 L85.0 60.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M107.0 60.0 L148.0 60.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M85.0 47.0 L85.0 73.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M107.0 47.0 L107.0 73.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="96.0" y="30.0" font-size="11" text-anchor="middle" fill="#64748b">Stop (NC)</text>
+<text x="96.0" y="90.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">I:1/1</text>
+<path d="M148.0 60.0 L162.0 60.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M162.0 60.0 L203.0 60.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M225.0 60.0 L266.0 60.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M203.0 47.0 L203.0 73.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M225.0 47.0 L225.0 73.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="214.0" y="30.0" font-size="11" text-anchor="middle" fill="#64748b">Start</text>
+<text x="214.0" y="90.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">I:1/0</text>
+<path d="M266.0 60.0 L280.0 60.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M148.0 152.0 L162.0 152.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M162.0 152.0 L203.0 152.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M225.0 152.0 L266.0 152.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M203.0 139.0 L203.0 165.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M225.0 139.0 L225.0 165.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="214.0" y="122.0" font-size="11" text-anchor="middle" fill="#64748b">Lube pump</text>
+<text x="214.0" y="182.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">O:2/0</text>
+<path d="M266.0 152.0 L280.0 152.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M148.0 60.0 L148.0 152.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M280.0 60.0 L280.0 152.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<circle cx="148.0" cy="152.0" r="3" fill="#0f172a"/>
+<circle cx="280.0" cy="152.0" r="3" fill="#0f172a"/>
+<path d="M280.0 60.0 L632.0 60.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M632.0 60.0 L670.0 60.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M698.0 60.0 L736.0 60.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M680.0 46 A14 14 0 0 0 680.0 74" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M688.0 46 A14 14 0 0 1 688.0 74" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<text x="684.0" y="30.0" font-size="11" text-anchor="middle" fill="#64748b">Lube-oil pump</text>
+<text x="684.0" y="90.0" font-size="11" text-anchor="middle" fill="#ea7a1f" font-family="JetBrains Mono, Consolas, monospace">O:2/0</text>
+<text x="32.0" y="248.0" font-size="11" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, Consolas, monospace">1</text>
+<path d="M44.0 244.0 L85.0 244.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M107.0 244.0 L148.0 244.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M85.0 231.0 L85.0 257.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M107.0 231.0 L107.0 257.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="96.0" y="214.0" font-size="11" text-anchor="middle" fill="#64748b">Lube pump</text>
+<text x="96.0" y="274.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">O:2/0</text>
+<path d="M148.0 244.0 L189.0 244.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M211.0 244.0 L252.0 244.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M189.0 231.0 L189.0 257.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M211.0 231.0 L211.0 257.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="200.0" y="201.0" font-size="11" text-anchor="middle" fill="#64748b">PS1 oil</text>
+<text x="200.0" y="214.0" font-size="11" text-anchor="middle" fill="#64748b">pressure</text>
+<text x="200.0" y="274.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">I:1/2</text>
+<path d="M252.0 244.0 L548.0 244.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M548.0 244.0 L632.0 244.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M632.0 244.0 L670.0 244.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M698.0 244.0 L736.0 244.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M680.0 230 A14 14 0 0 0 680.0 258" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M688.0 230 A14 14 0 0 1 688.0 258" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<text x="684.0" y="214.0" font-size="11" text-anchor="middle" fill="#64748b">Main drive</text>
+<text x="684.0" y="274.0" font-size="11" text-anchor="middle" fill="#ea7a1f" font-family="JetBrains Mono, Consolas, monospace">O:2/1</text>
+<path d="M548.0 336.0 L564.0 336.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M564.0 336.0 L574.0 336.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M726.0 336.0 L736.0 336.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<rect x="574.0" y="312.0" width="152.0" height="82.0" rx="6" fill="#fff" stroke="#059669" stroke-width="2"/>
+<text x="584.0" y="329.0" font-size="13" text-anchor="start" fill="#059669" font-weight="600">TON</text>
+<text x="718.0" y="329.0" font-size="9.5" text-anchor="end" fill="#64748b">Timer on-delay</text>
+<text x="584.0" y="348.0" font-size="11.5" text-anchor="start" fill="#0f172a" font-family="JetBrains Mono, Consolas, monospace">T4:1</text>
+<text x="584.0" y="366.0" font-size="11.5" text-anchor="start" fill="#0f172a">preset 15 s</text>
+<text x="584.0" y="384.0" font-size="10.5" text-anchor="start" fill="#64748b">accum 0</text>
+<text x="718.0" y="384.0" font-size="10" text-anchor="end" fill="#059669" font-family="JetBrains Mono, Consolas, monospace">(EN) (DN)</text>
+<text x="650.0" y="306.0" font-size="11" text-anchor="middle" fill="#64748b">Feed delay</text>
+<path d="M548.0 244.0 L548.0 336.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<circle cx="548.0" cy="336.0" r="3" fill="#0f172a"/>
+<text x="32.0" y="460.0" font-size="11" text-anchor="end" fill="#64748b" font-family="JetBrains Mono, Consolas, monospace">2</text>
+<path d="M44.0 456.0 L85.0 456.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M107.0 456.0 L148.0 456.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M85.0 443.0 L85.0 469.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M107.0 443.0 L107.0 469.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="96.0" y="426.0" font-size="11" text-anchor="middle" fill="#64748b">Main drive</text>
+<text x="96.0" y="486.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">O:2/1</text>
+<path d="M148.0 456.0 L189.0 456.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M211.0 456.0 L252.0 456.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M189.0 443.0 L189.0 469.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M211.0 443.0 L211.0 469.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="200.0" y="426.0" font-size="11" text-anchor="middle" fill="#64748b">15 s done</text>
+<text x="200.0" y="486.0" font-size="11" text-anchor="middle" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">T4:1/DN</text>
+<path d="M252.0 456.0 L632.0 456.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M632.0 456.0 L670.0 456.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M698.0 456.0 L736.0 456.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M680.0 442 A14 14 0 0 0 680.0 470" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M688.0 442 A14 14 0 0 1 688.0 470" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<text x="684.0" y="426.0" font-size="11" text-anchor="middle" fill="#64748b">Feed motor</text>
+<text x="684.0" y="486.0" font-size="11" text-anchor="middle" fill="#ea7a1f" font-family="JetBrains Mono, Consolas, monospace">O:2/2</text>
+</g>
+</svg>

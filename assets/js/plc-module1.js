@@ -2,6 +2,9 @@
    Put one of these in a lesson page and load this script:
      <div class="sim plcw" data-widget="scan"></div>   scan-cycle stepper (mixer example)
      <div class="sim plcw" data-widget="adc"></div>    analog input / ADC resolution calculator
+     <div class="sim plcw" data-widget="timer"></div>  TON / TOF / RTO timer trainer (Module 2)
+     <div class="sim plcw" data-widget="counter"></div> CTU / CTD up-down counter trainer (Module 2)
+     <div class="sim plcw" data-widget="sar"></div>    successive-approximation A/D stepper (Module 3)
 */
 (function () {
   'use strict';
@@ -120,7 +123,113 @@
     upd();
   }
 
-  var W = { scan: scanWidget, adc: adcWidget };
+  /* ---------------- timer trainer (TON / TOF / RTO) ---------------- */
+  function timerWidget(root) {
+    var type = 'TON', pre = 5.0, acc = 0, inp = 0, rst = 0, dn = 0, last = null, raf = null;
+    root.innerHTML = '';
+    root.appendChild(h('h3', '', 'Try a timer'));
+    root.appendChild(h('p', 'desc', 'Pick a timer type, then hold the rung condition true or false and watch the accumulated value and the EN, TT and DN bits. The preset is 5 s with a 1 s time base.'));
+    var btns = h('div', 'btns'); btns.style.flexWrap = 'wrap';
+    var sel = h('select', '', '<option>TON</option><option>TOF</option><option>RTO</option>');
+    var lab = h('label', '', 'Timer type'); lab.appendChild(sel); btns.appendChild(lab);
+    var bIn = h('button', '', ''), bRes = h('button', '', 'RES (reset)');
+    [bIn, bRes].forEach(function (b) { b.type = 'button'; btns.appendChild(b); });
+    root.appendChild(btns);
+    var bar = h('div', 'plcw-bar', '<i></i>'); root.appendChild(bar);
+    var out = h('div', 'plcw-adc', ''); root.appendChild(out);
+    var note = h('p', 'desc', ''); root.appendChild(note);
+    var NOTE = {
+      TON: 'TON (on-delay): times while the rung is true; DN turns on when ACC reaches the preset. A false rung resets ACC to 0.',
+      TOF: 'TOF (off-delay): DN is on while the rung is true; when the rung goes false it times and DN turns off at the preset.',
+      RTO: 'RTO (retentive): times while the rung is true and keeps ACC when the rung goes false. Only the RES instruction clears it.'
+    };
+    function reset() { acc = 0; dn = (type === 'TOF' && inp) ? 1 : 0; }
+    sel.onchange = function () { type = sel.value; inp = 0; reset(); draw(); };
+    bIn.onclick = function () { inp = 1 - inp; if (type === 'TON' && !inp) acc = 0; if (type === 'TOF' && inp) { acc = 0; dn = 1; } draw(); };
+    bRes.onclick = function () { acc = 0; if (type !== 'TOF') dn = 0; draw(); };
+    function tt() { return type === 'TOF' ? (!inp && dn && acc < pre) : (inp && acc < pre); }
+    function tick(t) {
+      if (last == null) last = t;
+      var dt = Math.min(0.1, (t - last) / 1000); last = t;
+      if (tt()) { acc = Math.min(pre, acc + dt); if (acc >= pre) dn = type === 'TOF' ? 0 : 1; }
+      draw();
+      raf = requestAnimationFrame(tick);
+    }
+    function bit(n, v) { return '<div' + (v ? ' class="on"' : '') + '><span>' + n + ' bit</span><b>' + (v ? '1 (on)' : '0 (off)') + '</b></div>'; }
+    function draw() {
+      var en = type === 'TOF' ? inp : inp;
+      bIn.textContent = inp ? 'Rung TRUE (click to make false)' : 'Rung FALSE (click to make true)';
+      bIn.className = inp ? 'on' : '';
+      bar.firstChild.style.width = (100 * acc / pre).toFixed(1) + '%';
+      out.innerHTML = '<div><span>Preset</span><b>' + pre.toFixed(1) + ' s</b></div><div><span>Accumulated</span><b>' + acc.toFixed(1) + ' s</b></div>' +
+        bit('EN', en) + bit('TT', tt()) + bit('DN', dn);
+      note.textContent = NOTE[type];
+    }
+    draw(); raf = requestAnimationFrame(tick);
+  }
+
+  /* ---------------- counter trainer (CTU / CTD) ---------------- */
+  function counterWidget(root) {
+    var acc = 0, pre = 5;
+    root.innerHTML = '';
+    root.appendChild(h('h3', '', 'Try an up/down counter'));
+    root.appendChild(h('p', 'desc', 'A CTU and a CTD share one counter address (C5:1), as in a parking-lot counter. Each click is one false-to-true transition of the rung. DN is on while ACC ≥ preset.'));
+    var btns = h('div', 'btns'); btns.style.flexWrap = 'wrap';
+    var bU = h('button', '', 'Car in (CU +1)'), bD = h('button', '', 'Car out (CD −1)'), bR = h('button', '', 'RES');
+    var inp = h('input', ''); inp.type = 'number'; inp.min = 1; inp.max = 20; inp.value = pre; inp.style.width = '64px';
+    var lab = h('label', '', 'Preset '); lab.appendChild(inp);
+    [bU, bD, bR].forEach(function (b) { b.type = 'button'; btns.appendChild(b); }); btns.appendChild(lab);
+    root.appendChild(btns);
+    var out = h('div', 'plcw-adc', ''); root.appendChild(out);
+    var cu = 0, cd = 0, un = 0, ov = 0;
+    bU.onclick = function () { cu = 1; cd = 0; acc++; if (acc > 32767) { acc = -32768; ov = 1; } draw(); };
+    bD.onclick = function () { cd = 1; cu = 0; acc--; if (acc < -32768) { acc = 32767; un = 1; } draw(); };
+    bR.onclick = function () { acc = 0; cu = cd = un = ov = 0; draw(); };
+    inp.oninput = function () { pre = Math.max(1, +inp.value || 1); draw(); };
+    function bit(n, v) { return '<div' + (v ? ' class="on"' : '') + '><span>' + n + '</span><b>' + (v ? '1' : '0') + '</b></div>'; }
+    function draw() {
+      out.innerHTML = '<div><span>Preset</span><b>' + pre + '</b></div><div><span>Accumulated</span><b>' + acc + '</b></div>' +
+        bit('CU bit (last pulse up)', cu) + bit('CD bit (last pulse down)', cd) + bit('DN bit: lot FULL', acc >= pre) +
+        '<div><span>Lamp</span><b>' + (acc >= pre ? 'LOT FULL' : 'SPACES: ' + (pre - acc)) + '</b></div>';
+    }
+    draw();
+  }
+
+  /* ---------------- successive approximation stepper ---------------- */
+  function sarWidget(root) {
+    root.innerHTML = '';
+    root.appendChild(h('h3', '', 'Step a successive-approximation converter'));
+    root.appendChild(h('p', 'desc', 'A 4-bit converter with a 5 V reference tries each bit from the most significant down, keeps it if the trial voltage is not above the input, and drops it otherwise.'));
+    var btns = h('div', 'btns'); btns.style.flexWrap = 'wrap';
+    var vin = h('input', ''); vin.type = 'range'; vin.min = 0; vin.max = 4.99; vin.step = 0.01; vin.value = 3.0;
+    var lab = h('label', '', ''); lab.appendChild(vin);
+    var nb = h('select', '', '<option value="4">4 bits</option><option value="8">8 bits</option>');
+    var bS = h('button', '', 'Next bit ▸'), bR = h('button', '', 'Restart');
+    btns.appendChild(lab); btns.appendChild(nb); [bS, bR].forEach(function (b) { b.type = 'button'; btns.appendChild(b); });
+    root.appendChild(btns);
+    var tx = h('p', 'desc', ''); root.appendChild(tx);
+    var out = h('div', 'plcw-adc', ''); root.appendChild(out);
+    var log = h('ol', '', ''); log.style.fontSize = '14px'; root.appendChild(log);
+    var k, code, n;
+    function restart() { n = +nb.value; k = 0; code = 0; log.innerHTML = ''; draw(); }
+    bR.onclick = restart; nb.onchange = restart; vin.oninput = restart;
+    bS.onclick = function () {
+      if (k >= n) return;
+      var bitv = 1 << (n - 1 - k), trial = (code | bitv) * 5 / (1 << n), v = +vin.value, keep = trial <= v + 1e-9;
+      if (keep) code |= bitv;
+      log.appendChild(h('li', '', 'Try bit ' + (n - 1 - k) + ': trial ' + trial.toFixed(4) + ' V ' + (keep ? '≤' : '>') + ' ' + v.toFixed(2) + ' V → bit = <b>' + (keep ? 1 : 0) + '</b>'));
+      k++; draw();
+    };
+    function draw() {
+      var b = code.toString(2); while (b.length < n) b = '0' + b;
+      var shown = b.slice(0, k) + '?'.repeat(n - k);
+      tx.innerHTML = 'Input voltage: <b>' + (+vin.value).toFixed(2) + ' V</b>';
+      out.innerHTML = '<div><span>Output so far</span><b><code>' + shown + '</code></b></div><div><span>Value</span><b>' + code + ' → ' + (code * 5 / (1 << n)).toFixed(4) + ' V</b></div><div><span>One step (LSB)</span><b>' + (5 / (1 << n)).toPrecision(4) + ' V</b></div><div><span>Steps done</span><b>' + k + ' of ' + n + '</b></div>';
+    }
+    restart();
+  }
+
+  var W = { scan: scanWidget, adc: adcWidget, timer: timerWidget, counter: counterWidget, sar: sarWidget };
   function init() {
     document.querySelectorAll('.plcw[data-widget]').forEach(function (el) { var f = W[el.getAttribute('data-widget')]; if (f) f(el); });
   }

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 15: SCADA communication · Fundamentals of Industrial Automation</title>
+<meta name="description" content="DTE and DCE, parallel and serial transmission, synchronous and asynchronous framing, modulation (AM, FSK, PSK), the SCADA message frame and CRC, and the three-layer enhanced performance architecture.">
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body>
+<!--
+  LESSON 15: SCADA communication  (Fundamentals of Industrial Automation, EEE3102, Module 3)
+  Edit the notes between the NOTES START and NOTES END markers below.
+  Equations: write LaTeX between $ ... $ (inline) or $$ ... $$ (on its own line).
+  Figures live in assets/img/diagrams/ (names start with fia-) and are drawn by tools/eee3102_diagrams.py (Module 1) and tools/eee3102_diagrams_m23.py (Modules 2 and 3).
+  To add an exercise, copy one list item inside the list of class "exlist".
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links"><a href="../fundamentals-of-industrial-automation.html">Course home</a><a href="../fundamentals-of-industrial-automation.html#lessons">Lessons</a><a href="../fundamentals-of-industrial-automation.html#figures">Figures</a><a href="../../teaching.html">All courses</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="../fundamentals-of-industrial-automation.html">← Fundamentals of Industrial Automation</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Lesson 15 of 15 · Module 3 · SCADA</div>
+    <h1>SCADA communication</h1>
+    <p>Fundamentals of Industrial Automation · EEE3102 · B.Tech open elective</p>
+  </div>
+</div></div>
+<main class="wrap lesson-layout">
+  <aside class="lside"><details open><summary>All lessons</summary><div class="mod"><div class="modname">EEE3102 · Module 1 · Programmable logic controllers</div><ol><li><a href="01-what-is-a-plc.html"><span class="n">1</span>What is a PLC?</a></li><li><a href="02-parts-and-operation.html"><span class="n">2</span>Parts and operation</a></li><li><a href="03-scan-cycle.html"><span class="n">3</span>Scan cycle</a></li><li><a href="04-cpu-power-memory.html"><span class="n">4</span>CPU, power and memory</a></li><li><a href="05-io-racks-discrete.html"><span class="n">5</span>Racks, addressing, discrete I/O</a></li><li><a href="06-analog-special-io.html"><span class="n">6</span>Analog and special I/O</a></li></ol></div><div class="mod"><div class="modname">EEE3102 · Module 2 · PLC programming: ladder logic, timers and counters</div><ol><li><a href="07-ladder-basics.html"><span class="n">7</span>Ladder logic basics</a></li><li><a href="08-relay-to-ladder.html"><span class="n">8</span>Relay to ladder</a></li><li><a href="09-timers.html"><span class="n">9</span>Timers</a></li><li><a href="10-counters.html"><span class="n">10</span>Counters</a></li><li><a href="11-program-control.html"><span class="n">11</span>Program control</a></li></ol></div><div class="mod"><div class="modname">EEE3102 · Module 3 · Data acquisition and SCADA</div><ol><li><a href="12-data-acquisition.html"><span class="n">12</span>Data acquisition</a></li><li><a href="13-scada-introduction.html"><span class="n">13</span>SCADA architecture</a></li><li><a href="14-rtu-and-mtu.html"><span class="n">14</span>RTU and MTU</a></li><li class="on"><a href="15-scada-communication.html"><span class="n">15</span>SCADA communication</a></li></ol></div><div class="mod"><div class="modname">Practice</div><ol><li><a href="tutorial-worksheet.html"><span class="n">T</span>Tutorial worksheet</a></li></ol></div></details></aside>
+  <script>if(innerWidth<900)document.querySelector(".lside details").open=false</script>
+  <div class="lmain">
+    <div class="objectives card"><h3>By the end of this lesson you can</h3><ul><li>Explain the role of DTE, DCE and modems in a SCADA link</li><li>Compare parallel and serial, and synchronous and asynchronous transmission</li><li>Describe amplitude, frequency and phase modulation of a carrier</li><li>Identify the fields of a SCADA message and explain the three-layer protocol model</li></ul></div>
+    <nav class="figstrip" aria-label="Figures in this lesson"><a href="#fig-dte"><img src="../../assets/img/diagrams/fia-dte-dce.svg" alt="" loading="lazy"><span>DTE and DCE</span></a><a href="#fig-ps"><img src="../../assets/img/diagrams/fia-parallel-serial.svg" alt="" loading="lazy"><span>Parallel and serial</span></a><a href="#fig-sync"><img src="../../assets/img/diagrams/fia-sync-async.svg" alt="" loading="lazy"><span>Sync and async</span></a><a href="#fig-mod"><img src="../../assets/img/diagrams/fia-modulation.svg" alt="" loading="lazy"><span>Modulation</span></a><a href="#fig-frame"><img src="../../assets/img/diagrams/fia-protocol-frame.svg" alt="" loading="lazy"><span>Message frame</span></a><a href="#fig-epa"><img src="../../assets/img/diagrams/fia-epa-layers.svg" alt="" loading="lazy"><span>Three-layer model</span></a></nav>
+    <section class="lsec"><h2>Notes</h2>
+    <!-- NOTES START -->
+    <article class="notes">
+<p>The master and the RTUs exchange short messages over long, noisy links. This lesson covers how bits are carried on those links and how a message is built so that the right RTU receives it and errors are caught.</p>
+
+<h3 id="dte">DTE and DCE</h3>
+<figure class="diagram" id="fig-dte"><img src="../../assets/img/diagrams/fia-dte-dce.svg" alt="MTU (DTE) to modem (DCE), long line, modem (DCE) to RTU (DTE)" loading="lazy"><figcaption>Data terminal equipment talks through data communication equipment.</figcaption></figure>
+<p>The MTU and RTUs are <b>data terminal equipment (DTE)</b>: they produce and use the data. The <b>data communication equipment (DCE)</b>, usually a modem or radio, converts the digital pulses into a form that travels well on the line, and back again at the other end.</p>
+
+<h3 id="ps">Parallel and serial transmission</h3>
+<figure class="diagram" id="fig-ps"><img src="../../assets/img/diagrams/fia-parallel-serial.svg" alt="Parallel: 8 wires carry 8 bits at once; serial: one pair carries bits one after another" loading="lazy"><figcaption>Over long distances, serial is the only practical choice.</figcaption></figure>
+<p><b>Parallel</b> transmission sends all the bits of a word at once on separate wires. It is fast but needs many conductors, and over distance the bits arrive at slightly different times (skew). <b>Serial</b> transmission sends one bit after another on a single pair or channel. All SCADA links are serial.</p>
+
+<h3 id="sync">Synchronous and asynchronous transmission</h3>
+<figure class="diagram" id="fig-sync"><img src="../../assets/img/diagrams/fia-sync-async.svg" alt="Synchronous: data with separate clock; asynchronous: each character framed by start and stop bits" loading="lazy"><figcaption>Two ways for the receiver to know when to read each bit.</figcaption></figure>
+<ul>
+<li><b>Synchronous</b>: the receiver is kept in step with the transmitter by a clock, sent on a separate line or recovered from the data, and data flows in long blocks after sync characters. Efficient, used for high rates.</li>
+<li><b>Asynchronous</b>: each character is framed by a <b>start bit</b> and one or more <b>stop bits</b>, so the receiver resynchronizes on every character. Simple and cheap, but the framing bits take bandwidth.</li>
+</ul>
+<p><b>Example.</b> With 1 start bit, 8 data bits and 1 stop bit, each character takes 10 bits. At 9600 bit/s the link carries 960 characters per second, and 20 % of the line time is framing.</p>
+
+<h3 id="mod">Modulation</h3>
+<figure class="diagram" id="fig-mod"><img src="../../assets/img/diagrams/fia-modulation.svg" alt="Bits 1 0 1 1 0 as AM, FSK and PSK carrier waveforms" loading="lazy"><figcaption>Three ways to put bits on a carrier.</figcaption></figure>
+<p>A telephone line or radio channel carries sine waves, not DC pulses, so the modem <b>modulates</b> a carrier with the data:</p>
+<ul>
+<li><b>Amplitude modulation (AM / ASK)</b>: a 1 and a 0 have different amplitudes. Simple but sensitive to noise.</li>
+<li><b>Frequency shift keying (FSK)</b>: a 1 and a 0 have different frequencies, for example 1270 Hz and 1070 Hz in the classic Bell 103 modem. Robust; widely used in SCADA line modems at 1200 bit/s and above.</li>
+<li><b>Phase shift keying (PSK)</b>: the phase of the carrier is shifted (for example by 180°) to signal a change. Efficient at higher data rates.</li>
+</ul>
+
+<h3 id="frame">The SCADA message</h3>
+<figure class="diagram" id="fig-frame"><img src="../../assets/img/diagrams/fia-protocol-frame.svg" alt="Fields: sync 8 bits, remote address 8, function 8, internal address 8, modifier 8, special orders 8, data 0-192, CRC 16" loading="lazy"><figcaption>A typical MTU-RTU message, field by field.</figcaption></figure>
+<table class="tbl"><tr><th>Field</th><th>Bits</th><th>Purpose</th></tr>
+<tr><td>Synchronization</td><td>8</td><td>Lets the receiver lock on to the start of the message</td></tr>
+<tr><td>Remote address</td><td>8</td><td>Which RTU (up to 256)</td></tr>
+<tr><td>Function code</td><td>8</td><td>What to do: read, write, operate, report</td></tr>
+<tr><td>Internal address</td><td>8</td><td>Which point inside the RTU</td></tr>
+<tr><td>Modifier</td><td>8</td><td>Details of the function, e.g. number of points</td></tr>
+<tr><td>Special orders</td><td>8</td><td>Options such as select-before-operate</td></tr>
+<tr><td>Data</td><td>0 to 192</td><td>Values read or to be written</td></tr>
+<tr><td>CRC security code</td><td>16</td><td>Cyclic redundancy check for error detection</td></tr></table>
+<p>The receiver recomputes the <b>CRC</b> over the message and compares it with the one received. If they differ, the message was corrupted by noise and is rejected; the MTU then repeats the poll. For critical commands many protocols use <b>select-before-operate</b>: the MTU first selects a point, the RTU echoes the selection, and only then is the operate command sent.</p>
+<div class="card warn"><b>Note on the slides.</b> The CRC is described as a "cryptographic seal". A CRC detects accidental errors from noise; it does not protect against deliberate tampering. Security against attackers needs authentication and encryption, which modern SCADA protocols (such as DNP3 Secure Authentication) add separately.</div>
+
+<h3 id="epa">The three-layer protocol model</h3>
+<figure class="diagram" id="fig-epa"><img src="../../assets/img/diagrams/fia-epa-layers.svg" alt="OSI 7 layers with layers 7, 2 and 1 kept; EPA application, data link, physical" loading="lazy"><figcaption>SCADA protocols keep only three of the seven OSI layers.</figcaption></figure>
+<p>The general OSI model has seven layers. SCADA messages are short and the network is simple, so protocols such as IEC 60870-5 and DNP3 use the <b>enhanced performance architecture (EPA)</b> with only three:</p>
+<ul>
+<li><b>Application layer</b> (OSI 7): the meaning of the message: commands, data, alarms.</li>
+<li><b>Data link layer</b> (OSI 2): the frame, addresses, control and the CRC; error checking and retries.</li>
+<li><b>Physical layer</b> (OSI 1): the bits on the medium: RS-232/RS-485, modem, radio or fibre.</li>
+</ul>
+<p>Leaving out the middle layers cuts the overhead and the response time, which matters on slow radio and telephone links.</p>
+</article>
+    <!-- NOTES END -->
+    </section>
+    <section class="lsec"><h2>Lecture</h2>
+    <!-- LECTURE VIDEO: replace the div below with
+     <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO-ID" allowfullscreen></iframe></div> -->
+    <div class="video-slot"><span>🎬</span><div><b>Lecture video</b><br>Coming soon. The recorded lecture for this lesson will appear here.</div></div></section>
+    <section class="lsec" id="exercises"><h2>Exercises</h2>
+    <ol class="exlist"><li><div class="q">Why is serial transmission used for SCADA links even though parallel is faster?</div><details><summary>Show solution</summary><div class="sol">Over long distances, parallel needs many conductors (costly) and suffers skew between bits; serial needs one pair or one radio channel.</div></details></li><li><div class="q">An asynchronous link uses 1 start, 7 data, 1 parity and 1 stop bit at 1200 bit/s. How many characters per second? What fraction of the bits carry data?</div><details><summary>Show solution</summary><div class="sol">10 bits per character, so 120 characters/s. Data bits 7 of 10 = 70 %.</div></details></li><li><div class="q">Which modulation would you choose for a noisy leased telephone line at 1200 bit/s, and why?</div><details><summary>Show solution</summary><div class="sol">FSK: the data is in the frequency, which noise affects less than amplitude, and it is simple and proven for SCADA line modems.</div></details></li><li><div class="q">A SCADA message has no data field. What is its length using the frame on this page?</div><details><summary>Show solution</summary><div class="sol">6 × 8 = 48 bits of header plus a 16-bit CRC = 64 bits.</div></details></li><li><div class="q">Name the three layers of the EPA model and one job of each.</div><details><summary>Show solution</summary><div class="sol">Application: meaning of commands and data. Data link: framing, addressing and CRC error checking. Physical: putting bits on the medium (RS-485, modem, radio, fibre).</div></details></li></ol>
+    </section>
+    <nav class="prevnext"><a class="pn prev" href="14-rtu-and-mtu.html"><small>← Lesson 14</small>Remote terminal units and the master station</a><a class="pn next" href="../fundamentals-of-industrial-automation.html"><small>Course home →</small>Back to the course page</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a></div></footer>
+<script src="../../assets/js/site.js"></script>
+
+</body>
+</html>

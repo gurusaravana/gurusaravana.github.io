@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 10: Programming counters · Fundamentals of Industrial Automation</title>
+<meta name="description" content="Counter instructions: up-counter, down-counter and up/down counting, counter bits and words, reset, cascading counters, combining counters with timers, and a 24-hour clock.">
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body>
+<!--
+  LESSON 10: Programming counters  (Fundamentals of Industrial Automation, EEE3102, Module 2)
+  Edit the notes between the NOTES START and NOTES END markers below.
+  Equations: write LaTeX between $ ... $ (inline) or $$ ... $$ (on its own line).
+  Figures live in assets/img/diagrams/ (names start with fia-) and are drawn by tools/eee3102_diagrams.py (Module 1) and tools/eee3102_diagrams_m23.py (Modules 2 and 3).
+  To add an exercise, copy one list item inside the list of class "exlist".
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links"><a href="../fundamentals-of-industrial-automation.html">Course home</a><a href="../fundamentals-of-industrial-automation.html#lessons">Lessons</a><a href="../fundamentals-of-industrial-automation.html#figures">Figures</a><a href="../../teaching.html">All courses</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="../fundamentals-of-industrial-automation.html">← Fundamentals of Industrial Automation</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Lesson 10 of 15 · Module 2 · Timers and counters</div>
+    <h1>Programming counters</h1>
+    <p>Fundamentals of Industrial Automation · EEE3102 · B.Tech open elective</p>
+  </div>
+</div></div>
+<main class="wrap lesson-layout">
+  <aside class="lside"><details open><summary>All lessons</summary><div class="mod"><div class="modname">EEE3102 · Module 1 · Programmable logic controllers</div><ol><li><a href="01-what-is-a-plc.html"><span class="n">1</span>What is a PLC?</a></li><li><a href="02-parts-and-operation.html"><span class="n">2</span>Parts and operation</a></li><li><a href="03-scan-cycle.html"><span class="n">3</span>Scan cycle</a></li><li><a href="04-cpu-power-memory.html"><span class="n">4</span>CPU, power and memory</a></li><li><a href="05-io-racks-discrete.html"><span class="n">5</span>Racks, addressing, discrete I/O</a></li><li><a href="06-analog-special-io.html"><span class="n">6</span>Analog and special I/O</a></li></ol></div><div class="mod"><div class="modname">EEE3102 · Module 2 · PLC programming: ladder logic, timers and counters</div><ol><li><a href="07-ladder-basics.html"><span class="n">7</span>Ladder logic basics</a></li><li><a href="08-relay-to-ladder.html"><span class="n">8</span>Relay to ladder</a></li><li><a href="09-timers.html"><span class="n">9</span>Timers</a></li><li class="on"><a href="10-counters.html"><span class="n">10</span>Counters</a></li><li><a href="11-program-control.html"><span class="n">11</span>Program control</a></li></ol></div><div class="mod"><div class="modname">EEE3102 · Module 3 · Data acquisition and SCADA</div><ol><li><a href="12-data-acquisition.html"><span class="n">12</span>Data acquisition</a></li><li><a href="13-scada-introduction.html"><span class="n">13</span>SCADA architecture</a></li><li><a href="14-rtu-and-mtu.html"><span class="n">14</span>RTU and MTU</a></li><li><a href="15-scada-communication.html"><span class="n">15</span>SCADA communication</a></li></ol></div><div class="mod"><div class="modname">Practice</div><ol><li><a href="tutorial-worksheet.html"><span class="n">T</span>Tutorial worksheet</a></li></ol></div></details></aside>
+  <script>if(innerWidth<900)document.querySelector(".lside details").open=false</script>
+  <div class="lmain">
+    <div class="objectives card"><h3>By the end of this lesson you can</h3><ul><li>Explain how a PLC counter responds to false-to-true transitions</li><li>Use CTU, CTD and RES instructions and the CU, CD, DN, OV and UN bits</li><li>Program an up/down counter that tracks a quantity such as cars in a car park</li><li>Combine timers and counters for long delays and for a time-of-day clock</li></ul></div>
+    <nav class="figstrip" aria-label="Figures in this lesson"><a href="#fig-ctu"><img src="../../assets/img/diagrams/fia-ctu-timing.svg" alt="" loading="lazy"><span>CTU timing</span></a><a href="#fig-ladder"><img src="../../assets/img/diagrams/fia-counter-ladder.svg" alt="" loading="lazy"><span>Counter program</span></a><a href="#fig-updown"><img src="../../assets/img/diagrams/fia-updown.svg" alt="" loading="lazy"><span>Up/down counter</span></a><a href="#fig-clock"><img src="../../assets/img/diagrams/fia-clock24.svg" alt="" loading="lazy"><span>24-hour clock</span></a></nav>
+    <section class="lsec"><h2>Notes</h2>
+    <!-- NOTES START -->
+    <article class="notes">
+<p>Counting is the other everyday task in a plant: parts on a conveyor, bottles in a crate, cycles of a press, cars in a car park. A PLC counter counts the number of times its rung goes from <b>false to true</b>. Holding the rung true does not add more counts; the input must go false and true again.</p>
+
+<h3 id="parts">Parts of a counter</h3>
+<p>Like a timer, a counter uses a small block of memory (file 5 in Allen-Bradley SLC 500: C5:0, C5:1, ...):</p>
+<ul>
+<li><b>Preset (.PRE)</b> and <b>accumulated (.ACC)</b> words. ACC can count past the preset, from −32 768 to +32 767.</li>
+<li><b>CU</b> (count-up enable) and <b>CD</b> (count-down enable): follow the rungs of the CTU and CTD instructions.</li>
+<li><b>DN</b> (done): 1 whenever ACC ≥ PRE.</li>
+<li><b>OV</b> (overflow) and <b>UN</b> (underflow): set when ACC passes +32 767 or −32 768 and wraps around.</li>
+</ul>
+<p>Counters are <b>retentive</b>: the count is kept when the rung goes false and through a power failure. Only a <b>RES</b> instruction with the counter's address sets ACC back to zero and clears the bits.</p>
+
+<h3 id="ctu">Up-counter (CTU)</h3>
+<figure class="diagram" id="fig-ctu"><img src="../../assets/img/diagrams/fia-ctu-timing.svg" alt="Count input pulses raise ACC from 1 to 4; DN turns on at the preset of 3 and stays on until reset" loading="lazy"><figcaption>Each false-to-true transition adds one.</figcaption></figure>
+<figure class="diagram" id="fig-ladder"><img src="../../assets/img/diagrams/fia-counter-ladder.svg" alt="CTU C5:1 preset 10 from a part sensor; C5:1/DN lights box full lamp; Reset PB drives RES C5:1" loading="lazy"><figcaption>A typical counter program: count, use DN, reset.</figcaption></figure>
+<p><b>Example.</b> A box holds 10 parts. A photoelectric sensor I:1/0 counts parts with CTU C5:1 (preset 10). When DN comes on, a lamp tells the operator the box is full and the conveyor could be stopped. The operator replaces the box and presses Reset, which clears the count.</p>
+<div class="card tutlink"><b>Tutorial practice.</b> Try <a href="tutorial-worksheet.html#q14">question 14</a> of the tutorial worksheet before you open the worked solution.</div>
+
+<h3 id="ctd">Down-counter and up/down counting</h3>
+<p>A <b>CTD</b> subtracts one on each false-to-true transition. It is usually given the <b>same address</b> as a CTU, so one accumulated value goes up and down. A down-counter on its own can also count down from a starting value loaded into ACC.</p>
+<figure class="diagram" id="fig-updown"><img src="../../assets/img/diagrams/fia-updown.svg" alt="CTU C5:1 from entry sensor, CTD C5:1 from exit sensor, DN drives FULL sign and XIO DN drives SPACES sign" loading="lazy"><figcaption>Car park counter: ACC is the number of cars inside.</figcaption></figure>
+<p>In the car park, the entry sensor counts up, the exit sensor counts down, and DN (ACC ≥ 150) lights the FULL sign. The XIO of DN lights the SPACES sign.</p>
+<div class="sim plcw" data-widget="counter"></div>
+
+<h3 id="cascade">Cascading counters and combining with timers</h3>
+<p>The done bit of one counter can drive the count input of another, so that the second counts in units of the first. A counter driven by a timer's done bit counts time periods. This gives delays far longer than one timer can hold, and real-time clocks.</p>
+<figure class="diagram" id="fig-clock"><img src="../../assets/img/diagrams/fia-clock24.svg" alt="TON T4:1 60 s self-resetting; T4:1/DN counts C5:1 minutes to 60; C5:1/DN counts C5:2 hours and resets C5:1; C5:2/DN resets C5:2" loading="lazy"><figcaption>A 24-hour clock from one timer and two counters.</figcaption></figure>
+<ol>
+<li>T4:1 (60 s) is enabled through an XIO of its own done bit, so it resets itself every minute and its DN bit is a one-scan pulse.</li>
+<li>C5:1 counts the minute pulses. At 60 it is done: it counts one hour on C5:2 and resets itself.</li>
+<li>C5:2 counts hours; at 24 it resets. The accumulated values of C5:2 and C5:1 are the time in hours and minutes.</li>
+</ol>
+<p>Stop the timer's rung (for example when a pressure switch opens) and the clock freezes, recording the time of the event. That is question 11 of the worksheet.</p>
+<div class="card tutlink"><b>Tutorial practice.</b> Try <a href="tutorial-worksheet.html#q11">question 11</a>, <a href="tutorial-worksheet.html#q12">question 12</a>, <a href="tutorial-worksheet.html#q13">question 13</a> of the tutorial worksheet before you open the worked solution.</div>
+</article>
+    <!-- NOTES END -->
+    </section>
+    <section class="lsec"><h2>Lecture</h2>
+    <!-- LECTURE VIDEO: replace the div below with
+     <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO-ID" allowfullscreen></iframe></div> -->
+    <div class="video-slot"><span>🎬</span><div><b>Lecture video</b><br>Coming soon. The recorded lecture for this lesson will appear here.</div></div></section>
+    <section class="lsec" id="exercises"><h2>Exercises</h2>
+    <ol class="exlist"><li><div class="q">A CTU has preset 5. The count input goes true and stays true for 10 s. What is ACC?</div><details><summary>Show solution</summary><div class="sol">ACC = 1. A counter counts false-to-true transitions, not time.</div></details></li><li><div class="q">A CTU with preset 3 receives 5 pulses without being reset. State ACC and DN.</div><details><summary>Show solution</summary><div class="sol">ACC = 5 (counters keep counting past the preset) and DN = 1 because ACC ≥ PRE.</div></details></li><li><div class="q">In the car park, 150 cars enter and 12 leave. Then 4 more enter. What do the FULL and SPACES signs show? ACC?</div><details><summary>Show solution</summary><div class="sol">ACC = 150 − 12 + 4 = 142 < 150, so DN = 0: SPACES is on and FULL is off.</div></details></li><li><div class="q">Design the rungs to count total bottles in a shift and to count packs of 24 bottles.</div><details><summary>Show solution</summary><div class="sol">C5:1 CTU (preset 24) counts bottles from the sensor; C5:1/DN counts C5:2 (packs, large preset) and resets C5:1 via RES. C5:3 CTU (large preset) on the same sensor counts the shift total. A shift-reset button drives RES for all three.</div></details></li><li><div class="q">Using a 1 s TON and counters, how would you build a 2-hour delay without exceeding a preset of 1000?</div><details><summary>Show solution</summary><div class="sol">Self-resetting TON with preset 60 s gives one pulse per minute; a CTU with preset 120 counts minutes; its DN is the 2-hour output.</div></details></li></ol>
+    </section>
+    <nav class="prevnext"><a class="pn prev" href="09-timers.html"><small>← Lesson 9</small>Programming timers</a><a class="pn next" href="11-program-control.html"><small>Lesson 11 →</small>Program control instructions and safety</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a></div></footer>
+<script src="../../assets/js/site.js"></script>
+<script src="../../assets/js/plc-module1.js"></script>
+</body>
+</html>
