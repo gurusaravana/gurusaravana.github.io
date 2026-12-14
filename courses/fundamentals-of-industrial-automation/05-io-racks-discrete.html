@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5: The I/O section: racks, addressing and discrete I/O · Fundamentals of Industrial Automation</title>
+<meta name="description" content="Master, local and remote racks; rack/slot and tag-based addressing; discrete AC and DC input and output modules, optical isolation, switching elements, sinking and sourcing.">
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body>
+<!--
+  LESSON 5: The I/O section: racks, addressing and discrete I/O  (Fundamentals of Industrial Automation, EEE3102, Module 1)
+  Edit the notes between the NOTES START and NOTES END markers below.
+  Equations: write LaTeX between $ ... $ (inline) or $$ ... $$ (on its own line).
+  Figures live in assets/img/diagrams/ (names start with fia-) and are drawn by tools/eee3102_diagrams.py.
+  To add an exercise, copy one list item inside the list of class "exlist".
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links"><a href="../fundamentals-of-industrial-automation.html">Course home</a><a href="../fundamentals-of-industrial-automation.html#lessons">Lessons</a><a href="../fundamentals-of-industrial-automation.html#figures">Figures</a><a href="../../teaching.html">All courses</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="../fundamentals-of-industrial-automation.html">← Fundamentals of Industrial Automation</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Lesson 5 of 6 · Module 1 · Input/output</div>
+    <h1>The I/O section: racks, addressing and discrete I/O</h1>
+    <p>Fundamentals of Industrial Automation · EEE3102 · B.Tech open elective</p>
+  </div>
+</div></div>
+<main class="wrap lesson-layout">
+  <aside class="lside"><details open><summary>All lessons</summary><div class="mod"><div class="modname">EEE3102 · Module 1 · Programmable logic controllers</div><ol><li><a href="01-what-is-a-plc.html"><span class="n">1</span>What is a PLC?</a></li><li><a href="02-parts-and-operation.html"><span class="n">2</span>Parts and operation</a></li><li><a href="03-scan-cycle.html"><span class="n">3</span>Scan cycle</a></li><li><a href="04-cpu-power-memory.html"><span class="n">4</span>CPU, power and memory</a></li><li class="on"><a href="05-io-racks-discrete.html"><span class="n">5</span>Racks, addressing, discrete I/O</a></li><li><a href="06-analog-special-io.html"><span class="n">6</span>Analog and special I/O</a></li></ol></div></details></aside>
+  <script>if(innerWidth<900)document.querySelector(".lside details").open=false</script>
+  <div class="lmain">
+    <div class="objectives card"><h3>By the end of this lesson you can</h3><ul><li>Distinguish master, local and remote racks and explain why remote I/O is used</li><li>Read and write rack/slot addresses and explain tag-based addressing</li><li>Draw the block diagram of a discrete AC input and output module and list the tasks of an input module</li><li>Choose relay, triac or transistor outputs and wire sinking and sourcing DC devices</li></ul></div>
+    <nav class="figstrip" aria-label="Figures in this lesson"><a href="#fig-racks"><img src="../../assets/img/diagrams/fia-racks.svg" alt="" loading="lazy"><span>Racks</span></a><a href="#fig-address"><img src="../../assets/img/diagrams/fia-address-format.svg" alt="" loading="lazy"><span>Rack/slot address</span></a><a href="#fig-tags"><img src="../../assets/img/diagrams/fia-tag-address.svg" alt="" loading="lazy"><span>Tag addressing</span></a><a href="#fig-acin"><img src="../../assets/img/diagrams/fia-ac-input.svg" alt="" loading="lazy"><span>AC input module</span></a><a href="#fig-acout"><img src="../../assets/img/diagrams/fia-ac-output.svg" alt="" loading="lazy"><span>AC output module</span></a><a href="#fig-switching"><img src="../../assets/img/diagrams/fia-switching.svg" alt="" loading="lazy"><span>Output switches</span></a><a href="#fig-sinksource"><img src="../../assets/img/diagrams/fia-sink-source.svg" alt="" loading="lazy"><span>Sinking and sourcing</span></a></nav>
+    <section class="lsec"><h2>Notes</h2>
+    <!-- NOTES START -->
+    <article class="notes">
+<p>The I/O section is the interface between the hard-wired components in the field and the CPU. Input modules accept signals from machine or process devices and convert them into signals the controller can use; output modules convert controller signals into external signals that drive the machine or process. This lesson covers how I/O is organized (racks and addresses) and the most common type, <b>discrete I/O</b>.</p>
+<p>There are three families of I/O modules:</p>
+<ul>
+<li><b>Discrete</b> (digital): ON/OFF signals. This lesson.</li>
+<li><b>Analog</b>: continuously variable signals such as 4-20 mA. Lesson 6.</li>
+<li><b>Special</b> (intelligent): high-speed counters, motion, communication and others. Lesson 6.</li>
+</ul>
+
+<h3 id="racks">Racks</h3>
+<p>A rack recognizes the type of module plugged into each slot (input or output) and its class (discrete, analog, numerical). This is decoded on the <b>backplane</b>, the printed circuit board with the data bus, power bus and mating connectors. There are three kinds of rack enclosure:</p>
+<figure class="diagram" id="fig-racks"><img src="../../assets/img/diagrams/fia-racks.svg" alt="Master rack with CPU, local rack nearby and remote rack linked by a long cable" loading="lazy"><figcaption>Master, local and remote racks.</figcaption></figure>
+<ul>
+<li><b>Master rack</b>: the rack that contains the CPU. It may or may not have slots for I/O. The larger the system, the less likely the master rack holds I/O.</li>
+<li><b>Local rack</b>: a rack of I/O modules in the same area as the master rack. If the master rack has I/O, it is also a local rack. A local rack that is not the master has a local I/O processor that passes data to and from the CPU.</li>
+<li><b>Remote rack</b>: a rack of I/O modules located far from the CPU. It has a remote I/O processor (adapter) that exchanges input, output and diagnostic data with the CPU through a <b>communication module</b>. Its addresses are mapped into the I/O tables just like local I/O.</li>
+</ul>
+<p>Remote I/O can sit kilometres away: twisted pair or coaxial cable reach a few kilometres, fibre optic cable much further. Connections can be point-to-point or <b>multidrop</b> (several remote racks on one cable). The big saving is in wiring: hundreds of field wires run a short distance to a nearby remote rack, and one communication cable runs back to the control room.</p>
+
+<h3 id="addressing">Addressing</h3>
+<p>The PLC's memory stores the status of every input and output. An <b>address</b> is a label or number that says where a piece of information is in memory, and therefore which terminal it belongs to. Two schemes are used: <b>rack/slot based</b> and <b>tag based</b>.</p>
+<h4>Rack/slot based addressing</h4>
+<figure class="diagram" id="fig-address"><img src="../../assets/img/diagrams/fia-address-format.svg" alt="Address O:4/7 split into type, slot and bit" loading="lazy"><figcaption>Reading a rack/slot address.</figcaption></figure>
+<ul>
+<li><b>Type</b>: whether the address is an input (I) or an output (O).</li>
+<li><b>Slot</b>: the physical location of the module. With expansion racks this may combine rack and slot numbers.</li>
+<li><b>Word and bit</b>: identify the actual terminal. A discrete module usually uses one word, and each terminal is one bit of that word.</li>
+</ul>
+<table class="tbl"><tr><th>Address</th><th>Meaning</th></tr>
+<tr><td><code>I:1/0</code></td><td>Input module in slot 1, terminal (bit) 0</td></tr>
+<tr><td><code>O:4/7</code></td><td>Output module in slot 4, terminal 7</td></tr>
+<tr><td><code>I:3.1/5</code></td><td>Input module in slot 3, word 1, bit 5 (a 32-point module uses two words)</td></tr>
+<tr><td><code>I:2.0</code></td><td>The whole word 0 of slot 2, for example an analog value</td></tr></table>
+<p>The exact format differs between manufacturers (some use octal numbers, some use <code>%I0.0</code> style addresses from IEC 61131), but the idea is always the same: the address tells you exactly which terminal to put the meter on.</p>
+<h4>Tag based addressing</h4>
+<figure class="diagram" id="fig-tags"><img src="../../assets/img/diagrams/fia-tag-address.svg" alt="Ladder rung using descriptive tags, with a tag table linking each tag to a physical I/O point" loading="lazy"><figcaption>Tag-based addressing: names in the program, terminals in the table.</figcaption></figure>
+<p>In newer controllers the program uses <b>tags</b>: descriptive names such as <code>Tank_Full</code> or <code>Mixer_Motor</code>, each with a data type (BOOL, INT, REAL). A tag table links each I/O tag to a physical point. The program is far easier to read, and if a device is moved to another terminal only the tag table changes.</p>
+
+<h3 id="discrete">Discrete I/O</h3>
+<p><b>Discrete inputs</b> come from ON/OFF devices: selector switches, push buttons, limit switches, proximity switches, float switches, thermostats and relay contacts. <b>Discrete outputs</b> drive devices that need only ON/OFF switching: pilot lamps, relays, solenoid valves, alarms and motor starters. Each discrete module is powered by a field-supplied voltage source, and modules are sold for different ratings:</p>
+<table class="tbl"><tr><th>Input module ratings</th><th>Output module ratings</th></tr>
+<tr><td>12-24 V AC/DC · 48 V AC/DC · 120 V AC/DC · 230 V AC/DC · 5 V DC (TTL)</td><td>12-48 V AC · 120 V AC · 230 V AC · 120 V DC · 230 V DC · 5 V DC (TTL) · 24 V DC</td></tr></table>
+<p>Modules typically have 8, 16 or 32 points, a status LED for each point, and a removable terminal block so a module can be replaced without disturbing the wiring.</p>
+
+<h4>Discrete AC input module</h4>
+<figure class="diagram" id="fig-acin"><img src="../../assets/img/diagrams/fia-ac-input.svg" alt="AC input module block diagram: bridge rectifier, RC filter, threshold detector, optical isolator, logic circuit" loading="lazy"><figcaption>Inside one AC input point.</figcaption></figure>
+<p>An input circuit has two sections. In the <b>power section</b>, a bridge rectifier converts the AC input to DC, an RC filter removes contact bounce and electrical noise, and a threshold detector decides whether the signal is high enough to count as ON. An <b>optical isolator</b> then passes the result across to the <b>logic section</b>, which presents it to the backplane. The status LED shows the state of the field side. The filter is the reason for the input delay of roughly 10 to 25 ms on AC inputs (Lesson 3).</p>
+<p>A discrete input module therefore has four tasks:</p>
+<ol>
+<li>Sense when a signal is received from a field device.</li>
+<li>Convert the input signal to the correct voltage level for the PLC.</li>
+<li>Isolate the PLC from fluctuations in the input signal's voltage or current.</li>
+<li>Send a signal to the processor indicating which sensor originated the signal.</li>
+</ol>
+
+<h4>Discrete outputs</h4>
+<figure class="diagram" id="fig-acout"><img src="../../assets/img/diagrams/fia-ac-output.svg" alt="AC output module block diagram: logic circuit, optical isolator, triac switch, fuse and load" loading="lazy"><figcaption>Inside one AC output point.</figcaption></figure>
+<p>An output interface can be thought of as a simple switch through which power is provided to the output device. When the program sets the output bit, the logic circuit drives an optical isolator, which turns on the switching element (a triac in an AC module), connecting the load to the supply. A fuse protects the circuit, and an LED shows the state.</p>
+<figure class="diagram" id="fig-switching"><img src="../../assets/img/diagrams/fia-switching.svg" alt="Three output switching elements: relay, triac and transistor" loading="lazy"><figcaption>The three switching elements used in discrete output modules.</figcaption></figure>
+<table class="tbl"><tr><th>Switch</th><th>Loads</th><th>Strengths</th><th>Limits</th></tr>
+<tr><td><b>Relay</b></td><td>AC or DC</td><td>Fully isolated; tolerates surges; no leakage</td><td>Slow (ms); contacts wear; limited switching life</td></tr>
+<tr><td><b>Triac</b></td><td>AC only</td><td>No moving parts; long life</td><td>Small leakage current when OFF; needs protection against surges</td></tr>
+<tr><td><b>Transistor</b></td><td>DC only</td><td>Fastest; long life; good for pulses to stepper drives</td><td>Low current rating; leakage when OFF</td></tr></table>
+
+<h4>DC input modules, sinking and sourcing</h4>
+<p>A DC input module works like the AC one but has no bridge rectifier, because there is no AC to convert. Input voltages range from about 5 to 30 V DC. The module reports ON when the input voltage reaches a set percentage of its reference (for example 40 %) and OFF when it falls below a lower percentage (for example 20 %); the gap between the two avoids chatter.</p>
+<p>DC devices and modules are either <b>sourcing</b> or <b>sinking</b>:</p>
+<ul>
+<li>A device that <b>provides</b> current when it is ON is <b>sourcing</b> (it connects its output to +V). PNP sensors are sourcing.</li>
+<li>A device that <b>receives</b> current when it is ON is <b>sinking</b> (it connects its output to 0 V). NPN sensors are sinking.</li>
+</ul>
+<figure class="diagram" id="fig-sinksource"><img src="../../assets/img/diagrams/fia-sink-source.svg" alt="Sourcing sensor wired to a sinking input module, and sinking sensor wired to a sourcing input module" loading="lazy"><figcaption>A sourcing device needs a sinking input, and the other way round.</figcaption></figure>
+<p>A sourcing device must be wired to a sinking module, and a sinking device to a sourcing module, so that current flows from one into the other. The most common pairing is <b>sourcing field devices with sinking input modules</b>. Some DC input modules have switches that select sink or source operation. DC output modules are also sinking or sourcing, and the same pairing rule applies to the loads they drive.</p>
+<p class="key">Ask "where does the current come from when the device is ON?" If the device pushes current out, it sources and needs a sinking input. If it pulls current in, it sinks and needs a sourcing input.</p>
+</article>
+    <!-- NOTES END -->
+    </section>
+    <section class="lsec"><h2>Lecture</h2>
+    <!-- LECTURE VIDEO: replace the div below with
+     <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO-ID" allowfullscreen></iframe></div> -->
+    <div class="video-slot"><span>🎬</span><div><b>Lecture video</b><br>Coming soon. The recorded lecture for this lesson will appear here.</div></div></section>
+    <section class="lsec" id="exercises"><h2>Exercises</h2>
+    <ol class="exlist"><li><div class="q">Explain the difference between a local rack and a remote rack. Give one advantage of remote I/O.</div><details><summary>Show solution</summary><div class="sol">A local rack holds I/O modules in the same area as the CPU (master) rack; a remote rack is far away and connects through a communication module and cable. Remote I/O saves a large amount of field wiring: devices wire to a nearby rack and only one cable runs back to the CPU.</div></details></li><li><div class="q">Interpret the addresses <code>I:2/12</code>, <code>O:5/0</code> and <code>I:3.1/4</code>.</div><details><summary>Show solution</summary><div class="sol"><code>I:2/12</code>: input, slot 2, terminal 12. <code>O:5/0</code>: output, slot 5, terminal 0. <code>I:3.1/4</code>: input, slot 3, word 1, bit 4 (a module with more than 16 points).</div></details></li><li><div class="q">Give two advantages of tag-based addressing over rack/slot addressing.</div><details><summary>Show solution</summary><div class="sol">The program is self-documenting (names like <code>Pump_Run</code> instead of <code>O:4/2</code>), and moving a device to another terminal or module only needs a change in the tag table, not throughout the program.</div></details></li><li><div class="q">List the blocks of a discrete AC input module in signal order, and say why the RC filter is there.</div><details><summary>Show solution</summary><div class="sol">Field input → bridge rectifier → RC filter → threshold detector → optical isolator → logic circuit → backplane (plus status LED). The filter removes contact bounce and noise so that short spikes are not taken as ON signals; it causes the input delay.</div></details></li><li><div class="q">Choose relay, triac or transistor outputs for: (a) a 230 V AC solenoid valve switched every few minutes; (b) a 24 V DC stepper drive needing 5 kHz pulses; (c) a mix of 24 V DC and 230 V AC lamps on the same module.</div><details><summary>Show solution</summary><div class="sol">(a) Triac (AC, no wear). A relay also works. (b) Transistor (DC, fast). (c) Relay, the only one that switches both AC and DC.</div></details></li><li><div class="q">A PNP proximity sensor is to be connected to a DC input module. Should the module be sinking or sourcing? Sketch the current path.</div><details><summary>Show solution</summary><div class="sol">PNP is sourcing (it switches +24 V to its output), so the module must be <b>sinking</b>. Current flows: +24 V → sensor → sensor output → module input terminal → through the module input circuit → module common → 0 V.</div></details></li></ol>
+    </section>
+    <nav class="prevnext"><a class="pn prev" href="04-cpu-power-memory.html"><small>← Lesson 4</small>The CPU, operating modes, power supply and memory</a><a class="pn next" href="06-analog-special-io.html"><small>Lesson 6 →</small>Analog I/O and special I/O modules</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a></div></footer>
+<script src="../../assets/js/site.js"></script>
+
+</body>
+</html>

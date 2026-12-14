@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" role="img" aria-label="Tag-based addressing: the program uses descriptive tag names such as Tank_Full and Mixer_Motor, which are linked to physical I/O points in a tag table.">
+<title>Tag-based addressing: the program uses descriptive tag names such as Tank_Full and Mixer_Motor, which are linked to physical I/O points in a tag table.</title>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#db2777"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea7a1f"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="720" height="250" fill="#ffffff"/>
+<g font-family="Inter, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="30.0" y="40.0" width="300.0" height="160.0" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="180.0" y="62.0" font-size="13" text-anchor="middle" fill="#059669" font-weight="600">Program uses names</text>
+<path d="M50.0 120.0 L310.0 120.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M96.0 106.0 L96.0 134.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M124.0 106.0 L124.0 134.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="110.0" y="94.2" font-size="12" text-anchor="middle" fill="#64748b">Tank_Full</text>
+<path d="M176.0 106.0 L176.0 134.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M204.0 106.0 L204.0 134.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="190.0" y="94.2" font-size="12" text-anchor="middle" fill="#64748b">Lid_Closed</text>
+<rect x="250.0" y="112.0" width="0.0" height="0.0" rx="6" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+<path d="M266.0 105.0 A15 15 0 0 0 266.0 135.0" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M274.0 105.0 A15 15 0 0 1 274.0 135.0" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<text x="270.0" y="94.2" font-size="12" text-anchor="middle" fill="#64748b">Mixer_Motor</text>
+<rect x="390.0" y="40.0" width="300.0" height="160.0" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="540.0" y="62.0" font-size="13" text-anchor="middle" fill="#0f172a" font-weight="600">Tag table</text>
+<text x="400.0" y="92.0" font-size="12" text-anchor="start" fill="#0f172a" font-weight="600">Tag name</text>
+<text x="500.0" y="92.0" font-size="12" text-anchor="start" fill="#64748b" font-weight="600">Type</text>
+<text x="550.0" y="92.0" font-size="11" text-anchor="start" fill="#0077b6" font-weight="600">I/O point</text>
+<text x="400.0" y="118.0" font-size="12" text-anchor="start" fill="#0f172a">Tank_Full</text>
+<text x="500.0" y="118.0" font-size="12" text-anchor="start" fill="#64748b">BOOL</text>
+<text x="550.0" y="118.0" font-size="11" text-anchor="start" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">Local:1:I.Data.0</text>
+<text x="400.0" y="144.0" font-size="12" text-anchor="start" fill="#0f172a">Lid_Closed</text>
+<text x="500.0" y="144.0" font-size="12" text-anchor="start" fill="#64748b">BOOL</text>
+<text x="550.0" y="144.0" font-size="11" text-anchor="start" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">Local:1:I.Data.1</text>
+<text x="400.0" y="170.0" font-size="12" text-anchor="start" fill="#0f172a">Mixer_Motor</text>
+<text x="500.0" y="170.0" font-size="12" text-anchor="start" fill="#64748b">BOOL</text>
+<text x="550.0" y="170.0" font-size="11" text-anchor="start" fill="#0077b6" font-family="JetBrains Mono, Consolas, monospace">Local:2:O.Data.0</text>
+<path d="M330.0 120.0 L390.0 120.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ak)" marker-start="url(#ak)" stroke-dasharray="6 4"/>
+<text x="360.0" y="238.0" font-size="12" text-anchor="middle" fill="#64748b" font-style="italic">Names make the program readable; the I/O point can be changed in one place</text>
+</g>
+</svg>

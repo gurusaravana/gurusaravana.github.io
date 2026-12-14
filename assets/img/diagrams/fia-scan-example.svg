@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 345" width="720" height="345" role="img" aria-label="Following one signal through the scan: a closed push button sets input bit I:3/6, the program sets output bit O:4/7, and the output scan lights the lamp.">
+<title>Following one signal through the scan: a closed push button sets input bit I:3/6, the program sets output bit O:4/7, and the output scan lights the lamp.</title>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#db2777"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea7a1f"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="720" height="345" fill="#ffffff"/>
+<g font-family="Inter, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="120.0" y="30.0" font-size="15" text-anchor="middle" fill="#0077b6" font-weight="600">Input scan</text>
+<text x="360.0" y="30.0" font-size="15" text-anchor="middle" fill="#059669" font-weight="600">Program scan</text>
+<text x="600.0" y="30.0" font-size="15" text-anchor="middle" fill="#ea7a1f" font-weight="600">Output scan</text>
+<text x="20.0" y="75.0" font-size="14" text-anchor="middle" fill="#0f172a"></text>
+<text x="20.0" y="130.0" font-size="14" text-anchor="middle" fill="#0f172a"></text>
+<text x="20.0" y="185.0" font-size="14" text-anchor="middle" fill="#0f172a"></text>
+<text x="20.0" y="240.0" font-size="14" text-anchor="middle" fill="#0f172a"></text>
+<text x="20.0" y="295.0" font-size="14" text-anchor="middle" fill="#0f172a"></text>
+<rect x="15.0" y="45.0" width="210.0" height="265.0" rx="6" fill="#e0f2fe" stroke="#0077b6" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="30.0" y="90.0" font-size="13" text-anchor="start" fill="#0f172a">Push button</text>
+<rect x="130.0" y="70.0" width="80.0" height="30.0" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="170.0" y="89.5" font-size="13" text-anchor="middle" fill="#64748b">closed</text>
+<text x="30.0" y="138.0" font-size="13" text-anchor="start" fill="#0f172a">I:3/6</text>
+<rect x="130.0" y="118.0" width="80.0" height="30.0" rx="6" fill="#fff" stroke="#db2777" stroke-width="2"/>
+<text x="170.0" y="137.6" font-size="13" text-anchor="middle" fill="#db2777" font-weight="600">1</text>
+<text x="30.0" y="186.0" font-size="13" text-anchor="start" fill="#0f172a">Rung</text>
+<rect x="130.0" y="166.0" width="80.0" height="30.0" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="170.0" y="185.6" font-size="13" text-anchor="middle" fill="#64748b">?</text>
+<text x="30.0" y="234.0" font-size="13" text-anchor="start" fill="#0f172a">O:4/7</text>
+<rect x="130.0" y="214.0" width="80.0" height="30.0" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="170.0" y="233.6" font-size="13" text-anchor="middle" fill="#64748b">0</text>
+<text x="30.0" y="282.0" font-size="13" text-anchor="start" fill="#0f172a">Lamp</text>
+<rect x="130.0" y="262.0" width="80.0" height="30.0" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="170.0" y="281.6" font-size="13" text-anchor="middle" fill="#64748b">off</text>
+<rect x="255.0" y="45.0" width="210.0" height="265.0" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="270.0" y="90.0" font-size="13" text-anchor="start" fill="#0f172a">Push button</text>
+<rect x="370.0" y="70.0" width="80.0" height="30.0" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="410.0" y="89.5" font-size="13" text-anchor="middle" fill="#64748b">closed</text>
+<text x="270.0" y="138.0" font-size="13" text-anchor="start" fill="#0f172a">I:3/6</text>
+<rect x="370.0" y="118.0" width="80.0" height="30.0" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="410.0" y="137.6" font-size="13" text-anchor="middle" fill="#64748b">1</text>
+<text x="270.0" y="186.0" font-size="13" text-anchor="start" fill="#0f172a">Rung</text>
+<rect x="370.0" y="166.0" width="80.0" height="30.0" rx="6" fill="#fff" stroke="#db2777" stroke-width="2"/>
+<text x="410.0" y="185.6" font-size="13" text-anchor="middle" fill="#db2777" font-weight="600">true</text>
+<text x="270.0" y="234.0" font-size="13" text-anchor="start" fill="#0f172a">O:4/7</text>
+<rect x="370.0" y="214.0" width="80.0" height="30.0" rx="6" fill="#fff" stroke="#db2777" stroke-width="2"/>
+<text x="410.0" y="233.6" font-size="13" text-anchor="middle" fill="#db2777" font-weight="600">1</text>
+<text x="270.0" y="282.0" font-size="13" text-anchor="start" fill="#0f172a">Lamp</text>
+<rect x="370.0" y="262.0" width="80.0" height="30.0" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="410.0" y="281.6" font-size="13" text-anchor="middle" fill="#64748b">off</text>
+<rect x="495.0" y="45.0" width="210.0" height="265.0" rx="6" fill="#ffedd5" stroke="#ea7a1f" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="510.0" y="90.0" font-size="13" text-anchor="start" fill="#0f172a">Push button</text>
+<rect x="610.0" y="70.0" width="80.0" height="30.0" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="650.0" y="89.5" font-size="13" text-anchor="middle" fill="#64748b">closed</text>
+<text x="510.0" y="138.0" font-size="13" text-anchor="start" fill="#0f172a">I:3/6</text>
+<rect x="610.0" y="118.0" width="80.0" height="30.0" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="650.0" y="137.6" font-size="13" text-anchor="middle" fill="#64748b">1</text>
+<text x="510.0" y="186.0" font-size="13" text-anchor="start" fill="#0f172a">Rung</text>
+<rect x="610.0" y="166.0" width="80.0" height="30.0" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="650.0" y="185.6" font-size="13" text-anchor="middle" fill="#64748b">true</text>
+<text x="510.0" y="234.0" font-size="13" text-anchor="start" fill="#0f172a">O:4/7</text>
+<rect x="610.0" y="214.0" width="80.0" height="30.0" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="650.0" y="233.6" font-size="13" text-anchor="middle" fill="#64748b">1</text>
+<text x="510.0" y="282.0" font-size="13" text-anchor="start" fill="#0f172a">Lamp</text>
+<rect x="610.0" y="262.0" width="80.0" height="30.0" rx="6" fill="#fff" stroke="#db2777" stroke-width="2"/>
+<text x="650.0" y="281.6" font-size="13" text-anchor="middle" fill="#db2777" font-weight="600">ON</text>
+<path d="M228.0 175.0 L252.0 175.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M468.0 175.0 L492.0 175.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ak)"/>
+<text x="360.0" y="333.0" font-size="12" text-anchor="middle" fill="#64748b" font-style="italic">Pink = what changes in that phase. The lamp lights only at the next output scan</text>
+</g>
+</svg>

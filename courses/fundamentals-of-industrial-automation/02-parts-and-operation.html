@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2: Parts of a PLC and how it controls a process · Fundamentals of Industrial Automation</title>
+<meta name="description" content="CPU, I/O, power supply and programming device; open and closed architecture; fixed and modular I/O; sizes; a worked mixer example; PLCs versus PCs.">
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body>
+<!--
+  LESSON 2: Parts of a PLC and how it controls a process  (Fundamentals of Industrial Automation, EEE3102, Module 1)
+  Edit the notes between the NOTES START and NOTES END markers below.
+  Equations: write LaTeX between $ ... $ (inline) or $$ ... $$ (on its own line).
+  Figures live in assets/img/diagrams/ (names start with fia-) and are drawn by tools/eee3102_diagrams.py.
+  To add an exercise, copy one list item inside the list of class "exlist".
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links"><a href="../fundamentals-of-industrial-automation.html">Course home</a><a href="../fundamentals-of-industrial-automation.html#lessons">Lessons</a><a href="../fundamentals-of-industrial-automation.html#figures">Figures</a><a href="../../teaching.html">All courses</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="../fundamentals-of-industrial-automation.html">← Fundamentals of Industrial Automation</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Lesson 2 of 6 · Module 1 · PLC basics</div>
+    <h1>Parts of a PLC and how it controls a process</h1>
+    <p>Fundamentals of Industrial Automation · EEE3102 · B.Tech open elective</p>
+  </div>
+</div></div>
+<main class="wrap lesson-layout">
+  <aside class="lside"><details open><summary>All lessons</summary><div class="mod"><div class="modname">EEE3102 · Module 1 · Programmable logic controllers</div><ol><li><a href="01-what-is-a-plc.html"><span class="n">1</span>What is a PLC?</a></li><li class="on"><a href="02-parts-and-operation.html"><span class="n">2</span>Parts and operation</a></li><li><a href="03-scan-cycle.html"><span class="n">3</span>Scan cycle</a></li><li><a href="04-cpu-power-memory.html"><span class="n">4</span>CPU, power and memory</a></li><li><a href="05-io-racks-discrete.html"><span class="n">5</span>Racks, addressing, discrete I/O</a></li><li><a href="06-analog-special-io.html"><span class="n">6</span>Analog and special I/O</a></li></ol></div></details></aside>
+  <script>if(innerWidth<900)document.querySelector(".lside details").open=false</script>
+  <div class="lmain">
+    <div class="objectives card"><h3>By the end of this lesson you can</h3><ul><li>Name the four main parts of a PLC and say what each does</li><li>Distinguish fixed (compact) from modular PLCs and open from closed architecture</li><li>Classify a PLC by I/O count and by construction</li><li>Follow a small process from relay ladder to PLC wiring and ladder program, and change it in software</li></ul></div>
+    <nav class="figstrip" aria-label="Figures in this lesson"><a href="#fig-parts"><img src="../../assets/img/diagrams/fia-plc-parts.svg" alt="" loading="lazy"><span>Parts of a PLC</span></a><a href="#fig-fixed-modular"><img src="../../assets/img/diagrams/fia-fixed-modular.svg" alt="" loading="lazy"><span>Fixed vs modular</span></a><a href="#fig-cost"><img src="../../assets/img/diagrams/fia-compact-cost.svg" alt="" loading="lazy"><span>Compact or modular?</span></a><a href="#fig-mixer-relay"><img src="../../assets/img/diagrams/fia-process-relay.svg" alt="" loading="lazy"><span>Mixer: relay ladder</span></a><a href="#fig-mixer-wiring"><img src="../../assets/img/diagrams/fia-process-wiring.svg" alt="" loading="lazy"><span>Mixer: PLC wiring</span></a><a href="#fig-mixer-ladder"><img src="../../assets/img/diagrams/fia-process-ladder.svg" alt="" loading="lazy"><span>Mixer: PLC ladder</span></a><a href="#fig-mixer-modified"><img src="../../assets/img/diagrams/fia-modified-ladder.svg" alt="" loading="lazy"><span>Changed in software</span></a></nav>
+    <section class="lsec"><h2>Notes</h2>
+    <!-- NOTES START -->
+    <article class="notes">
+<p>Every PLC, from a palm-sized relay replacement to a rack that runs a refinery, is built from the same four parts. This lesson names them, shows how they are packaged, and then follows a small mixing tank from a relay diagram to a running PLC program.</p>
+
+<h3 id="parts">The four parts</h3>
+<figure class="diagram" id="fig-parts"><img src="../../assets/img/diagrams/fia-plc-parts.svg" alt="Rack with power supply, CPU, input module and output module, connected to field devices and a programming device" loading="lazy"><figcaption>The parts of a PLC and what connects to them.</figcaption></figure>
+<ul>
+<li><b>Central processing unit (CPU).</b> The "brain": a microprocessor with memory that runs the user program, makes decisions and coordinates the other modules (Lesson 4).</li>
+<li><b>Input/output (I/O) section.</b> The interface to the field. <i>Input modules</i> turn field signals (switch closed, 4-20 mA) into signals the CPU can use; <i>output modules</i> turn CPU decisions into voltages and currents that drive loads (Lessons 5 and 6).</li>
+<li><b>Power supply.</b> Converts mains AC (115 or 230 V) into the low DC voltages (typically 5 V) used by the CPU and module electronics.</li>
+<li><b>Programming device.</b> A PC with the manufacturer's software (once a hand-held terminal) used to write, download, monitor and document the program. It is not needed for the PLC to run.</li>
+</ul>
+<p>In a modular PLC these sit side by side in a <b>rack</b> (chassis). The rack's <b>backplane</b> is a printed circuit board carrying the data bus and power bus that connect the modules.</p>
+
+<h4>Open and closed architecture</h4>
+<p>An <b>open architecture</b> uses off-the-shelf parts that follow published standards, so products from different makers can work together. A <b>closed (proprietary) architecture</b> is the maker's own design and is harder to connect to other systems. Most PLCs are closed: modules from one manufacturer do not fit another's rack, and a program written for one brand cannot simply be loaded into another. IEC 61131-3 has made the languages similar, but not interchangeable.</p>
+
+<h3 id="packaging">Fixed or modular?</h3>
+<figure class="diagram" id="fig-fixed-modular"><img src="../../assets/img/diagrams/fia-fixed-modular.svg" alt="A fixed I/O brick PLC beside a modular rack PLC" loading="lazy"><figcaption>Fixed I/O in one package versus plug-in modules in a rack.</figcaption></figure>
+<p><b>Fixed I/O</b> is typical of small PLCs: power supply, processor and a fixed number of inputs and outputs in one package with no removable units. They are cheap and compact, and many can take a few expansion units. The drawback is that if one I/O point fails, the whole unit may need replacing.</p>
+<p><b>Modular I/O</b> PLCs are divided into slots into which separate modules plug. You choose the type and number of modules (discrete or analog, AC or DC, input or output), add more as the plant grows, and replace one faulty module without disturbing the rest.</p>
+<figure class="diagram" id="fig-cost"><img src="../../assets/img/diagrams/fia-compact-cost.svg" alt="Cost against number of I/O points for compact and modular PLCs" loading="lazy"><figcaption>Choosing a PLC: compact is cheapest for small jobs; modular wins as the I/O count grows; beyond the local limit add a field bus.</figcaption></figure>
+<p>Input and output circuits normally use an <b>optical isolator</b> (opto-coupler): the field signal lights an LED, and a phototransistor on the other side passes it on. Light, not a wire, crosses the gap, so voltage spikes in the field cannot reach the processor.</p>
+
+<h3 id="classification">Classifying PLCs</h3>
+<div class="tblwrap"><table class="tbl"><tr><th>By I/O count</th><th>Typical I/O points</th><th>Typical use</th></tr>
+<tr><td>Nano</td><td>10 to 24</td><td>Single small machine, relay replacement</td></tr>
+<tr><td>Micro</td><td>up to 32 (for example 20 in, 12 out)</td><td>Packaging machine, pump station</td></tr>
+<tr><td>Small</td><td>32 to 128</td><td>Machine with several stations</td></tr>
+<tr><td>Medium</td><td>128 to 1024</td><td>Production line, boiler house</td></tr>
+<tr><td>Large</td><td>1024 to 4096</td><td>Process unit, large plant section</td></tr>
+<tr><td>Very large</td><td>4096 and above</td><td>Whole plant, with remote I/O</td></tr></table></div>
+<p>By <b>construction</b>: <b>single-board</b> PLCs (fixed I/O on one board), <b>shoe-box</b> or brick PLCs (fixed I/O in one housing) and <b>modular</b> PLCs (the most widely used in industry). Size is not only I/O count: memory, speed, communication and the instruction set also grow from nano to very large.</p>
+
+<h3 id="operation">How a PLC controls a process: a worked example</h3>
+<p>A mixing tank has a stirrer driven by a motor. The motor must run when the tank is full (level switch closed) <b>and</b> the lid is closed (lid switch closed). An operator can also <b>jog</b> the motor at any time with a push button.</p>
+<h4>Step 1: the relay version</h4>
+<figure class="diagram" id="fig-mixer-relay"><img src="../../assets/img/diagrams/fia-process-relay.svg" alt="Relay ladder for the mixer motor with level switch, lid switch, jog button and overload contact" loading="lazy"><figcaption>Hard-wired relay ladder for the mixer.</figcaption></figure>
+<p>Level switch and lid switch in series (AND), the jog button in parallel with both (OR), then the motor starter coil and the overload contact. The logic is: $M = (\text{Level} \cdot \text{Lid}) + \text{Jog}$.</p>
+<h4>Step 2: wire the field devices to the PLC</h4>
+<figure class="diagram" id="fig-mixer-wiring"><img src="../../assets/img/diagrams/fia-process-wiring.svg" alt="Three switches wired to input terminals and the motor starter wired to an output terminal of a PLC" loading="lazy"><figcaption>Each device is wired to its own terminal. The terminal decides the address.</figcaption></figure>
+<p>Each switch goes between L1 and one input terminal; the motor starter coil goes between one output terminal and the neutral. The terminal where a device lands gives it an <b>address</b>: here the input module sits in slot 1 and the output module in slot 2, so the switches are <code>I:1/0</code>, <code>I:1/1</code>, <code>I:1/2</code> and the starter is <code>O:2/0</code> (addressing is covered in Lesson 5).</p>
+<h4>Step 3: enter the ladder program</h4>
+<figure class="diagram" id="fig-mixer-ladder"><img src="../../assets/img/diagrams/fia-process-ladder.svg" alt="PLC ladder with contacts I:1/0 and I:1/1 in series, I:1/2 in parallel, driving coil O:2/0" loading="lazy"><figcaption>The same logic as a PLC program. Symbols represent instructions; numbers are addresses.</figcaption></figure>
+<p>The program looks like the relay diagram, but every symbol is now an <b>instruction</b> in memory. A contact symbol is an <i>examine</i> instruction: an NO contact is TRUE when its input bit is 1. The coil symbol sets its output bit to 1 when the rung has a continuous TRUE path from left to right.</p>
+<h4>Step 4: run</h4>
+<p>With the PLC in RUN mode it repeats a cycle: it reads the three inputs (closed = 1, open = 0), solves the rung using those values, sets <code>O:2/0</code> to 1 or 0, and then updates the output terminal, which switches the motor starter. One complete pass is a <b>scan</b>; how long it takes sets how fast the PLC responds (Lesson 3).</p>
+<h4>Step 5: change it without rewiring</h4>
+<figure class="diagram" id="fig-mixer-modified"><img src="../../assets/img/diagrams/fia-modified-ladder.svg" alt="Modified ladder in which the jog button bypasses only the lid switch" loading="lazy"><figcaption>New requirement, same wiring: just move two instructions.</figcaption></figure>
+<p>Suppose safety now requires that jogging is allowed only when the tank is full. With relays you would rewire the panel. With a PLC the field wiring stays exactly as it is; you move the jog contact so it bypasses only the lid switch: $M = \text{Level} \cdot (\text{Lid} + \text{Jog})$, and download the program.</p>
+<p class="key">The wiring connects devices to terminals. The program decides what the devices do. That separation is the whole point of the PLC.</p>
+
+<h3 id="pc">PLC or personal computer?</h3>
+<p>A PLC is built like a computer, and a PC with I/O cards can be made to act as a controller. The differences are in the design goals:</p>
+<ul>
+<li>A PLC is built for the industrial environment (temperature, humidity, noise, vibration); an office PC is not.</li>
+<li>A PLC is programmed in ladder logic or other IEC 61131-3 languages that technicians know; its language is built into its memory.</li>
+<li>A PLC has no fixed keyboard, drive or monitor; it has terminals for field devices and communication ports.</li>
+<li>A PLC runs a single program in an orderly, repeatable sequence; a PC runs many programs in any order under a general-purpose operating system.</li>
+<li>Troubleshooting is easier: status LEDs on every I/O point, fault codes and plug-in replaceable modules.</li>
+</ul>
+<p>The two often work together: the PC is the programming device and the HMI/SCADA station, the PLC runs the machine.</p>
+</article>
+    <!-- NOTES END -->
+    </section>
+    <section class="lsec"><h2>Lecture</h2>
+    <!-- LECTURE VIDEO: replace the div below with
+     <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO-ID" allowfullscreen></iframe></div> -->
+    <div class="video-slot"><span>🎬</span><div><b>Lecture video</b><br>Coming soon. The recorded lecture for this lesson will appear here.</div></div></section>
+    <section class="lsec" id="exercises"><h2>Exercises</h2>
+    <ol class="exlist"><li><div class="q">List the four main parts of a PLC and give the function of each in one line.</div><details><summary>Show solution</summary><div class="sol">CPU: runs the program and makes decisions. I/O section: connects field devices (inputs in, outputs out). Power supply: converts mains AC to the DC used by the electronics. Programming device: used to write, download, monitor and document the program.</div></details></li><li><div class="q">A small pump station needs 14 digital inputs and 9 digital outputs, with no plans to grow. A food plant line needs 350 I/O and will be extended next year. Recommend fixed or modular for each, and give the size class.</div><details><summary>Show solution</summary><div class="sol">Pump station: 23 I/O, fixed (compact) <b>micro</b> PLC, cheapest and enough. Food line: 350 I/O, <b>medium</b> class, modular, because modules can be added for the extension and replaced individually.</div></details></li><li><div class="q">Why is an optical isolator used in PLC I/O modules?</div><details><summary>Show solution</summary><div class="sol">It couples the field circuit to the PLC logic with light, so there is no electrical connection. High-voltage spikes and noise on field wiring cannot reach and damage the processor, and the two circuits can be at different voltages and grounds.</div></details></li><li><div class="q">In the mixer example, write the Boolean expression for the output and list the output state for: (a) level closed, lid open, jog released; (b) level open, lid closed, jog pressed; (c) level closed, lid closed, jog released.</div><details><summary>Show solution</summary><div class="sol">$M = (L \cdot D) + J$. (a) $1\cdot0 + 0 = 0$, motor off. (b) $0\cdot1 + 1 = 1$, motor runs (jog). (c) $1\cdot1 + 0 = 1$, motor runs.</div></details></li><li><div class="q">Repeat case (b) of the previous question with the modified program $M = L \cdot (D + J)$. What changed and why is this safer?</div><details><summary>Show solution</summary><div class="sol">$M = 0\cdot(1 + 1) = 0$: the motor stays off. Jog now works only when the tank is full, so the stirrer cannot be run dry. The change was made in software without touching the wiring.</div></details></li><li><div class="q">What does "closed architecture" mean for a plant that has PLCs from two different manufacturers?</div><details><summary>Show solution</summary><div class="sol">Modules, cables and programs are proprietary: one maker's modules will not fit the other's rack, programs cannot be copied between them, and each needs its own software and spare parts. Communication between them usually goes through a standard network or a gateway.</div></details></li></ol>
+    </section>
+    <nav class="prevnext"><a class="pn prev" href="01-what-is-a-plc.html"><small>← Lesson 1</small>What is a PLC? From relay logic to programmable control</a><a class="pn next" href="03-scan-cycle.html"><small>Lesson 3 →</small>The PLC scan cycle</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a></div></footer>
+<script src="../../assets/js/site.js"></script>
+
+</body>
+</html>

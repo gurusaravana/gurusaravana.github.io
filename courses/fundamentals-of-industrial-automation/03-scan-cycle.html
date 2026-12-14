@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3: The PLC scan cycle · Fundamentals of Industrial Automation</title>
+<meta name="description" content="Read inputs, execute program, housekeeping, update outputs; image tables; following one bit through a scan; scan time and missed pulses; interactive scan stepper.">
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body>
+<!--
+  LESSON 3: The PLC scan cycle  (Fundamentals of Industrial Automation, EEE3102, Module 1)
+  Edit the notes between the NOTES START and NOTES END markers below.
+  Equations: write LaTeX between $ ... $ (inline) or $$ ... $$ (on its own line).
+  Figures live in assets/img/diagrams/ (names start with fia-) and are drawn by tools/eee3102_diagrams.py.
+  To add an exercise, copy one list item inside the list of class "exlist".
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links"><a href="../fundamentals-of-industrial-automation.html">Course home</a><a href="../fundamentals-of-industrial-automation.html#lessons">Lessons</a><a href="../fundamentals-of-industrial-automation.html#figures">Figures</a><a href="../../teaching.html">All courses</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="../fundamentals-of-industrial-automation.html">← Fundamentals of Industrial Automation</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Lesson 3 of 6 · Module 1 · Operation</div>
+    <h1>The PLC scan cycle</h1>
+    <p>Fundamentals of Industrial Automation · EEE3102 · B.Tech open elective</p>
+  </div>
+</div></div>
+<main class="wrap lesson-layout">
+  <aside class="lside"><details open><summary>All lessons</summary><div class="mod"><div class="modname">EEE3102 · Module 1 · Programmable logic controllers</div><ol><li><a href="01-what-is-a-plc.html"><span class="n">1</span>What is a PLC?</a></li><li><a href="02-parts-and-operation.html"><span class="n">2</span>Parts and operation</a></li><li class="on"><a href="03-scan-cycle.html"><span class="n">3</span>Scan cycle</a></li><li><a href="04-cpu-power-memory.html"><span class="n">4</span>CPU, power and memory</a></li><li><a href="05-io-racks-discrete.html"><span class="n">5</span>Racks, addressing, discrete I/O</a></li><li><a href="06-analog-special-io.html"><span class="n">6</span>Analog and special I/O</a></li></ol></div></details></aside>
+  <script>if(innerWidth<900)document.querySelector(".lside details").open=false</script>
+  <div class="lmain">
+    <div class="objectives card"><h3>By the end of this lesson you can</h3><ul><li>Describe the four steps of the PLC scan in order</li><li>Explain the input and output image tables and why the program uses them</li><li>Trace a signal from a push button to a lamp through one scan</li><li>Estimate response time from scan time and explain why short pulses can be missed</li></ul></div>
+    <nav class="figstrip" aria-label="Figures in this lesson"><a href="#fig-scan"><img src="../../assets/img/diagrams/fia-scan-cycle.svg" alt="" loading="lazy"><span>Scan cycle</span></a><a href="#fig-dataflow"><img src="../../assets/img/diagrams/fia-data-flow.svg" alt="" loading="lazy"><span>Data flow</span></a><a href="#fig-example"><img src="../../assets/img/diagrams/fia-scan-example.svg" alt="" loading="lazy"><span>I:3/6 to O:4/7</span></a><a href="#fig-timing"><img src="../../assets/img/diagrams/fia-scan-timing.svg" alt="" loading="lazy"><span>Missed pulse</span></a></nav>
+    <section class="lsec"><h2>Notes</h2>
+    <!-- NOTES START -->
+    <article class="notes">
+<p>A relay panel reacts to everything at once. A PLC cannot: it has one processor that does one thing at a time. It solves this by repeating a short, fixed cycle, the <b>scan</b>, many times a second. Understanding the scan explains how fast a PLC responds, why outputs sometimes lag inputs, and why some events are missed.</p>
+
+<h3 id="cycle">The four steps of a scan</h3>
+<figure class="diagram" id="fig-scan"><img src="../../assets/img/diagrams/fia-scan-cycle.svg" alt="Scan cycle with four steps: read inputs, execute program, housekeeping, update outputs" loading="lazy"><figcaption>The scan repeats continuously while the PLC is in RUN mode.</figcaption></figure>
+<ol>
+<li><b>Read inputs.</b> The CPU reads the state of every input module and stores it in the <b>input image table</b>.</li>
+<li><b>Execute the program.</b> The program is solved instruction by instruction, rung by rung, from top to bottom, using the values in the input image. Results go to the <b>output image table</b>.</li>
+<li><b>Housekeeping.</b> The CPU runs internal diagnostics (memory, battery, watchdog) and services communication with the programming device, HMI and network.</li>
+<li><b>Update outputs.</b> The output image table is copied to the output modules, which switch the field devices.</li>
+</ol>
+<p>Then it starts again, for as long as the PLC is in <b>RUN</b> mode. Steps 1 and 4 together are called the <b>I/O scan</b>; step 2 is the <b>program scan</b>.</p>
+
+<h3 id="images">Image tables</h3>
+<figure class="diagram" id="fig-dataflow"><img src="../../assets/img/diagrams/fia-data-flow.svg" alt="Input modules feed the input image table, the program reads it and writes the output image table, which feeds the output modules" loading="lazy"><figcaption>The program works on two tables in memory, never on the terminals directly.</figcaption></figure>
+<p>The <b>input image table</b> is an area of memory with one bit for every discrete input: 1 if the input is ON (voltage present), 0 if OFF. The <b>output image table</b> has one bit for every discrete output. The program <i>examines</i> bits in the input table and <i>sets</i> bits in the output table.</p>
+<p>Why not read the terminals directly? Because a fixed snapshot makes the program behave consistently: every rung in one scan sees the same input values, even if a switch changes half-way through the program. Outputs also change all together at the end of the scan instead of flickering as the program runs.</p>
+
+<h3 id="trace">Following one signal through the scan</h3>
+<figure class="diagram" id="fig-example"><img src="../../assets/img/diagrams/fia-scan-example.svg" alt="Three phases showing push button, input bit I:3/6, rung state, output bit O:4/7 and lamp" loading="lazy"><figcaption>From push button to lamp. Each phase changes one part of the chain.</figcaption></figure>
+<p>A push button is wired to input slot 3, terminal 6 (<code>I:3/6</code>); a lamp to output slot 4, terminal 7 (<code>O:4/7</code>). The program has one rung: an NO contact <code>I:3/6</code> driving the coil <code>O:4/7</code>.</p>
+<ol>
+<li><b>Input scan.</b> The button is closed, the input module senses voltage, and a 1 is written to bit <code>I:3/6</code> of the input table.</li>
+<li><b>Program scan.</b> The processor finds <code>I:3/6</code> = 1, so the contact is TRUE, the rung is TRUE, and bit <code>O:4/7</code> is set to 1 in the output table. The lamp is still off.</li>
+<li><b>Output scan.</b> Bit <code>O:4/7</code> is copied to the output module, the output switches on, and the lamp lights.</li>
+</ol>
+
+<div class="sim plcw" data-widget="scan"></div>
+
+<h3 id="scantime">Scan time and response time</h3>
+<p>The <b>scan time</b> is the time for one complete cycle. It depends on the processor, the length and type of program (a maths instruction takes longer than a contact), the amount of I/O and the communication load. Typical values are 1 to 100 ms; manufacturers quote it as, for example, 0.1 ms per 1000 instructions. Many PLCs have a <b>watchdog timer</b> that faults the processor if one scan takes too long.</p>
+<p>The total <b>response time</b> from an input change to the output change also includes the input module filter delay and the output switching time. In the worst case the input changes just after it was read, so it waits almost one full scan to be read, then one more scan to reach the output:</p>
+<p class="eq">$$t_{\text{response, max}} \approx t_{\text{input filter}} + 2\,t_{\text{scan}} + t_{\text{output}}$$</p>
+<h4>Missed signals</h4>
+<figure class="diagram" id="fig-timing"><img src="../../assets/img/diagrams/fia-scan-timing.svg" alt="Timing diagram in which a long input pulse is seen but a short pulse between two input reads is missed" loading="lazy"><figcaption>A pulse shorter than one scan can fall between two input reads.</figcaption></figure>
+<p>Inputs are sampled only once per scan. If an input turns ON and OFF again between two reads, the PLC never sees it. If a signal changes state twice during one scan, the PLC may never detect the change at all. This matters in high-speed work: counting fast parts on a conveyor, reading an encoder, or catching a short pulse from a sensor. The fixes are to keep the scan short, use <b>immediate I/O</b> instructions that read a terminal in the middle of the program, use interrupt inputs, or use a <b>high-speed counter module</b> that counts independently of the scan (Lesson 6).</p>
+<p class="key">A rule of thumb: an input must stay ON for longer than one scan time plus the input filter delay to be seen reliably.</p>
+</article>
+    <!-- NOTES END -->
+    </section>
+    <section class="lsec"><h2>Lecture</h2>
+    <!-- LECTURE VIDEO: replace the div below with
+     <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO-ID" allowfullscreen></iframe></div> -->
+    <div class="video-slot"><span>🎬</span><div><b>Lecture video</b><br>Coming soon. The recorded lecture for this lesson will appear here.</div></div></section>
+    <section class="lsec" id="exercises"><h2>Exercises</h2>
+    <ol class="exlist"><li><div class="q">List the four steps of a PLC scan in the correct order and say which ones form the I/O scan.</div><details><summary>Show solution</summary><div class="sol">1 Read inputs, 2 execute program, 3 housekeeping (diagnostics and communication), 4 update outputs. Steps 1 and 4 form the I/O scan.</div></details></li><li><div class="q">During the program scan, a switch wired to <code>I:1/4</code> opens. The input image still shows 1. What value does the program use for the rest of this scan, and when will it see 0?</div><details><summary>Show solution</summary><div class="sol">It uses 1, the value captured at the last input read, for the whole scan. It sees 0 only after the next "read inputs" step, at the start of the next scan.</div></details></li><li><div class="q">A PLC has a scan time of 20 ms, an input filter delay of 8 ms and an output (transistor) delay of 1 ms. Estimate the worst-case response time.</div><details><summary>Show solution</summary><div class="sol">$t \approx 8 + 2 \times 20 + 1 = 49$ ms. (Best case, if the input changes just before it is read: about $8 + 20 + 1 = 29$ ms.)</div></details></li><li><div class="q">Parts pass a photo sensor and block it for 6 ms each. The PLC scan time is 15 ms. Can the PLC count every part with a normal input? What would you do?</div><details><summary>Show solution</summary><div class="sol">No. The 6 ms pulse is shorter than the 15 ms scan, so many pulses fall between input reads and are missed. Use a high-speed counter module or fast interrupt input, or (if possible) shorten the scan well below 6 ms including filter delay.</div></details></li><li><div class="q">Why does the program use image tables instead of reading the input terminals each time an instruction needs them?</div><details><summary>Show solution</summary><div class="sol">So every rung in a scan works with the same, consistent snapshot of the inputs, and the outputs all change together at the end of the scan. It is also faster: the I/O modules are accessed once per scan instead of once per instruction.</div></details></li><li><div class="q">In the scan stepper above, close the level and lid switches but press Step only once. Is the motor running? How many more steps are needed, and why?</div><details><summary>Show solution</summary><div class="sol">No. One step only performs "read inputs", so the input image shows 1s but the rung has not been solved. One more step solves the rung (output image = 1), another does housekeeping, and the fourth step "update outputs" starts the motor: three more steps.</div></details></li></ol>
+    </section>
+    <nav class="prevnext"><a class="pn prev" href="02-parts-and-operation.html"><small>← Lesson 2</small>Parts of a PLC and how it controls a process</a><a class="pn next" href="04-cpu-power-memory.html"><small>Lesson 4 →</small>The CPU, operating modes, power supply and memory</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a></div></footer>
+<script src="../../assets/js/site.js"></script>
+<script src="../../assets/js/plc-module1.js"></script>
+</body>
+</html>
