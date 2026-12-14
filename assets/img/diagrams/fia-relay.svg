@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" width="720" height="290" role="img" aria-label="An electromechanical relay: current in the coil pulls the armature, which moves the contacts; normally open closes and normally closed opens.">
+<title>An electromechanical relay: current in the coil pulls the armature, which moves the contacts; normally open closes and normally closed opens.</title>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#db2777"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea7a1f"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="720" height="290" fill="#ffffff"/>
+<g font-family="Inter, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M110 80 q 30 9 0 18" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M110 98 q 30 9 0 18" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M110 116 q 30 9 0 18" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M110 134 q 30 9 0 18" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M110 152 q 30 9 0 18" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<path d="M110 170 q 30 9 0 18" fill="none" stroke="#ea7a1f" stroke-width="2.5"/>
+<rect x="80.0" y="74.0" width="20.0" height="120.0" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+<path d="M110.0 80.0 L40.0 80.0" fill="none" stroke="#ea7a1f" stroke-width="2"/>
+<path d="M110.0 188.0 L40.0 188.0" fill="none" stroke="#ea7a1f" stroke-width="2"/>
+<text x="40.0" y="70.0" font-size="13" text-anchor="start" fill="#ea7a1f" font-weight="600">Coil (input)</text>
+<text x="110.0" y="220.0" font-size="12" text-anchor="middle" fill="#64748b">Electromagnet</text>
+<circle cx="200.0" cy="210.0" r="5" fill="#0f172a"/>
+<path d="M200.0 210.0 L330.0 130.0" fill="none" stroke="#0f172a" stroke-width="4"/>
+<text x="240.0" y="235.0" font-size="12" text-anchor="start" fill="#64748b">Armature (spring returns it)</text>
+<path d="M170.0 130.0 L196.0 150.0" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#am)" stroke-dasharray="6 4"/>
+<text x="150.0" y="120.0" font-size="12" text-anchor="middle" fill="#64748b">pull</text>
+<circle cx="330.0" cy="130.0" r="6" fill="#0f172a"/>
+<path d="M330.0 130.0 L470.0 130.0" fill="none" stroke="#0f172a" stroke-width="2"/>
+<path d="M390.0 92.0 L470.0 92.0" fill="none" stroke="#0077b6" stroke-width="2"/>
+<circle cx="390.0" cy="92.0" r="5" fill="#0077b6"/>
+<path d="M390.0 168.0 L470.0 168.0" fill="none" stroke="#dc2626" stroke-width="2"/>
+<circle cx="345.0" cy="158.0" r="5" fill="#dc2626"/>
+<path d="M345.0 158.0 L390.0 168.0" fill="none" stroke="#dc2626" stroke-width="2"/>
+<text x="480.0" y="96.0" font-size="12.5" text-anchor="start" fill="#0077b6">NO contact: closes when energized</text>
+<text x="480.0" y="134.0" font-size="13" text-anchor="start" fill="#0f172a">Common</text>
+<text x="480.0" y="172.0" font-size="12.5" text-anchor="start" fill="#dc2626">NC contact: opens when energized</text>
+<path d="M506.0 222.0 L506.0 250.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<path d="M534.0 222.0 L534.0 250.0" fill="none" stroke="#0077b6" stroke-width="2.5"/>
+<text x="560.0" y="241.0" font-size="13" text-anchor="start" fill="#0077b6" font-weight="600">NO</text>
+<path d="M616.0 222.0 L616.0 250.0" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M644.0 222.0 L644.0 250.0" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M610.0 252.0 L650.0 220.0" fill="none" stroke="#dc2626" stroke-width="2"/>
+<text x="670.0" y="241.0" font-size="13" text-anchor="start" fill="#dc2626" font-weight="600">NC</text>
+<text x="360.0" y="278.0" font-size="12" text-anchor="middle" fill="#64748b" font-style="italic">A small coil current switches a separate, possibly much larger, contact circuit</text>
+</g>
+</svg>

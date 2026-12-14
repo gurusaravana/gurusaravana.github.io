@@ -639,3 +639,24 @@ The self-paced Linear Control Systems course lives in `mooc/linear-control-syste
 - Keep a unit's id unchanged once learners have started, because scores are saved under the id.
 - To add another self-paced course: copy the folder, change `id`, `code`, `title` and the units in its `course.js`, and add a card in `mooc/index.html` and in teaching.html.
 - The answers are visible in the page source (any static site has this limit), so these quizzes are for self-checking, not for marked exams.
+
+## 32. Fundamentals of Industrial Automation (EEE3102) lessons
+
+Module 1 (PLC hardware) has six lessons in `courses/fundamentals-of-industrial-automation/`:
+01 What is a PLC, 02 Parts and operation, 03 Scan cycle, 04 CPU, power supply and memory,
+05 Racks, addressing and discrete I/O, 06 Analog and special I/O.
+
+- **Edit a lesson:** open its `.html` file and change the text between `NOTES START` and `NOTES END`.
+  Exercises are the `<li>` items inside `<ol class="exlist">`.
+- **Course page:** the lesson list and figure gallery sit between `LESSONS START` and `LESSONS END`
+  in `courses/fundamentals-of-industrial-automation.html`. A second card, "Next modules", is ready for Module 2.
+- **Add Module 2 lessons:** copy a lesson file, rename it (e.g. `07-ladder-basics.html`), change the title,
+  notes and exercises, then add a `<li>` line to the course page list and to the "All lessons" side list of every lesson.
+- **Diagrams:** the 35 figures are `assets/img/diagrams/fia-*.svg`. They are drawn by
+  `tools/eee3102_diagrams.py` (run `python3 tools/eee3102_diagrams.py` from the repository root to redraw them).
+  You can also edit an SVG file directly as text.
+- **Interactive widgets:** `assets/js/plc-module1.js` adds two widgets. Put either line in a lesson and load the script
+  at the bottom of the page (`<script src="../../assets/js/plc-module1.js"></script>`):
+  - `<div class="sim plcw" data-widget="scan"></div>` step through a PLC scan (mixer example, Lesson 3)
+  - `<div class="sim plcw" data-widget="adc"></div>` ADC resolution and scaling calculator (Lesson 6)
+- Corrections to the slides are shown in pink "warn" boxes in Lessons 1 and 4.

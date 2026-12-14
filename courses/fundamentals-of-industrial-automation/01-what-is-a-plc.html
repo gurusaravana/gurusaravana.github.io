@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1: What is a PLC? From relay logic to programmable control · Fundamentals of Industrial Automation</title>
+<meta name="description" content="Definition, functions, place in the automation pyramid, applications, history, relays and relay logic, relay panels versus PLCs.">
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body>
+<!--
+  LESSON 1: What is a PLC? From relay logic to programmable control  (Fundamentals of Industrial Automation, EEE3102, Module 1)
+  Edit the notes between the NOTES START and NOTES END markers below.
+  Equations: write LaTeX between $ ... $ (inline) or $$ ... $$ (on its own line).
+  Figures live in assets/img/diagrams/ (names start with fia-) and are drawn by tools/eee3102_diagrams.py.
+  To add an exercise, copy one list item inside the list of class "exlist".
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links"><a href="../fundamentals-of-industrial-automation.html">Course home</a><a href="../fundamentals-of-industrial-automation.html#lessons">Lessons</a><a href="../fundamentals-of-industrial-automation.html#figures">Figures</a><a href="../../teaching.html">All courses</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="../fundamentals-of-industrial-automation.html">← Fundamentals of Industrial Automation</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Lesson 1 of 6 · Module 1 · PLC basics</div>
+    <h1>What is a PLC? From relay logic to programmable control</h1>
+    <p>Fundamentals of Industrial Automation · EEE3102 · B.Tech open elective</p>
+  </div>
+</div></div>
+<main class="wrap lesson-layout">
+  <aside class="lside"><details open><summary>All lessons</summary><div class="mod"><div class="modname">EEE3102 · Module 1 · Programmable logic controllers</div><ol><li class="on"><a href="01-what-is-a-plc.html"><span class="n">1</span>What is a PLC?</a></li><li><a href="02-parts-and-operation.html"><span class="n">2</span>Parts and operation</a></li><li><a href="03-scan-cycle.html"><span class="n">3</span>Scan cycle</a></li><li><a href="04-cpu-power-memory.html"><span class="n">4</span>CPU, power and memory</a></li><li><a href="05-io-racks-discrete.html"><span class="n">5</span>Racks, addressing, discrete I/O</a></li><li><a href="06-analog-special-io.html"><span class="n">6</span>Analog and special I/O</a></li></ol></div></details></aside>
+  <script>if(innerWidth<900)document.querySelector(".lside details").open=false</script>
+  <div class="lmain">
+    <div class="objectives card"><h3>By the end of this lesson you can</h3><ul><li>Define a programmable logic controller in your own words and quote the NEMA definition</li><li>List the functions of a PLC and place it in the automation pyramid</li><li>Explain how a relay works and how relay logic controls a machine</li><li>Compare hard-wired relay logic with a PLC and state why industry changed</li></ul></div>
+    <nav class="figstrip" aria-label="Figures in this lesson"><a href="#fig-concept"><img src="../../assets/img/diagrams/fia-plc-concept.svg" alt="" loading="lazy"><span>PLC idea</span></a><a href="#fig-pyramid"><img src="../../assets/img/diagrams/fia-pyramid.svg" alt="" loading="lazy"><span>Automation pyramid</span></a><a href="#fig-apps"><img src="../../assets/img/diagrams/fia-applications.svg" alt="" loading="lazy"><span>Applications</span></a><a href="#fig-timeline"><img src="../../assets/img/diagrams/fia-timeline.svg" alt="" loading="lazy"><span>History</span></a><a href="#fig-relay"><img src="../../assets/img/diagrams/fia-relay.svg" alt="" loading="lazy"><span>Relay</span></a><a href="#fig-relay-vs-plc"><img src="../../assets/img/diagrams/fia-relay-vs-plc.svg" alt="" loading="lazy"><span>Relay panel vs PLC</span></a></nav>
+    <section class="lsec"><h2>Notes</h2>
+    <!-- NOTES START -->
+    <article class="notes">
+<p>Walk into any bottling plant, cement mill, water works or car factory and you will find the same grey box in the control cabinet: a <b>programmable logic controller (PLC)</b>. This first lesson answers three questions. What is a PLC? Where did it come from? And why did it replace the cabinets full of relays that came before it?</p>
+
+<h3 id="definition">Definition</h3>
+<p>A PLC is an <b>industrial-grade computer that is programmed to perform control functions</b>. It is often described as a small computer dedicated to automation tasks in an industrial environment. The formal definition from the US National Electrical Manufacturers Association (NEMA, 1978) is worth knowing word for word:</p>
+<blockquote>"A digitally operating electronic apparatus which uses a programmable memory for the internal storage of instructions for implementing specific functions, such as logic, sequencing, timing, counting and arithmetic, to control through digital or analog input/output modules various types of machines or processes."</blockquote>
+<p>Read the definition in three parts: it is <b>digital and electronic</b>; its behaviour is set by a <b>program stored in memory</b>; and it acts on the world through <b>input and output modules</b>.</p>
+<figure class="diagram" id="fig-concept"><img src="../../assets/img/diagrams/fia-plc-concept.svg" alt="Inputs such as push buttons and sensors go to a PLC, which drives outputs such as motor starters and valves" loading="lazy"><figcaption>The PLC idea: field inputs in, a stored program decides, field outputs out.</figcaption></figure>
+<p>Three features make a PLC different from an office computer:</p>
+<ul>
+<li><b>Built for the plant floor.</b> It works in heat, dust, humidity, vibration and electrical noise, often without a fan, across a wide temperature range.</li>
+<li><b>Built for field wiring.</b> Its input and output terminals connect directly to 24 V DC or 230 V AC switches, sensors, lamps, solenoids and motor starters.</li>
+<li><b>Built to run one program forever.</b> It repeats the same control program in a fast, predictable cycle (the <i>scan</i>, Lesson 3) for years.</li>
+</ul>
+
+<h3 id="functions">What a PLC does</h3>
+<p>A modern PLC does far more than switch relays. Its functions are sometimes summarized as <b>PMC: protection, measurement and control</b>:</p>
+<table class="tbl"><tr><th>Function</th><th>Example</th></tr>
+<tr><td>Measurement</td><td>Read a 4-20 mA level transmitter and convert it to metres.</td></tr>
+<tr><td>Control</td><td>Start a pump when the level is low; run a PID loop on temperature.</td></tr>
+<tr><td>Protection</td><td>Trip the motor on overload or when a guard door opens.</td></tr>
+<tr><td>Event logging</td><td>Record when each alarm occurred and when it was acknowledged.</td></tr>
+<tr><td>Communication</td><td>Exchange commands and data with other PLCs, drives and SCADA.</td></tr>
+<tr><td>Human interface</td><td>Show values and accept commands through an HMI touch panel.</td></tr></table>
+
+<h3 id="pyramid">Where the PLC sits</h3>
+<figure class="diagram" id="fig-pyramid"><img src="../../assets/img/diagrams/fia-pyramid.svg" alt="Five-level automation pyramid from field devices up to the enterprise network" loading="lazy"><figcaption>The automation pyramid. PLCs form the control level, between the field and the supervisory systems.</figcaption></figure>
+<p>Plant automation is arranged in levels. At the bottom are thousands of <b>field devices</b>. Small groups of them connect to a PLC directly or through a <b>field bus</b> or <b>sensor bus</b> with remote I/O stations and gateways. PLCs talk to each other and to the <b>supervisory level</b> (operator and engineering stations, SCADA, HMI) over a control network such as Ethernet. At the top, the <b>enterprise network</b> handles planning and business data. A large plant uses a few large PLCs for whole process units and many small PLCs for individual machines.</p>
+
+<h3 id="applications">Applications</h3>
+<figure class="diagram" id="fig-apps"><img src="../../assets/img/diagrams/fia-applications.svg" alt="Bar chart of PLC application areas" loading="lazy"><figcaption>How PLC users report using them. Machine control dominates.</figcaption></figure>
+<p>Surveys of PLC users give machine control (about 87 %), process control (58 %), motion control (40 %), batch control (26 %) and diagnostics (18 %) as the main uses. Typical examples: packaging and bottling lines, conveyors and sorting, lifts and cranes, water pumping stations, boiler and burner management, traffic signals and car-park barriers, and the assembly lines of the automotive industry where the PLC was born.</p>
+
+<h3 id="history">A short history</h3>
+<figure class="diagram" id="fig-timeline"><img src="../../assets/img/diagrams/fia-timeline.svg" alt="Timeline of PLC history from 1960s relay panels to networked controllers" loading="lazy"><figcaption>From relay panels to networked controllers in about fifty years.</figcaption></figure>
+<p>In the early 1960s machines were controlled by <b>electromechanical relays</b>. A car plant could have panels with hundreds of relays, thousands of wires and many metres of terminal strips. These panels had three serious problems:</p>
+<ul>
+<li><b>Inflexible.</b> Every change in the process meant rewiring the panel, and a new car model often meant building a new panel.</li>
+<li><b>Slow to change.</b> Rewiring, re-drawing the prints and re-testing took far longer than expected.</li>
+<li><b>Hard to troubleshoot.</b> Dirty contacts, loose wires, out-of-date prints and informal labels on the terminal blocks made faults hard to find. Maintenance staff summed it up as "five hours to find it and five minutes to fix it".</li>
+</ul>
+<p>In 1968 the Hydra-Matic division of General Motors wrote a specification for a solid-state, reprogrammable replacement for relay panels. The first controllers built to that idea went into service in 1969. Through the 1970s microprocessors added timers, counters and arithmetic; in the 1980s PLCs gained networks and PC programming software; in 1993 the standard <b>IEC 61131-3</b> defined common programming languages (ladder diagram, function block diagram, structured text and others). Today's controllers run Ethernet, web servers and motion control, and are sometimes called programmable automation controllers (PACs).</p>
+
+<h3 id="relays">Relays</h3>
+<figure class="diagram" id="fig-relay"><img src="../../assets/img/diagrams/fia-relay.svg" alt="Relay with a coil, armature and normally open and normally closed contacts" loading="lazy"><figcaption>A relay: a small coil current moves the contacts of a separate circuit.</figcaption></figure>
+<p>A <b>relay</b> is a switch operated by an electromagnet. When current flows in the <b>coil</b>, the magnetic field pulls the <b>armature</b>, which moves the contacts; when the coil is de-energized, a spring returns them.</p>
+<ul>
+<li>A <b>normally open (NO)</b> contact is open when the coil is off and closes when the coil is energized.</li>
+<li>A <b>normally closed (NC)</b> contact is closed when the coil is off and opens when the coil is energized.</li>
+</ul>
+<p>One relay can carry several NO and NC contacts, and a few milliamps in the coil can switch amps in the contact circuit. That is what made relays the building block of early automatic control.</p>
+
+<h3 id="relay-logic">Relay logic</h3>
+<p><b>Relay logic</b> controls machines by wiring relay contacts and coils together. Contacts in <b>series</b> make an AND, contacts in <b>parallel</b> make an OR, and an NC contact makes a NOT. To design a relay logic diagram from a description of the job:</p>
+<ol>
+<li>Define the process to be controlled.</li>
+<li>Draw a sketch of the process, showing every component.</li>
+<li>Write the sequence of operations, step by step, in sentences or a table.</li>
+<li>Draw the relay logic (ladder) diagram from that sequence.</li>
+</ol>
+<p>Relay logic was used for railway routing and signalling, lifts (from the 1930s), electro-hydraulic and electro-pneumatic machines, and even electromechanical computers such as the Harvard Mark II. The <b>ladder diagram</b> you will use to program PLCs is drawn exactly like a relay diagram, which is why electricians took to PLCs so quickly.</p>
+
+<h3 id="comparison">Relay logic versus PLC</h3>
+<figure class="diagram" id="fig-relay-vs-plc"><img src="../../assets/img/diagrams/fia-relay-vs-plc.svg" alt="Relay panel with many wired relays beside a PLC whose logic is a program" loading="lazy"><figcaption>In a relay panel the wiring is the logic. In a PLC the program is the logic.</figcaption></figure>
+<p>The PLC was first sold as a relay replacement, but because it is built like a computer it can also time, count, calculate, compare and process analog signals.</p>
+<table class="tbl"><tr><th></th><th>Relay logic</th><th>PLC</th></tr>
+<tr><td>How logic is made</td><td>Physical wiring between contacts and coils</td><td>Instructions stored in memory</td></tr>
+<tr><td>Execution</td><td>All rungs act <b>in parallel</b>, at the same time</td><td>Rungs are solved <b>one after another</b> in a scan</td></tr>
+<tr><td>Response time</td><td>About one relay operating time, $t_1$</td><td>Up to one or two scan times, $t_1 + t_2 + \dots + t_n$</td></tr>
+<tr><td>Inputs seen by outputs</td><td>Every output responds to the same, live inputs</td><td>Outputs are computed from the input snapshot of that scan</td></tr>
+<tr><td>Changing one section</td><td>Can rewire one section while the rest keeps running (if wired for it)</td><td>Usually the program must be stopped or edited online with care</td></tr>
+<tr><td>Changing the function</td><td>Rewire the panel</td><td>Edit and download the program</td></tr>
+<tr><td>Timers, counters, maths</td><td>Extra hardware for each one</td><td>Hundreds available in software</td></tr>
+<tr><td>Fault finding</td><td>Meter and drawings</td><td>Status LEDs, online monitoring, fault messages</td></tr>
+<tr><td>Size and wiring</td><td>Large cabinets, many wires</td><td>Compact; wiring only to field devices</td></tr></table>
+<p class="warn">The slides describe relay logic as an "analog system". A relay contact is either open or closed, so it is really an on/off device too. The true difference is that relay logic is <b>hard-wired and parallel</b>, while a PLC is <b>programmed and sequential</b>.</p>
+<p>The main <b>drawbacks of relay logic</b> follow from the table: relays must be hard-wired for one specific function, so any change means rewiring; in extreme cases, such as the auto industry, whole panels were scrapped at each model change because rewiring them was not economical. The PLC removed most of that hard-wiring. It also brings higher reliability (no moving parts in the logic), lower cost for anything beyond the simplest job, faster changes, built-in diagnostics, smaller cabinets and the ability to communicate.</p>
+<p class="key">A PLC does not remove the field wiring: push buttons, sensors and motor starters are still wired to it. What it removes is the wiring <i>between</i> them that used to define the logic.</p>
+</article>
+    <!-- NOTES END -->
+    </section>
+    <section class="lsec"><h2>Lecture</h2>
+    <!-- LECTURE VIDEO: replace the div below with
+     <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO-ID" allowfullscreen></iframe></div> -->
+    <div class="video-slot"><span>🎬</span><div><b>Lecture video</b><br>Coming soon. The recorded lecture for this lesson will appear here.</div></div></section>
+    <section class="lsec" id="exercises"><h2>Exercises</h2>
+    <ol class="exlist"><li><div class="q">Name the three parts of the NEMA definition of a PLC that distinguish it from a hard-wired relay panel.</div><details><summary>Show solution</summary><div class="sol">It is a <b>digital electronic</b> device; it uses a <b>programmable memory</b> to store instructions (so behaviour is set by a program, not wiring); and it controls machines through <b>digital or analog input/output modules</b>.</div></details></li><li><div class="q">A machine has 40 relays. The customer wants the conveyor to start 5 s after the press finishes instead of immediately. Describe what has to be done with (a) relay logic and (b) a PLC.</div><details><summary>Show solution</summary><div class="sol">(a) Buy and mount a timer relay, rewire the conveyor rung through its contact, update the drawings and re-test. (b) Insert a timer instruction in the program, download it and test. No wiring changes, because the field devices stay the same.</div></details></li><li><div class="q">Draw the relay logic for a lamp that is ON when switch A <b>and</b> switch B are closed, <b>or</b> when switch C is closed.</div><details><summary>Show solution</summary><div class="sol">Between L1 and L2: A and B in series, with C in parallel across the A-B pair, then the lamp. Series = AND, parallel = OR: Lamp $= (A \cdot B) + C$.</div></details></li><li><div class="q">State the difference between a normally open and a normally closed relay contact. Which one would you use for an emergency-stop button that must stop the motor when pressed?</div><details><summary>Show solution</summary><div class="sol">NO: open when the coil (or button) is not operated, closes when operated. NC: closed when not operated, opens when operated. An emergency stop uses an <b>NC</b> contact in series with the motor circuit, so pressing it (or a broken wire) opens the circuit and stops the motor.</div></details></li><li><div class="q">Why can the response time of a PLC be longer than that of a relay circuit? Give the order of magnitude for each.</div><details><summary>Show solution</summary><div class="sol">Relays act in parallel, so the delay is about one relay operating time (around 10 ms). A PLC reads inputs, solves the program and updates outputs in a scan, so a change may wait up to one full scan before being read and then another before the output is written: typically a few ms up to about 100 ms, depending on program length.</div></details></li><li><div class="q">Place each in the automation pyramid: (a) a SCADA workstation, (b) a proximity sensor, (c) a PLC controlling a filling machine, (d) a remote I/O station on PROFIBUS, (e) an ERP planning system.</div><details><summary>Show solution</summary><div class="sol">(a) Supervisory. (b) Field devices. (c) Control. (d) Field bus level. (e) Enterprise.</div></details></li></ol>
+    </section>
+    <nav class="prevnext"><a class="pn prev" href="../fundamentals-of-industrial-automation.html"><small>← Course home</small>Fundamentals of Industrial Automation</a><a class="pn next" href="02-parts-and-operation.html"><small>Lesson 2 →</small>Parts of a PLC and how it controls a process</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a></div></footer>
+<script src="../../assets/js/site.js"></script>
+
+</body>
+</html>

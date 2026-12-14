@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4: The CPU, operating modes, power supply and memory · Fundamentals of Industrial Automation</title>
+<meta name="description" content="CPU components and architecture, signal chain, diagnostics, RUN/PROG/REM modes, multiprocessing, power supply and hold-up time, memory units and types, programming devices and HMI.">
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body>
+<!--
+  LESSON 4: The CPU, operating modes, power supply and memory  (Fundamentals of Industrial Automation, EEE3102, Module 1)
+  Edit the notes between the NOTES START and NOTES END markers below.
+  Equations: write LaTeX between $ ... $ (inline) or $$ ... $$ (on its own line).
+  Figures live in assets/img/diagrams/ (names start with fia-) and are drawn by tools/eee3102_diagrams.py.
+  To add an exercise, copy one list item inside the list of class "exlist".
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links"><a href="../fundamentals-of-industrial-automation.html">Course home</a><a href="../fundamentals-of-industrial-automation.html#lessons">Lessons</a><a href="../fundamentals-of-industrial-automation.html#figures">Figures</a><a href="../../teaching.html">All courses</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="../fundamentals-of-industrial-automation.html">← Fundamentals of Industrial Automation</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Lesson 4 of 6 · Module 1 · Hardware</div>
+    <h1>The CPU, operating modes, power supply and memory</h1>
+    <p>Fundamentals of Industrial Automation · EEE3102 · B.Tech open elective</p>
+  </div>
+</div></div>
+<main class="wrap lesson-layout">
+  <aside class="lside"><details open><summary>All lessons</summary><div class="mod"><div class="modname">EEE3102 · Module 1 · Programmable logic controllers</div><ol><li><a href="01-what-is-a-plc.html"><span class="n">1</span>What is a PLC?</a></li><li><a href="02-parts-and-operation.html"><span class="n">2</span>Parts and operation</a></li><li><a href="03-scan-cycle.html"><span class="n">3</span>Scan cycle</a></li><li class="on"><a href="04-cpu-power-memory.html"><span class="n">4</span>CPU, power and memory</a></li><li><a href="05-io-racks-discrete.html"><span class="n">5</span>Racks, addressing, discrete I/O</a></li><li><a href="06-analog-special-io.html"><span class="n">6</span>Analog and special I/O</a></li></ol></div></details></aside>
+  <script>if(innerWidth<900)document.querySelector(".lside details").open=false</script>
+  <div class="lmain">
+    <div class="objectives card"><h3>By the end of this lesson you can</h3><ul><li>Describe the parts of the CPU and draw a general PLC hardware architecture</li><li>Explain the RUN, PROG and REM modes of a PLC processor</li><li>State the job of the PLC power supply and define hold-up time</li><li>Compare ROM, RAM, EPROM, EEPROM and flash memory and say what each is used for in a PLC</li></ul></div>
+    <nav class="figstrip" aria-label="Figures in this lesson"><a href="#fig-cpu"><img src="../../assets/img/diagrams/fia-cpu-block.svg" alt="" loading="lazy"><span>CPU block diagram</span></a><a href="#fig-arch"><img src="../../assets/img/diagrams/fia-architecture.svg" alt="" loading="lazy"><span>PLC architecture</span></a><a href="#fig-chain"><img src="../../assets/img/diagrams/fia-signal-chain.svg" alt="" loading="lazy"><span>Signal chain</span></a><a href="#fig-modes"><img src="../../assets/img/diagrams/fia-modes.svg" alt="" loading="lazy"><span>Operating modes</span></a><a href="#fig-holdup"><img src="../../assets/img/diagrams/fia-power-holdup.svg" alt="" loading="lazy"><span>Hold-up time</span></a><a href="#fig-units"><img src="../../assets/img/diagrams/fia-memory-units.svg" alt="" loading="lazy"><span>Bits and words</span></a><a href="#fig-memtypes"><img src="../../assets/img/diagrams/fia-memory-types.svg" alt="" loading="lazy"><span>Memory types</span></a></nav>
+    <section class="lsec"><h2>Notes</h2>
+    <!-- NOTES START -->
+    <article class="notes">
+<p>The CPU module is where the program lives and runs. This lesson opens it up: what is inside, the modes it can be in, how it is powered, and the different kinds of memory that hold the operating system, the user program and the data.</p>
+
+<h3 id="cpu">The central processing unit</h3>
+<p>In a fixed PLC the CPU is built into the single unit; in a modular PLC it is a plug-in module. Manufacturers call it the CPU, the controller or the processor; all three mean the same module. The CPU has three components:</p>
+<ul>
+<li>the <b>processor</b> (one or more microprocessors), which executes the program and makes the decisions needed to operate and communicate with the other modules;</li>
+<li>the <b>memory system</b>, which stores the program and all other retrievable digital information;</li>
+<li>the <b>power supply</b>, which provides the DC power (typically 5 V) for the processor and for the I/O modules plugged into the backplane.</li>
+</ul>
+<figure class="diagram" id="fig-cpu"><img src="../../assets/img/diagrams/fia-cpu-block.svg" alt="CPU module with microprocessor and memory on an internal bus, plus power supply, communication port and I/O" loading="lazy"><figcaption>Block diagram of the CPU module.</figcaption></figure>
+<figure class="diagram" id="fig-arch"><img src="../../assets/img/diagrams/fia-architecture.svg" alt="General PLC architecture with CPU, clock, memory, communication controllers and I/O on a parallel bus" loading="lazy"><figcaption>General PLC hardware architecture: a small computer with industrial I/O.</figcaption></figure>
+<p>Inside, a PLC looks like a small computer: CPU, real-time clock, flash/EPROM and RAM share a parallel bus with serial and Ethernet controllers, a field-bus controller for remote I/O, and the I/O circuits. Digital inputs pass through buffers and filters; digital outputs through power amplifiers or relays; analog inputs through signal conditioning and an analog-to-digital converter (ADC); analog outputs through a digital-to-analog converter (DAC). An extension bus adds more modules.</p>
+<figure class="diagram" id="fig-chain"><img src="../../assets/img/diagrams/fia-signal-chain.svg" alt="Analog and binary signal chains from field signal through filtering and conversion to processing and output" loading="lazy"><figcaption>Every signal is filtered and sampled before the program sees it.</figcaption></figure>
+
+<h4>Diagnostics</h4>
+<p>The processor checks itself continuously during the housekeeping part of the scan. It must detect communication failures and other malfunctions and alert the operator. Typical checks are <b>memory OK, processor OK, battery OK and power supply OK</b>, shown on status LEDs on the front of the CPU and reported to the programming software and HMI. A <b>watchdog timer</b> stops the PLC and switches outputs off if the scan hangs.</p>
+
+<h3 id="modes">Operating modes</h3>
+<figure class="diagram" id="fig-modes"><img src="../../assets/img/diagrams/fia-modes.svg" alt="Key switch with PROG, REM and RUN positions and a description of each mode" loading="lazy"><figcaption>The three modes of a typical processor key switch.</figcaption></figure>
+<p>Many processors have a key switch with three positions:</p>
+<table class="tbl"><tr><th>Mode</th><th>What the processor does</th><th>What the user can do</th></tr>
+<tr><td><b>RUN</b></td><td>Scans and executes the ladder program; energizes outputs</td><td>Cannot edit the program online; cannot change the mode from a programming or operator device</td></tr>
+<tr><td><b>PROG</b></td><td>Does not scan the program; outputs are de-energized</td><td>Enter and edit the program; cannot change the mode from a programming or operator device</td></tr>
+<tr><td><b>REM</b> (remote)</td><td>Remote Run, Remote Program or Remote Test, as selected from the PC/HMI</td><td>Change the mode from a programming/operator device; edit the program online</td></tr></table>
+<p>Removing the key in RUN stops anyone from changing the program or stopping the machine from a laptop. REM is convenient during commissioning, when engineers switch modes from their software.</p>
+
+<h4>More than logic</h4>
+<p>PLC processors do far more than simple logic: timing, counting, latching, comparing, data handling, motion control and complex maths, including PID control. Because they are microprocessor based, they can be networked to perform <b>supervisory control and data acquisition (SCADA)</b>. Larger PLCs use <b>multiprocessing</b>: several microprocessors share the work, for example one for the logic, one for communication and one for I/O handling, so the scan stays short.</p>
+
+<h3 id="power">Power supply</h3>
+<p>The power supply converts 115 V or 230 V AC into the DC voltages needed by the CPU, memory and I/O electronics, and delivers them through the backplane. Some PLCs run from 24 V DC. When you design a rack you must check that the total current drawn by all modules from the backplane does not exceed the supply's rating.</p>
+<figure class="diagram" id="fig-holdup"><img src="../../assets/img/diagrams/fia-power-holdup.svg" alt="Mains voltage drops out while the 5 V DC output stays up for the hold-up time" loading="lazy"><figcaption>The supply rides through a short power dip.</figcaption></figure>
+<p>PLC supplies are designed to ride through momentary losses of power without affecting operation. The <b>hold-up time</b>, the length of time the PLC can tolerate a power loss, typically ranges from <b>10 milliseconds to 3 seconds</b>. For a longer outage the supply signals the processor so it can shut down in an orderly way, and the program and retained data are protected by battery-backed or non-volatile memory.</p>
+
+<h3 id="memory">Memory</h3>
+<p>Memory stores the program and the data. Putting data into a memory location is called <b>writing</b>; getting it out is <b>reading</b>. The user memory holds the user program and addressable locations for data. Sections of memory that hold the status of inputs and outputs are the <b>input and output status (image) tables</b> of Lesson 3; other sections hold timer and counter values, numbers and text.</p>
+<figure class="diagram" id="fig-units"><img src="../../assets/img/diagrams/fia-memory-units.svg" alt="A 16-bit word made of two bytes, with bit numbers 15 down to 0" loading="lazy"><figcaption>Bits, bytes and words.</figcaption></figure>
+<ul>
+<li>A <b>bit</b> is the smallest unit: 0 or 1. One discrete input or output uses one bit.</li>
+<li>A <b>byte</b> is 8 bits; a <b>word</b> is the unit the processor handles at once, usually 16 bits.</li>
+<li>Memory size is given in K, where 1K = 1024 locations. A 4K word memory holds 4 × 1024 = 4096 words, that is 4096 × 16 = 65 536 bits.</li>
+</ul>
+<h4>Volatile and non-volatile</h4>
+<p><b>Volatile</b> memory loses its contents when all power is removed. It is easy to change and fine for most uses if it is backed up by a battery or capacitor. <b>Non-volatile</b> memory keeps its contents when power is lost, accidentally or on purpose. A PLC must not forget its program in a power cut, so its program memory is made non-volatile, one way or another.</p>
+<figure class="diagram" id="fig-memtypes"><img src="../../assets/img/diagrams/fia-memory-types.svg" alt="Tree of PLC memory types: volatile RAM and non-volatile ROM, EPROM, EEPROM and flash" loading="lazy"><figcaption>The memory types used in PLCs.</figcaption></figure>
+<table class="tbl"><tr><th>Type</th><th>Volatile?</th><th>How it is changed</th><th>Used in a PLC for</th></tr>
+<tr><td><b>ROM</b> read-only memory</td><td>No</td><td>Cannot be changed after manufacture</td><td>The operating system (firmware) that defines what the PLC can do</td></tr>
+<tr><td><b>RAM</b> random-access (read/write) memory</td><td>Yes</td><td>Read and written freely and quickly</td><td>The working copy of the user program and data; needs battery back-up</td></tr>
+<tr><td><b>EPROM</b> erasable programmable ROM</td><td>No</td><td>Erased only with ultraviolet light, then reprogrammed with special equipment</td><td>Secure back-up, storage or transfer of a program</td></tr>
+<tr><td><b>EEPROM</b> electrically erasable PROM</td><td>No</td><td>Overwritten electrically, by the programming device</td><td>Permanent program storage, back-up and transfer; no battery needed</td></tr>
+<tr><td><b>Flash</b> EEPROM</td><td>No</td><td>Electrically, very fast, in place in the processor</td><td>Back-up of RAM, firmware updates, memory cards</td></tr></table>
+<p>Flash memory is a fast form of EEPROM. It does not need to be removed from the processor to be reprogrammed, and many processors have flash built in that automatically backs up parts of RAM. If power fails while a PLC with flash memory is running, it can resume without losing its working data when power returns.</p>
+<p class="warn">The slide on flash EEPROM ends in mid-sentence ("If power fails while a PLC with flash memory is running, the PLC ..."). The completed sentence above gives the intended point: flash keeps the program and data, so the PLC can resume after the outage.</p>
+
+<h3 id="devices">Programming devices and the HMI</h3>
+<p>A <b>programming device</b> enters the program into the processor memory, most often as relay ladder logic. Older systems used <b>hand-held programmers</b> with a small keypad and display; today a <b>personal computer</b> with the manufacturer's software is the norm. The software is used for programming and documentation (comments, tag names, cross references) and for online monitoring (watching rungs light up as the machine runs, forcing I/O, editing online). Programs can be saved to the PC, printed, or copied to a <b>memory card</b> to load into another PLC.</p>
+<p>A <b>human-machine interface (HMI)</b> is an operator panel, usually a touch screen, connected to the PLC. It replaces hard-wired push buttons and pilot lamps: it shows the process graphically, displays alarms and trends, and lets the operator change set points and start or stop equipment.</p>
+</article>
+    <!-- NOTES END -->
+    </section>
+    <section class="lsec"><h2>Lecture</h2>
+    <!-- LECTURE VIDEO: replace the div below with
+     <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO-ID" allowfullscreen></iframe></div> -->
+    <div class="video-slot"><span>🎬</span><div><b>Lecture video</b><br>Coming soon. The recorded lecture for this lesson will appear here.</div></div></section>
+    <section class="lsec" id="exercises"><h2>Exercises</h2>
+    <ol class="exlist"><li><div class="q">Name the three components of the CPU and give one job of each.</div><details><summary>Show solution</summary><div class="sol">Processor: executes the program and makes decisions. Memory system: stores the program and data. Power supply: provides the DC (typically 5 V) for the processor and modules.</div></details></li><li><div class="q">An engineer wants to change a timer preset from a laptop while the machine is running. Which key-switch position is needed, and why will RUN not do?</div><details><summary>Show solution</summary><div class="sol"><b>REM</b> (remote run), which allows online editing and mode changes from a programming device. In RUN the key switch blocks online editing and mode changes from the laptop.</div></details></li><li><div class="q">What happens to the outputs when the processor is switched to PROG mode? Why is this important for safety?</div><details><summary>Show solution</summary><div class="sol">The program is not scanned and the outputs are de-energized. Every motor and valve driven by the PLC drops out, so before switching to PROG you must be sure the machine can stop safely at that moment.</div></details></li><li><div class="q">A PLC has a 16K word user memory with 16-bit words. How many bits is that? How many discrete I/O points could a 32-word input image table hold?</div><details><summary>Show solution</summary><div class="sol">$16 \times 1024 = 16\,384$ words; $16\,384 \times 16 = 262\,144$ bits. A 32-word table holds $32 \times 16 = 512$ discrete points.</div></details></li><li><div class="q">Match each memory to its PLC use: ROM, battery-backed RAM, EEPROM, flash. Uses: (i) working program and data, (ii) operating system, (iii) memory card to copy a program to another PLC, (iv) automatic back-up of RAM inside the processor.</div><details><summary>Show solution</summary><div class="sol">ROM: (ii). RAM: (i). EEPROM: (iii) (a flash card is also common). Flash: (iv).</div></details></li><li><div class="q">Mains voltage disappears for 50 ms. The PLC power supply has a hold-up time of 20 ms. What happens? What if the hold-up time were 100 ms?</div><details><summary>Show solution</summary><div class="sol">With 20 ms the outage is longer than the hold-up time, so the DC output falls, the PLC detects the power failure and shuts down in an orderly way; it restarts when power returns (with program kept in non-volatile or battery-backed memory). With 100 ms it rides through without interruption.</div></details></li></ol>
+    </section>
+    <nav class="prevnext"><a class="pn prev" href="03-scan-cycle.html"><small>← Lesson 3</small>The PLC scan cycle</a><a class="pn next" href="05-io-racks-discrete.html"><small>Lesson 5 →</small>The I/O section: racks, addressing and discrete I/O</a></nav>
+  </div>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a></div></footer>
+<script src="../../assets/js/site.js"></script>
+
+</body>
+</html>
