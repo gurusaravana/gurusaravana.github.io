@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="720" height="230" role="img" aria-label="Analog input chain: a physical quantity is sensed by a transducer, a transmitter converts it to a standard 4 to 20 mA signal, and the analog input module digitizes it for the processor.">
+<title>Analog input chain: a physical quantity is sensed by a transducer, a transmitter converts it to a standard 4 to 20 mA signal, and the analog input module digitizes it for the processor.</title>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#db2777"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea7a1f"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="720" height="230" fill="#ffffff"/>
+<g font-family="Inter, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="15.0" y="70.0" width="110.0" height="64.0" rx="6" fill="#fff" stroke="#ea7a1f" stroke-width="2"/>
+<text x="70.0" y="98.4" font-size="13" text-anchor="middle" fill="#ea7a1f">Process</text>
+<text x="70.0" y="114.7" font-size="13" text-anchor="middle" fill="#ea7a1f">temperature</text>
+<rect x="155.0" y="70.0" width="110.0" height="64.0" rx="6" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<text x="210.0" y="98.4" font-size="13" text-anchor="middle" fill="#0077b6">Transducer</text>
+<text x="210.0" y="114.7" font-size="13" text-anchor="middle" fill="#0077b6">(e.g. RTD)</text>
+<rect x="295.0" y="70.0" width="110.0" height="64.0" rx="6" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<text x="350.0" y="106.5" font-size="13" text-anchor="middle" fill="#0077b6">Transmitter</text>
+<rect x="435.0" y="70.0" width="125.0" height="64.0" rx="6" fill="#fff" stroke="#059669" stroke-width="2"/>
+<text x="497.5" y="98.4" font-size="13" text-anchor="middle" fill="#059669">Analog input</text>
+<text x="497.5" y="114.7" font-size="13" text-anchor="middle" fill="#059669">module (ADC)</text>
+<rect x="590.0" y="70.0" width="115.0" height="64.0" rx="6" fill="#fff" stroke="#059669" stroke-width="2"/>
+<text x="647.5" y="106.5" font-size="13" text-anchor="middle" fill="#059669">Processor</text>
+<path d="M125.0 102.0 L155.0 102.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M265.0 102.0 L295.0 102.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M280.0 108.0 L280.0 152.0" fill="none" stroke="#db2777" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="280.0" y="168.0" font-size="12" text-anchor="middle" fill="#db2777" font-weight="600">ohms / mV</text>
+<path d="M405.0 102.0 L435.0 102.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M420.0 108.0 L420.0 152.0" fill="none" stroke="#db2777" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="420.0" y="168.0" font-size="12" text-anchor="middle" fill="#db2777" font-weight="600">4-20 mA</text>
+<path d="M560.0 102.0 L590.0 102.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M575.0 108.0 L575.0 152.0" fill="none" stroke="#db2777" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="575.0" y="168.0" font-size="12" text-anchor="middle" fill="#db2777" font-weight="600">0-4095 counts</text>
+<text x="360.0" y="218.0" font-size="12" text-anchor="middle" fill="#64748b" font-style="italic">Standard ranges: 4-20 mA, 0-20 mA, 0-10 V, ±10 V. With 4-20 mA a broken wire reads 0 mA, so it is easy to detect</text>
+</g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-label="Fixed I/O PLC in one package versus modular PLC with plug-in modules in a rack.">
+<title>Fixed I/O PLC in one package versus modular PLC with plug-in modules in a rack.</title>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#db2777"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea7a1f"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="720" height="280" fill="#ffffff"/>
+<g font-family="Inter, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="170.0" y="28.0" font-size="15" text-anchor="middle" fill="#0077b6" font-weight="600">Fixed (compact, &quot;brick&quot;)</text>
+<rect x="40.0" y="50.0" width="260.0" height="150.0" rx="6" fill="#e0f2fe" stroke="#0077b6" stroke-width="2"/>
+<circle cx="62.0" cy="68.0" r="6" fill="#fff" stroke="#0077b6" stroke-width="1.5"/>
+<circle cx="62.0" cy="182.0" r="6" fill="#fff" stroke="#ea7a1f" stroke-width="1.5"/>
+<circle cx="86.0" cy="68.0" r="6" fill="#fff" stroke="#0077b6" stroke-width="1.5"/>
+<circle cx="86.0" cy="182.0" r="6" fill="#fff" stroke="#ea7a1f" stroke-width="1.5"/>
+<circle cx="110.0" cy="68.0" r="6" fill="#fff" stroke="#0077b6" stroke-width="1.5"/>
+<circle cx="110.0" cy="182.0" r="6" fill="#fff" stroke="#ea7a1f" stroke-width="1.5"/>
+<circle cx="134.0" cy="68.0" r="6" fill="#fff" stroke="#0077b6" stroke-width="1.5"/>
+<circle cx="134.0" cy="182.0" r="6" fill="#fff" stroke="#ea7a1f" stroke-width="1.5"/>
+<circle cx="158.0" cy="68.0" r="6" fill="#fff" stroke="#0077b6" stroke-width="1.5"/>
+<circle cx="158.0" cy="182.0" r="6" fill="#fff" stroke="#ea7a1f" stroke-width="1.5"/>
+<circle cx="182.0" cy="68.0" r="6" fill="#fff" stroke="#0077b6" stroke-width="1.5"/>
+<circle cx="182.0" cy="182.0" r="6" fill="#fff" stroke="#ea7a1f" stroke-width="1.5"/>
+<circle cx="206.0" cy="68.0" r="6" fill="#fff" stroke="#0077b6" stroke-width="1.5"/>
+<circle cx="206.0" cy="182.0" r="6" fill="#fff" stroke="#ea7a1f" stroke-width="1.5"/>
+<circle cx="230.0" cy="68.0" r="6" fill="#fff" stroke="#0077b6" stroke-width="1.5"/>
+<circle cx="230.0" cy="182.0" r="6" fill="#fff" stroke="#ea7a1f" stroke-width="1.5"/>
+<circle cx="254.0" cy="68.0" r="6" fill="#fff" stroke="#0077b6" stroke-width="1.5"/>
+<circle cx="254.0" cy="182.0" r="6" fill="#fff" stroke="#ea7a1f" stroke-width="1.5"/>
+<circle cx="278.0" cy="68.0" r="6" fill="#fff" stroke="#0077b6" stroke-width="1.5"/>
+<circle cx="278.0" cy="182.0" r="6" fill="#fff" stroke="#ea7a1f" stroke-width="1.5"/>
+<text x="170.0" y="92.0" font-size="11" text-anchor="middle" fill="#0077b6">inputs I0 ... I9</text>
+<text x="170.0" y="166.0" font-size="11" text-anchor="middle" fill="#ea7a1f">outputs Q0 ... Q9</text>
+<rect x="110.0" y="108.0" width="120.0" height="40.0" rx="6" fill="#fff" stroke="#059669" stroke-width="2"/>
+<text x="170.0" y="132.2" font-size="12" text-anchor="middle" fill="#059669">PSU + CPU + I/O</text>
+<text x="170.0" y="234.7" font-size="12" text-anchor="middle" fill="#0f172a">One unit, fixed number of I/O points</text>
+<text x="170.0" y="249.7" font-size="12" text-anchor="middle" fill="#0f172a">Cheap, small; a failed point may mean replacing the unit</text>
+<text x="530.0" y="28.0" font-size="15" text-anchor="middle" fill="#059669" font-weight="600">Modular (rack)</text>
+<rect x="380.0" y="50.0" width="310.0" height="150.0" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<rect x="392.0" y="62.0" width="36.0" height="126.0" rx="6" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+<text x="410.0" y="129.2" font-size="12" text-anchor="middle" fill="#dc2626">PS</text>
+<rect x="434.0" y="62.0" width="36.0" height="126.0" rx="6" fill="#fff" stroke="#059669" stroke-width="2"/>
+<text x="452.0" y="129.2" font-size="12" text-anchor="middle" fill="#059669">CPU</text>
+<rect x="476.0" y="62.0" width="36.0" height="126.0" rx="6" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<text x="494.0" y="129.2" font-size="12" text-anchor="middle" fill="#0077b6">DI</text>
+<rect x="518.0" y="62.0" width="36.0" height="126.0" rx="6" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<text x="536.0" y="129.2" font-size="12" text-anchor="middle" fill="#0077b6">DI</text>
+<rect x="560.0" y="62.0" width="36.0" height="126.0" rx="6" fill="#fff" stroke="#ea7a1f" stroke-width="2"/>
+<text x="578.0" y="129.2" font-size="12" text-anchor="middle" fill="#ea7a1f">DO</text>
+<rect x="602.0" y="62.0" width="36.0" height="126.0" rx="6" fill="#fff" stroke="#db2777" stroke-width="2"/>
+<text x="620.0" y="129.2" font-size="12" text-anchor="middle" fill="#db2777">AI</text>
+<rect x="644.0" y="62.0" width="36.0" height="126.0" rx="6" fill="#fff" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="662.0" y="129.2" font-size="12" text-anchor="middle" fill="#64748b"></text>
+<text x="659.0" y="210.0" font-size="11" text-anchor="middle" fill="#64748b">empty slot</text>
+<text x="535.0" y="234.7" font-size="12" text-anchor="middle" fill="#0f172a">Pick the modules you need, add more later</text>
+<text x="535.0" y="249.7" font-size="12" text-anchor="middle" fill="#0f172a">Swap one faulty module without touching the rest</text>
+</g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-label="Signal chain inside a PLC: an analog input is filtered, scaled and converted by an ADC; a binary input is filtered and sampled; results drive a DAC or a transistor/relay output.">
+<title>Signal chain inside a PLC: an analog input is filtered, scaled and converted by an ADC; a binary input is filtered and sampled; results drive a DAC or a transistor/relay output.</title>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#db2777"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea7a1f"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="720" height="280" fill="#ffffff"/>
+<g font-family="Inter, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="10.0" y="67.0" font-size="14" text-anchor="start" fill="#db2777" font-weight="600">Analog</text>
+<text x="50.0" y="99.5" font-size="13" text-anchor="middle" fill="#db2777" font-weight="600">4-20 mA</text>
+<rect x="120.0" y="70.0" width="102.0" height="50.0" rx="6" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<text x="171.0" y="91.4" font-size="13" text-anchor="middle" fill="#0077b6">Filter +</text>
+<text x="171.0" y="107.7" font-size="13" text-anchor="middle" fill="#0077b6">scaling</text>
+<rect x="238.0" y="70.0" width="102.0" height="50.0" rx="6" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<text x="289.0" y="99.5" font-size="13" text-anchor="middle" fill="#0077b6">ADC</text>
+<rect x="356.0" y="70.0" width="102.0" height="50.0" rx="6" fill="#fff" stroke="#059669" stroke-width="2"/>
+<text x="407.0" y="99.5" font-size="13" text-anchor="middle" fill="#059669">Processing</text>
+<rect x="474.0" y="70.0" width="102.0" height="50.0" rx="6" fill="#fff" stroke="#ea7a1f" stroke-width="2"/>
+<text x="525.0" y="99.5" font-size="13" text-anchor="middle" fill="#ea7a1f">DAC</text>
+<path d="M90.0 95.0 L120.0 95.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M222.0 95.0 L238.0 95.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M340.0 95.0 L356.0 95.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M458.0 95.0 L474.0 95.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M576.0 95.0 L596.0 95.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ak)"/>
+<text x="604.0" y="100.0" font-size="13" text-anchor="start" fill="#db2777" font-weight="600">±10 V out</text>
+<text x="10.0" y="187.0" font-size="14" text-anchor="start" fill="#ea7a1f" font-weight="600">Binary</text>
+<text x="50.0" y="219.6" font-size="13" text-anchor="middle" fill="#ea7a1f" font-weight="600">0-24 V</text>
+<rect x="120.0" y="190.0" width="102.0" height="50.0" rx="6" fill="#fff" stroke="#ea7a1f" stroke-width="2"/>
+<text x="171.0" y="219.6" font-size="13" text-anchor="middle" fill="#ea7a1f">Filter</text>
+<rect x="238.0" y="190.0" width="102.0" height="50.0" rx="6" fill="#fff" stroke="#ea7a1f" stroke-width="2"/>
+<text x="289.0" y="219.6" font-size="13" text-anchor="middle" fill="#ea7a1f">Sampling</text>
+<rect x="356.0" y="190.0" width="102.0" height="50.0" rx="6" fill="#fff" stroke="#059669" stroke-width="2"/>
+<text x="407.0" y="219.6" font-size="13" text-anchor="middle" fill="#059669">Processing</text>
+<rect x="474.0" y="190.0" width="102.0" height="50.0" rx="6" fill="#fff" stroke="#ea7a1f" stroke-width="2"/>
+<text x="525.0" y="219.6" font-size="13" text-anchor="middle" fill="#ea7a1f">Amplifier</text>
+<rect x="592.0" y="190.0" width="102.0" height="50.0" rx="6" fill="#fff" stroke="#ea7a1f" stroke-width="2"/>
+<text x="643.0" y="211.4" font-size="13" text-anchor="middle" fill="#ea7a1f">Transistor</text>
+<text x="643.0" y="227.7" font-size="13" text-anchor="middle" fill="#ea7a1f">or relay</text>
+<path d="M90.0 215.0 L120.0 215.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M222.0 215.0 L238.0 215.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M340.0 215.0 L356.0 215.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M458.0 215.0 L474.0 215.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M576.0 215.0 L592.0 215.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ak)"/>
+<path d="M407.0 120.0 L407.0 190.0" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#ag)" marker-start="url(#ag)" stroke-dasharray="6 4"/>
+<text x="360.0" y="268.0" font-size="12" text-anchor="middle" fill="#64748b" font-style="italic">Every value the program uses has been sampled; nothing is seen between samples</text>
+</g>
+</svg>

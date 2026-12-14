@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-label="A PLC reads input devices, runs a stored program and drives output devices.">
+<title>A PLC reads input devices, runs a stored program and drives output devices.</title>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#db2777"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea7a1f"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="720" height="280" fill="#ffffff"/>
+<g font-family="Inter, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="20.0" y="40.0" width="150.0" height="40.0" rx="6" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<text x="95.0" y="64.5" font-size="13" text-anchor="middle" fill="#0077b6">Push buttons</text>
+<path d="M170.0 60.0 L250.0 90.0" fill="none" stroke="#0077b6" stroke-width="2" marker-end="url(#ab)"/>
+<rect x="20.0" y="104.0" width="150.0" height="40.0" rx="6" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<text x="95.0" y="128.6" font-size="13" text-anchor="middle" fill="#0077b6">Limit switches</text>
+<path d="M170.0 124.0 L250.0 140.0" fill="none" stroke="#0077b6" stroke-width="2" marker-end="url(#ab)"/>
+<rect x="20.0" y="168.0" width="150.0" height="40.0" rx="6" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<text x="95.0" y="192.6" font-size="13" text-anchor="middle" fill="#0077b6">Sensors</text>
+<path d="M170.0 188.0 L250.0 190.0" fill="none" stroke="#0077b6" stroke-width="2" marker-end="url(#ab)"/>
+<rect x="250.0" y="50.0" width="220.0" height="180.0" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="360.0" y="78.0" font-size="18" text-anchor="middle" fill="#059669" font-weight="600">PLC</text>
+<rect x="272.0" y="94.0" width="80.0" height="52.0" rx="6" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<text x="312.0" y="116.7" font-size="12" text-anchor="middle" fill="#0077b6">Input</text>
+<text x="312.0" y="131.7" font-size="12" text-anchor="middle" fill="#0077b6">module</text>
+<rect x="368.0" y="94.0" width="80.0" height="52.0" rx="6" fill="#fff" stroke="#ea7a1f" stroke-width="2"/>
+<text x="408.0" y="116.7" font-size="12" text-anchor="middle" fill="#ea7a1f">Output</text>
+<text x="408.0" y="131.7" font-size="12" text-anchor="middle" fill="#ea7a1f">module</text>
+<rect x="272.0" y="160.0" width="176.0" height="52.0" rx="6" fill="#fff" stroke="#059669" stroke-width="2"/>
+<text x="360.0" y="182.4" font-size="13" text-anchor="middle" fill="#059669">CPU + memory</text>
+<text x="360.0" y="198.7" font-size="13" text-anchor="middle" fill="#059669">(user program)</text>
+<path d="M312.0 146.0 L312.0 160.0" fill="none" stroke="#0077b6" stroke-width="2" marker-end="url(#ab)"/>
+<path d="M408.0 160.0 L408.0 146.0" fill="none" stroke="#ea7a1f" stroke-width="2" marker-end="url(#ao)"/>
+<rect x="550.0" y="40.0" width="150.0" height="40.0" rx="6" fill="#fff" stroke="#ea7a1f" stroke-width="2"/>
+<text x="625.0" y="64.5" font-size="13" text-anchor="middle" fill="#ea7a1f">Motor starters</text>
+<path d="M470.0 90.0 L550.0 60.0" fill="none" stroke="#ea7a1f" stroke-width="2" marker-end="url(#ao)"/>
+<rect x="550.0" y="104.0" width="150.0" height="40.0" rx="6" fill="#fff" stroke="#ea7a1f" stroke-width="2"/>
+<text x="625.0" y="128.6" font-size="13" text-anchor="middle" fill="#ea7a1f">Solenoid valves</text>
+<path d="M470.0 140.0 L550.0 124.0" fill="none" stroke="#ea7a1f" stroke-width="2" marker-end="url(#ao)"/>
+<rect x="550.0" y="168.0" width="150.0" height="40.0" rx="6" fill="#fff" stroke="#ea7a1f" stroke-width="2"/>
+<text x="625.0" y="192.6" font-size="13" text-anchor="middle" fill="#ea7a1f">Pilot lamps</text>
+<path d="M470.0 190.0 L550.0 188.0" fill="none" stroke="#ea7a1f" stroke-width="2" marker-end="url(#ao)"/>
+<text x="95.0" y="26.0" font-size="13" text-anchor="middle" fill="#0077b6" font-weight="600">Inputs (field devices)</text>
+<text x="625.0" y="26.0" font-size="13" text-anchor="middle" fill="#ea7a1f" font-weight="600">Outputs (actuators)</text>
+<text x="360.0" y="268.0" font-size="12" text-anchor="middle" fill="#64748b" font-style="italic">Change the program, not the wiring, to change what the machine does</text>
+</g>
+</svg>

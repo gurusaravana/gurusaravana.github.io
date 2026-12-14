@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-label="Block diagram of the CPU module: the processor and memory share a bus with the I/O interface and communication ports; the power supply feeds all of them.">
+<title>Block diagram of the CPU module: the processor and memory share a bus with the I/O interface and communication ports; the power supply feeds all of them.</title>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#db2777"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0077b6"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea7a1f"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="720" height="300" fill="#ffffff"/>
+<g font-family="Inter, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<rect x="170.0" y="40.0" width="380.0" height="200.0" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="360.0" y="62.0" font-size="15" text-anchor="middle" fill="#059669" font-weight="600">CPU module</text>
+<rect x="190.0" y="80.0" width="140.0" height="60.0" rx="6" fill="#fff" stroke="#059669" stroke-width="2"/>
+<text x="260.0" y="106.4" font-size="13" text-anchor="middle" fill="#059669">Microprocessor</text>
+<text x="260.0" y="122.7" font-size="13" text-anchor="middle" fill="#059669">(ALU, registers)</text>
+<rect x="390.0" y="80.0" width="140.0" height="60.0" rx="6" fill="#fff" stroke="#0077b6" stroke-width="2"/>
+<text x="460.0" y="106.4" font-size="13" text-anchor="middle" fill="#0077b6">Memory</text>
+<text x="460.0" y="122.7" font-size="13" text-anchor="middle" fill="#0077b6">ROM · RAM · flash</text>
+<path d="M190.0 175.0 L530.0 175.0" fill="none" stroke="#0f172a" stroke-width="4"/>
+<text x="360.0" y="195.0" font-size="11" text-anchor="middle" fill="#64748b">internal bus: address, data, control</text>
+<path d="M260.0 140.0 L260.0 175.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ak)" marker-start="url(#ak)"/>
+<path d="M460.0 140.0 L460.0 175.0" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#ak)" marker-start="url(#ak)"/>
+<rect x="190.0" y="205.0" width="150.0" height="26.0" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="265.0" y="221.8" font-size="11" text-anchor="middle" fill="#64748b">Diagnostics / LEDs</text>
+<rect x="380.0" y="205.0" width="150.0" height="26.0" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/>
+<text x="455.0" y="221.8" font-size="11" text-anchor="middle" fill="#64748b">Real-time clock</text>
+<rect x="20.0" y="150.0" width="120.0" height="50.0" rx="6" fill="#fff" stroke="#db2777" stroke-width="2"/>
+<text x="80.0" y="172.0" font-size="11" text-anchor="middle" fill="#db2777">Comms port</text>
+<text x="80.0" y="185.7" font-size="11" text-anchor="middle" fill="#db2777">PC / HMI / network</text>
+<path d="M140.0 175.0 L190.0 175.0" fill="none" stroke="#db2777" stroke-width="2" marker-end="url(#ap)" marker-start="url(#ap)"/>
+<rect x="590.0" y="120.0" width="110.0" height="110.0" rx="6" fill="#fff" stroke="#ea7a1f" stroke-width="2"/>
+<text x="645.0" y="171.4" font-size="13" text-anchor="middle" fill="#ea7a1f">I/O modules</text>
+<text x="645.0" y="187.7" font-size="13" text-anchor="middle" fill="#ea7a1f">via backplane</text>
+<path d="M530.0 175.0 L590.0 175.0" fill="none" stroke="#ea7a1f" stroke-width="2" marker-end="url(#ao)" marker-start="url(#ao)"/>
+<rect x="20.0" y="40.0" width="120.0" height="50.0" rx="6" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+<text x="80.0" y="61.7" font-size="12" text-anchor="middle" fill="#dc2626">Power supply</text>
+<text x="80.0" y="76.7" font-size="12" text-anchor="middle" fill="#dc2626">5 V DC</text>
+<path d="M140.0 65.0 L170.0 65.0" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#ar)"/>
+<text x="360.0" y="275.0" font-size="12" text-anchor="middle" fill="#64748b" font-style="italic">Many PLCs put the processor, memory and power supply in one module or one housing</text>
+</g>
+</svg>
