@@ -1,5 +1,7 @@
 /* Self-paced (MOOC-style) courses: unit menu, auto-graded quizzes, learner score and certificate.
-   Everything is stored in the learner's own browser (localStorage). No account, no server.
+   Progress is always stored in the learner's own browser (localStorage). If the teacher has filled in
+   assets/js/mooc-config.js, assets/js/mooc-cloud.js adds sign-in and also saves it to the cloud (Supabase),
+   using the small window.MOOC_API bridge at the end of this file.
    Each course folder (for example mooc/linear-control-systems/) has a course.js file that lists
    its modules and units in window.MOOC_COURSE. This file reads that list.
    How to write quiz questions: see HOW-TO-ADD-TEACHING-CONTENT.md, section 31. */
@@ -11,7 +13,9 @@
 
   /* ---------- storage ---------- */
   function load() { try { var d = JSON.parse(localStorage.getItem(KEY)); if (d && d.units) return d; } catch (e) {} return { units: {}, name: '' }; }
-  function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
+  function store(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
+  /* save = keep in this browser, then tell the cloud script (if signed in) */
+  function save(d, opt) { store(d); if (window.MOOC_SYNC) try { window.MOOC_SYNC(d, opt || {}); } catch (e) {} }
   var D = load();
   function rec(id) { return D.units[id] || null; }
   function today() { return new Date().toISOString().slice(0, 10); }
@@ -30,7 +34,9 @@
 
   /* ---------- unit menu (left side) ---------- */
   var side = document.getElementById('mc-side');
-  if (side) {
+  function drawSide() {
+    if (!side) return;
+    var wasOpen = side.querySelector('details') ? side.querySelector('details').open : innerWidth >= 900;
     var h = '<details open><summary>Course units</summary>';
     C.modules.forEach(function (m) {
       h += '<div class="mod"><div class="modname">Module ' + m.n + ' · ' + esc(m.title) + '</div><ol>';
@@ -40,8 +46,9 @@
     h += '<div class="mod"><div class="modname">Finish</div><ol><li' + (C.final.file === here ? ' class="on"' : '') + '><a href="' + C.final.file + '">' + icon(rec('final')) + '<span class="n">★</span>' + esc(C.final.title) + '</a></li>' +
       '<li><a href="index.html#progress"><i class="st st-n">★</i><span class="n"></span>My progress and certificate</a></li></ol></div></details>';
     side.innerHTML = h;
-    if (innerWidth < 900) side.querySelector('details').open = false;
+    side.querySelector('details').open = wasOpen;
   }
+  drawSide();
 
   /* ---------- previous / next ---------- */
   var pn = document.getElementById('mc-pn');
@@ -149,7 +156,7 @@
       var pct = Math.round(100 * right / active.length), passed = pct >= PASS, nextA = document.querySelector('#mc-pn .next');
       var r = rec(id) || { best: 0, tries: 0, passed: false, first: today() };
       r.tries++; r.last = pct; r.best = Math.max(r.best, pct); r.passed = r.passed || passed; r.at = today(); if (passed && !r.passedOn) r.passedOn = today();
-      D.units[id] = r; save(D);
+      r.ts = Date.now(); D.units[id] = r; save(D, { unit: id });
       res.hidden = false; res.className = 'qres ' + (passed ? 'pass' : 'fail');
       res.innerHTML = '<b>' + right + ' / ' + active.length + ' · ' + pct + '%</b> ' + (passed ? (id === 'final' ? 'You passed the final assessment.' : 'Unit passed. Well done.') : 'The pass mark is ' + PASS + '%. Read the hints, look back at the notes and try again.') +
         '<small>Best score ' + r.best + '% · attempt ' + r.tries + (pick ? ' · a new set of questions is drawn each attempt' : '') + '</small>' +
@@ -231,7 +238,7 @@
   drawHome();
 
   var nm = document.getElementById('mc-name');
-  if (nm) { nm.value = D.name || ''; nm.addEventListener('input', function () { D.name = nm.value.slice(0, 80); save(D); drawHome(); }); }
+  if (nm) { nm.value = D.name || ''; nm.addEventListener('input', function () { D.name = nm.value.slice(0, 80); D.nameTs = Date.now(); save(D, { name: true }); drawHome(); }); }
 
   /* download / restore / reset progress */
   var dl = document.getElementById('mc-export');
@@ -255,6 +262,20 @@
   var rs = document.getElementById('mc-reset');
   if (rs) rs.onclick = function () {
     if (!rs.dataset.armed) { rs.dataset.armed = '1'; rs.textContent = 'Press again to erase all progress'; setTimeout(function () { delete rs.dataset.armed; rs.textContent = 'Reset my progress'; }, 4000); return; }
-    D = { units: {}, name: '' }; save(D); if (nm) nm.value = ''; drawHome(); delete rs.dataset.armed; rs.textContent = 'Reset my progress'; msg.textContent = 'Progress erased on this device.';
+    D = { units: {}, name: '', owner: D.owner }; save(D, { reset: true }); if (nm) nm.value = ''; drawSide(); drawHome(); delete rs.dataset.armed; rs.textContent = 'Reset my progress';
+    msg.textContent = window.MOOC_USER ? 'Progress erased on this device and in your account.' : 'Progress erased on this device.';
   };
+
+  /* ---------- bridge for the cloud script (assets/js/mooc-cloud.js) ---------- */
+  window.MOOC_API = {
+    course: C, units: units, pass: PASS, key: KEY,
+    data: function () { return D; },
+    stats: stats,
+    /* replace the progress shown on the page (after merging with the cloud copy) and redraw everything */
+    replace: function (d) {
+      D = d && d.units ? d : { units: {}, name: '' }; store(D);
+      drawSide(); showStatus(); drawHome(); if (nm && document.activeElement !== nm) nm.value = D.name || '';
+    }
+  };
+  document.dispatchEvent(new Event('mooc:ready'));
 })();
