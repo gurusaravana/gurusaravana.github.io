@@ -178,3 +178,11 @@ html.mc-cloud [data-cloud="off"],html:not(.mc-cloud) [data-cloud="on"]{display:n
 .tv-grid div.p{border-left-color:#16a34a}
 .tv-grid div.t{border-left-color:#d97706}
 .tv-grid small{display:block;color:var(--muted)}
+
+/* one-attempt quizzes */
+.qonce{margin:14px 0 10px;padding:10px 14px;border-radius:10px;border:1px dashed var(--line);font-size:14px;color:var(--muted)}
+.qbar .btn.warn,[data-skin="glass"] .qbar .btn.warn{background:#b45309}
+.qres small a{font-weight:500}
+html.mc-signedin .mc-guestonly{display:none!important}
+.qbar[hidden],.qonce[hidden]{display:none}
+.qres .qem{font-weight:600;color:var(--ink)}

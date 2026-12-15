@@ -43,7 +43,7 @@
     drawChip(); drawCard();
     sb.auth.onAuthStateChange(function (ev, session) {
       var u = session ? session.user : null, changed = (u && u.id) !== (user && user.id);
-      user = u; window.MOOC_USER = u;
+      user = u; window.MOOC_USER = u; root.classList.toggle('mc-signedin', !!u);
       if (ev === 'PASSWORD_RECOVERY') { openDialog('newpass'); }
       /* Run the database work outside the auth callback (Supabase recommends this). */
       setTimeout(function () {
@@ -58,6 +58,8 @@
   /* ---------- merging two copies of the progress (this browser + the account) ---------- */
   function mergeUnit(a, b) {
     if (!a) return b; if (!b) return a;
+    /* one-submission quizzes: the earliest submission is the one that counts */
+    if (a.sub || b.sub) { if (a.sub && b.sub) return a.sub <= b.sub ? a : b; return a.sub ? a : b; }
     var newer = (a.ts || 0) >= (b.ts || 0) ? a : b, older = newer === a ? b : a, r = {}, k;
     for (k in older) r[k] = older[k]; for (k in newer) r[k] = newer[k];
     r.best = Math.max(a.best || 0, b.best || 0);

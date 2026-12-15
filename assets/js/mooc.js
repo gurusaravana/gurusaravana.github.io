@@ -27,10 +27,11 @@
     units.forEach(function (u) { var r = rec(u.id); if (r) { tried++; sum += r.best; if (r.passed) passed++; } });
     var unitAvg = sum / units.length, fin = rec('final'), finBest = fin ? fin.best : 0;
     var score = Math.round(unitAvg * 0.7 + finBest * 0.3);
+    /* certificate: every unit quiz and the final submitted, and a course score at or above the pass mark */
     return { passed: passed, tried: tried, total: units.length, unitAvg: Math.round(unitAvg), final: fin, score: score,
-      done: passed === units.length && fin && fin.passed };
+      allIn: tried === units.length && !!fin, done: tried === units.length && !!fin && score >= PASS };
   }
-  function icon(r) { return !r ? '<i class="st st-0" title="Not started"></i>' : r.passed ? '<i class="st st-2" title="Passed"></i>' : '<i class="st st-1" title="Tried, not passed yet"></i>'; }
+  function icon(r) { return !r ? '<i class="st st-0" title="Not started"></i>' : r.passed ? '<i class="st st-2" title="Passed"></i>' : '<i class="st st-1" title="Submitted, below the pass mark"></i>'; }
 
   /* ---------- unit menu (left side) ---------- */
   var side = document.getElementById('mc-side');
@@ -65,13 +66,16 @@
   function showStatus() {
     var box = document.getElementById('mc-status'); if (!box) return;
     var id = box.dataset.unit, r = rec(id), s = stats();
-    box.innerHTML = '<span>' + icon(r) + (r ? (r.passed ? ' Passed · best score ' + r.best + '%' : ' Best score so far ' + r.best + '% (pass mark ' + PASS + '%)') : ' Not started') + '</span>' +
-      '<span class="mc-bar" title="Units passed"><b style="width:' + Math.round(100 * s.passed / s.total) + '%"></b></span><span>' + s.passed + ' of ' + s.total + ' units passed</span>' +
+    box.innerHTML = '<span>' + icon(r) + (r ? ' Quiz submitted · score ' + r.best + '%' + (r.passed ? ' · passed' : ' · below the pass mark') : ' Quiz not submitted yet') + '</span>' +
+      '<span class="mc-bar" title="Unit quizzes submitted"><b style="width:' + Math.round(100 * s.tried / s.total) + '%"></b></span><span>' + s.tried + ' of ' + s.total + ' quizzes submitted</span>' +
       '<a href="#quiz">Go to the quiz ↓</a>';
   }
   showStatus();
 
-  /* ---------- quizzes ---------- */
+  /* ---------- quizzes: ONE submission per quiz ----------
+     The learner answers, presses "Submit quiz" (and confirms). The answers and the score are saved and
+     locked; there is no retry. Correct answers and worked answers stay hidden until every unit quiz of
+     that module has been submitted; for the final assessment they show right after submitting. */
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function num(s) {
     s = String(s).trim().replace(/\s+/g, '').replace(/,/g, '.').replace(/−/g, '-').replace(/%$/, '');
@@ -79,12 +83,18 @@
     var f = s.match(/^(-?[\d.]+(?:e-?\d+)?)\/(-?[\d.]+(?:e-?\d+)?)$/i); if (f) return parseFloat(f[1]) / parseFloat(f[2]);
     return /^-?[\d.]+(e-?\d+)?$/i.test(s) ? parseFloat(s) : NaN;
   }
+  function moduleOf(id) { for (var i = 0; i < units.length; i++) if (units[i].id === id) return units[i].module; return null; }
+  function todo(id) { var m = moduleOf(id); return m ? m.units.filter(function (u) { return !rec(u.id); }) : []; }
+  function revealed(id) { return id === 'final' ? !!rec('final') : !!moduleOf(id) && todo(id).length === 0; }
+  function niceDate(d) { return d ? new Date(d + 'T12:00:00').toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' }) : ''; }
 
+  var quizzes = [];
   document.querySelectorAll('form.quiz').forEach(function (form, fi) {
-    var id = form.dataset.unit, pick = +form.dataset.pick || 0, tries = 0;
+    var id = form.dataset.unit, pick = +form.dataset.pick || 0, isFinal = id === 'final';
     var qs = [].slice.call(form.querySelectorAll('.qq'));
     qs.forEach(function (q, qi) {
       var type = q.dataset.type || 'one', name = 'q' + fi + '_' + qi;
+      q.dataset.k = qi;
       var head = el('div', 'qhead', '<span class="qn"></span><span class="qmark" aria-live="polite"></span>');
       q.insertBefore(head, q.firstChild);
       if (type === 'tf') { var ol0 = el('ol'); ol0.innerHTML = '<li>True</li><li>False</li>'; q.insertBefore(ol0, q.querySelector('.why')); q.dataset.fixed = '1'; q.dataset.answer = q.dataset.answer === 'true' ? '1' : '2'; }
@@ -102,75 +112,115 @@
         if (type === 'many') q.querySelector('.qt').insertAdjacentHTML('beforeend', ' <em class="qhint">Select all that apply.</em>');
       }
       var why = q.querySelector('.why'); if (why) why.hidden = true;
-      var hint = el('div', 'qfb'); hint.hidden = true; q.appendChild(hint);
+      var fb = el('div', 'qfb'); fb.hidden = true; q.appendChild(fb);
     });
-    var bar = el('div', 'qbar', '<button type="submit" class="btn">Check my answers</button><button type="button" class="btn ghost qagain" hidden>Try again</button><button type="button" class="btn ghost qshow" hidden>Show worked answers</button>');
+    var note = el('p', 'qonce', '<b>One attempt only.</b> When you press "Submit quiz" your answers are saved and cannot be changed. ' +
+      (isFinal ? 'The correct answers are shown right after you submit.' : 'The correct answers and explanations are shown once you have submitted every quiz in this module.'));
+    var bar = el('div', 'qbar', '<button type="submit" class="btn">Submit quiz</button>');
     var res = el('div', 'qres'); res.hidden = true; res.setAttribute('aria-live', 'polite');
-    form.appendChild(res); form.appendChild(bar);
+    var btn = bar.querySelector('button');
+    form.appendChild(res); form.appendChild(note); form.appendChild(bar);
 
     var active = [];
-    function setup() {
+    function answerOf(q) {
+      if ((q.dataset.type || 'one') === 'num') return q.querySelector('input').value.trim();
+      return [].filter.call(q.querySelectorAll('input'), function (i) { return i.checked; }).map(function (i) { return i.value; });
+    }
+    function isRight(q, a) {
+      if ((q.dataset.type || 'one') === 'num') {
+        var v = num(a || ''), want = parseFloat(q.dataset.answer), t = q.dataset.tol || '2%';
+        var tol = /%$/.test(t) ? Math.abs(want) * parseFloat(t) / 100 : parseFloat(t);
+        return !isNaN(v) && Math.abs(v - want) <= tol + 1e-9;
+      }
+      return q.dataset.answer.split(',').map(function (x) { return x.trim(); }).sort().join(',') === (a || []).slice().sort().join(',');
+    }
+    function blankQ(q) { var a = answerOf(q); return typeof a === 'string' ? !a : !a.length; }
+    function clearMarks(q) {
+      q.classList.remove('ok', 'bad'); q.querySelector('.qmark').textContent = ''; q.querySelector('.qfb').hidden = true;
+      var w = q.querySelector('.why'); if (w) w.hidden = true;
+      [].forEach.call(q.querySelectorAll('ol.qopts li'), function (li) { li.classList.remove('right', 'wrong'); });
+    }
+    function number() { active.forEach(function (q, k) { q.querySelector('.qn').textContent = 'Question ' + (k + 1) + ' of ' + active.length; }); }
+    function show(list) { qs.forEach(function (q) { q.hidden = list.indexOf(q) < 0; }); if (pick) list.forEach(function (q) { form.insertBefore(q, res); }); }
+
+    /* a fresh, open quiz */
+    function open() {
+      form.dataset.state = 'open'; disarm();
       active = pick ? shuffle(qs.slice()).slice(0, pick) : qs.slice();
-      qs.forEach(function (q) { q.hidden = active.indexOf(q) < 0; q.classList.remove('ok', 'bad'); q.querySelector('.qmark').textContent = ''; q.querySelector('.qfb').hidden = true; var w = q.querySelector('.why'); if (w) w.hidden = true; });
-      if (pick) active.forEach(function (q) { form.insertBefore(q, res); });
-      active.forEach(function (q, k) {
-        q.querySelector('.qn').textContent = 'Question ' + (k + 1) + ' of ' + active.length;
+      show(active); number();
+      active.forEach(function (q) {
+        clearMarks(q);
         q.querySelectorAll('input').forEach(function (inp) { inp.checked = false; inp.disabled = false; if (inp.type === 'text') inp.value = ''; });
         var ol = q.querySelector('ol.qopts'); if (ol && !q.dataset.fixed) shuffle([].slice.call(ol.children)).forEach(function (li) { ol.appendChild(li); });
-        if (ol) [].forEach.call(ol.children, function (li) { li.classList.remove('right', 'wrong'); });
       });
-      bar.querySelector('[type=submit]').hidden = false; bar.querySelector('.qagain').hidden = true; bar.querySelector('.qshow').hidden = true; res.hidden = true;
+      res.hidden = true; note.hidden = false; bar.hidden = false;
     }
-    function grade(q) {
-      var type = q.dataset.type || 'one';
-      if (type === 'num') {
-        var v = num(q.querySelector('input').value), a = parseFloat(q.dataset.answer), t = q.dataset.tol || '2%';
-        var tol = /%$/.test(t) ? Math.abs(a) * parseFloat(t) / 100 : parseFloat(t);
-        return !isNaN(v) && Math.abs(v - a) <= tol + 1e-9;
-      }
-      var want = q.dataset.answer.split(',').map(function (x) { return x.trim(); }).sort().join(',');
-      var got = [].filter.call(q.querySelectorAll('input'), function (i) { return i.checked; }).map(function (i) { return i.value; }).sort().join(',');
-      return want === got;
-    }
-    function reveal() {
+    /* a submitted quiz: the learner's saved answers, locked; marks and answers only once revealed */
+    function locked(r) {
+      form.dataset.state = 'locked';
+      if (r.picked) active = r.picked.map(function (k) { return qs[k]; }).filter(Boolean);
+      else active = pick ? [] : qs.slice();
+      show(active); number();
+      var rv = revealed(id), ans = r.ans || null;
       active.forEach(function (q) {
+        clearMarks(q);
+        var k = q.dataset.k, a = ans ? ans[k] : null, type = q.dataset.type || 'one';
+        q.querySelectorAll('input').forEach(function (inp) {
+          inp.disabled = true;
+          if (inp.type === 'text') inp.value = a || ''; else inp.checked = !!(a && a.indexOf(inp.value) > -1);
+        });
+        if (!rv) { q.querySelector('.qmark').textContent = ans ? 'Answer saved' : ''; return; }
+        if (ans) { var ok = isRight(q, a); q.classList.add(ok ? 'ok' : 'bad'); q.querySelector('.qmark').textContent = ok ? '✓ Correct' : '✗ Not correct'; }
         var w = q.querySelector('.why'); if (w) w.hidden = false;
-        if ((q.dataset.type || 'one') === 'num') { q.querySelector('.qfb').hidden = false; q.querySelector('.qfb').innerHTML = 'Answer: <b>' + esc(q.dataset.show || q.dataset.answer) + (q.dataset.unitLabel ? ' ' + esc(q.dataset.unitLabel) : '') + '</b>'; }
-        else { var want = q.dataset.answer.split(','); [].forEach.call(q.querySelectorAll('ol.qopts li'), function (li) { if (want.indexOf(li.dataset.i) > -1) li.classList.add('right'); }); }
+        if (type === 'num') { var f = q.querySelector('.qfb'); f.hidden = false; f.innerHTML = 'Correct answer: <b>' + esc(q.dataset.show || q.dataset.answer) + (q.dataset.unitLabel ? ' ' + esc(q.dataset.unitLabel) : '') + '</b>'; }
+        else {
+          var want = q.dataset.answer.split(',');
+          [].forEach.call(q.querySelectorAll('ol.qopts li'), function (li) {
+            if (want.indexOf(li.dataset.i) > -1) li.classList.add('right');
+            else if (li.querySelector('input').checked) li.classList.add('wrong');
+          });
+        }
       });
-      bar.querySelector('.qshow').hidden = true;
+      var left = todo(id), m = moduleOf(id), nextA = document.querySelector('#mc-pn .next');
+      res.hidden = false; res.className = 'qres ' + (r.passed ? 'pass' : 'fail');
+      res.innerHTML = '<b>Submitted' + (r.at ? ' on ' + niceDate(r.at) : '') + ' · ' + (r.total ? r.right + ' / ' + r.total + ' · ' : '') + r.best + '%</b> ' +
+        (r.passed ? (isFinal ? 'You passed the final assessment.' : 'Unit passed. Well done.') : 'Below the pass mark of ' + PASS + '%.') +
+        '<small>' + (rv ? 'The correct answers and explanations are shown below each question.' + (!ans && active.length ? ' (Your own answers from before were not saved.)' : '')
+          : (ans ? 'Your answers are saved. ' : '') + 'The correct answers will be shown when you have submitted all ' + m.units.length + ' quizzes in Module ' + m.n + '. Still to do: ' +
+            left.map(function (u) { return '<a href="' + u.file + '">Unit ' + u.id + '</a>'; }).join(', ') + '.') + '</small>' +
+        (!isFinal && nextA ? '<a class="btn" href="' + nextA.getAttribute('href') + '">Next →</a>' : '') +
+        (isFinal ? '<a class="btn" href="index.html#cert">See my certificate →</a>' : '');
+      note.hidden = true; bar.hidden = true;
     }
+    function refresh() { var r = rec(id); if (r) locked(r); else if (form.dataset.state !== 'open') open(); }
+
+    function disarm() { if (form.dataset.state === 'open') note.hidden = false; delete form.dataset.armed; btn.textContent = 'Submit quiz'; btn.classList.remove('warn'); if (res.classList.contains('warn')) res.hidden = true; }
+    form.addEventListener('change', function () { if (form.dataset.armed) disarm(); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var blank = active.filter(function (q) { var i = q.querySelectorAll('input'); return ![].some.call(i, function (x) { return x.type === 'text' ? x.value.trim() : x.checked; }); });
-      if (blank.length && !form.dataset.warned) { form.dataset.warned = '1'; res.hidden = false; res.className = 'qres warn'; res.innerHTML = blank.length + (blank.length > 1 ? ' questions are' : ' question is') + ' not answered yet. Press "Check my answers" again to submit anyway.'; blank[0].scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-      delete form.dataset.warned; tries++;
-      var right = 0;
-      active.forEach(function (q) {
-        var ok = grade(q); if (ok) right++;
-        q.classList.add(ok ? 'ok' : 'bad'); q.querySelector('.qmark').textContent = ok ? '✓ Correct' : '✗ Not quite';
-        q.querySelectorAll('input').forEach(function (i) { i.disabled = true; });
-        [].forEach.call(q.querySelectorAll('ol.qopts li'), function (li) { if (li.querySelector('input').checked && !ok) li.classList.add('wrong'); });
-        var fb = q.querySelector('.qfb'); if (!ok && q.dataset.hint) { fb.hidden = false; fb.innerHTML = 'Hint: ' + q.dataset.hint; }
-      });
-      var pct = Math.round(100 * right / active.length), passed = pct >= PASS, nextA = document.querySelector('#mc-pn .next');
-      var r = rec(id) || { best: 0, tries: 0, passed: false, first: today() };
-      r.tries++; r.last = pct; r.best = Math.max(r.best, pct); r.passed = r.passed || passed; r.at = today(); if (passed && !r.passedOn) r.passedOn = today();
-      r.ts = Date.now(); D.units[id] = r; save(D, { unit: id });
-      res.hidden = false; res.className = 'qres ' + (passed ? 'pass' : 'fail');
-      res.innerHTML = '<b>' + right + ' / ' + active.length + ' · ' + pct + '%</b> ' + (passed ? (id === 'final' ? 'You passed the final assessment.' : 'Unit passed. Well done.') : 'The pass mark is ' + PASS + '%. Read the hints, look back at the notes and try again.') +
-        '<small>Best score ' + r.best + '% · attempt ' + r.tries + (pick ? ' · a new set of questions is drawn each attempt' : '') + '</small>' +
-        (passed && id !== 'final' && nextA ? '<a class="btn" href="' + nextA.getAttribute('href') + '">Next →</a>' : '') +
-        (passed && id === 'final' ? '<a class="btn" href="index.html#cert">See my certificate →</a>' : '');
-      bar.querySelector('[type=submit]').hidden = true; bar.querySelector('.qagain').hidden = false;
-      bar.querySelector('.qshow').hidden = !(passed || tries >= 2);
-      if (passed && pick === 0) reveal();
-      showStatus(); if (side) { var cur = side.querySelector('li.on .st'); if (cur) cur.outerHTML = icon(r); }
+      if (form.dataset.state !== 'open' || rec(id)) return refresh();
+      if (!form.dataset.armed) {
+        var blank = active.filter(blankQ);
+        form.dataset.armed = '1'; btn.textContent = 'Yes, submit my answers'; btn.classList.add('warn');
+        res.hidden = false; res.className = 'qres warn';
+        res.innerHTML = '<span>' + (blank.length ? '<span class="qem">' + blank.length + (blank.length > 1 ? ' questions are' : ' question is') + ' not answered yet.</span> ' : '') +
+          'You can submit only once, and your answers cannot be changed afterwards. Press <span class="qem">Yes, submit my answers</span> to submit, or change an answer first.</span>';
+        note.hidden = true;
+        (blank[0] || res).scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return;
+      }
+      var right = 0, ans = {};
+      active.forEach(function (q) { var a = answerOf(q); ans[q.dataset.k] = a; if (isRight(q, a)) right++; });
+      var pct = Math.round(100 * right / active.length), passed = pct >= PASS, now = Date.now();
+      var r = { best: pct, last: pct, tries: 1, passed: passed, right: right, total: active.length, first: today(), at: today(), ts: now, sub: now, ans: ans };
+      if (passed) r.passedOn = today();
+      if (pick) r.picked = active.map(function (q) { return +q.dataset.k; });
+      D.units[id] = r; save(D, { unit: id });
+      locked(r); showStatus(); drawSide();
       res.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     });
-    bar.querySelector('.qagain').addEventListener('click', function () { setup(); form.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
-    bar.querySelector('.qshow').addEventListener('click', reveal);
-    setup();
+    quizzes.push({ refresh: refresh });
+    refresh();
   });
 
   /* ---------- course home: dashboard, unit list, certificate ---------- */
@@ -178,17 +228,17 @@
   function drawHome() {
     var s = stats();
     if (dash) {
-      var next = units.filter(function (u) { var r = rec(u.id); return !r || !r.passed; })[0];
-      var ring = 2 * Math.PI * 52, frac = s.passed / s.total;
+      var next = units.filter(function (u) { return !rec(u.id); })[0];
+      var ring = 2 * Math.PI * 52, frac = (s.tried + (s.final ? 1 : 0)) / (s.total + 1);
       dash.innerHTML =
         '<div class="mc-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg"' + (frac ? '' : ' style="display:none"') + ' stroke-dasharray="' + (ring * frac).toFixed(1) + ' ' + ring.toFixed(1) + '"/></svg><div><b>' + Math.round(frac * 100) + '%</b><small>complete</small></div></div>' +
-        '<div class="mc-kpis"><div><b>' + s.score + '</b><small>course score / 100</small></div><div><b>' + s.passed + '<span>/' + s.total + '</span></b><small>units passed</small></div><div><b>' + s.unitAvg + '%</b><small>average unit quiz</small></div><div><b>' + (s.final ? s.final.best + '%' : '–') + '</b><small>final assessment</small></div></div>' +
-        '<div class="mc-next">' + (s.tried === 0 ? '<a class="btn" href="' + units[0].file + '">Start Unit 1.1 →</a>' : next ? '<a class="btn" href="' + next.file + '">Continue with Unit ' + next.id + ' →</a>' : s.done ? '<a class="btn" href="#cert">View my certificate →</a>' : '<a class="btn" href="' + C.final.file + '">Take the final assessment →</a>') +
-        '<p class="note">Course score = 70% from your best unit quiz scores (units not yet tried count as 0) + 30% from the final assessment.</p></div>';
+        '<div class="mc-kpis"><div><b>' + s.score + '</b><small>course score / 100</small></div><div><b>' + s.passed + '<span>/' + s.total + '</span></b><small>units passed</small></div><div><b>' + s.unitAvg + '%</b><small>average unit score</small></div><div><b>' + (s.final ? s.final.best + '%' : '–') + '</b><small>final assessment</small></div></div>' +
+        '<div class="mc-next">' + (s.tried === 0 ? '<a class="btn" href="' + units[0].file + '">Start Unit 1.1 →</a>' : next ? '<a class="btn" href="' + next.file + '">Continue with Unit ' + next.id + ' →</a>' : s.done ? '<a class="btn" href="#cert">View my certificate →</a>' : !s.final ? '<a class="btn" href="' + C.final.file + '">Take the final assessment →</a>' : '<a class="btn ghost" href="#mc-table">See my results →</a>') +
+        '<p class="note">Each quiz can be submitted once. Course score = 70% from your unit quiz scores (quizzes not yet submitted count as 0) + 30% from the final assessment.</p></div>';
       var badges = '';
       C.modules.forEach(function (m) {
-        var all = m.units.every(function (u) { var r = rec(u.id); return r && r.passed; }), some = m.units.filter(function (u) { var r = rec(u.id); return r && r.passed; }).length;
-        badges += '<div class="mc-badge' + (all ? ' on' : '') + '" title="' + (all ? 'Badge earned' : some + ' of ' + m.units.length + ' units passed') + '"><span>' + (all ? '★' : m.n) + '</span><small>' + esc(m.title) + '</small></div>';
+        var some = m.units.filter(function (u) { return !!rec(u.id); }).length, all = some === m.units.length;
+        badges += '<div class="mc-badge' + (all ? ' on' : '') + '" title="' + (all ? 'Module completed: answers revealed' : some + ' of ' + m.units.length + ' quizzes submitted') + '"><span>' + (all ? '★' : m.n) + '</span><small>' + esc(m.title) + '</small></div>';
       });
       var b = document.getElementById('mc-badges'); if (b) b.innerHTML = badges;
     }
@@ -209,22 +259,23 @@
     }
     var tbl = document.getElementById('mc-table');
     if (tbl) {
-      var t = '<table class="tbl mc-tbl"><thead><tr><th>Unit</th><th>Best</th><th>Last</th><th>Attempts</th><th>Status</th></tr></thead><tbody>';
+      var t = '<table class="tbl mc-tbl"><thead><tr><th>Unit</th><th>Score</th><th>Submitted on</th><th>Result</th><th>Answers</th></tr></thead><tbody>';
       units.concat([{ id: 'final', title: C.final.title, file: C.final.file }]).forEach(function (u) {
         var r = rec(u.id);
-        t += '<tr><td><a href="' + u.file + '">' + (u.id === 'final' ? '★' : u.id) + ' ' + esc(u.title) + '</a></td><td>' + (r ? r.best + '%' : '–') + '</td><td>' + (r ? r.last + '%' : '–') + '</td><td>' + (r ? r.tries : 0) + '</td><td>' + (r ? (r.passed ? '✓ Passed' : 'Not yet') : 'Not started') + '</td></tr>';
+        t += '<tr><td><a href="' + u.file + '">' + (u.id === 'final' ? '★' : u.id) + ' ' + esc(u.title) + '</a></td><td>' + (r ? r.best + '%' : '–') + '</td><td>' + (r ? niceDate(r.at) : '–') + '</td><td>' + (r ? (r.passed ? '✓ Passed' : 'Below pass mark') : 'Not submitted') + '</td><td>' + (r ? (revealed(u.id) ? '<a href="' + u.file + '#quiz">Shown</a>' : 'After module') : '–') + '</td></tr>';
       });
       tbl.innerHTML = t + '</tbody></table>';
     }
     var cert = document.getElementById('mc-cert');
     if (cert) {
       if (!s.done) {
-        var left = []; if (s.passed < s.total) left.push('pass ' + (s.total - s.passed) + ' more unit quiz' + (s.total - s.passed > 1 ? 'zes' : ''));
-        if (!s.final || !s.final.passed) left.push('pass the final assessment');
-        cert.innerHTML = '<div class="mc-locked"><span>🔒</span><div><b>Certificate locked</b><br>To unlock it, ' + left.join(' and ') + ' (pass mark ' + PASS + '%).</div></div>';
+        var left = []; if (s.tried < s.total) left.push('submit ' + (s.total - s.tried) + ' more unit quiz' + (s.total - s.tried > 1 ? 'zes' : ''));
+        if (!s.final) left.push('submit the final assessment');
+        cert.innerHTML = '<div class="mc-locked"><span>🔒</span><div><b>Certificate locked</b><br>' + (s.allIn ? 'Your course score is ' + s.score + ', below the pass mark of ' + PASS + ', so a certificate cannot be issued.' :
+          'To unlock it, ' + left.join(' and ') + '. You need a course score of at least ' + PASS + '.') + '</div></div>';
       } else {
         var name = D.name ? esc(D.name) : '<span class="mc-noname">Type your name above</span>';
-        var on = (s.final && s.final.passedOn) || today();
+        var on = (s.final && (s.final.passedOn || s.final.at)) || today();
         var code = (C.id + '-' + hash((D.name || '') + '|' + s.score + '|' + on)).toUpperCase();
         cert.innerHTML = '<div class="mc-certcard" id="mc-print">' + (C.logo ? '<div class="mc-clogo"><img src="' + esc(C.logo) + '" alt="' + esc(C.logoAlt || '') + '"></div>' : '') + '<div class="mc-ctop">Certificate of completion · Self-paced course</div><p>This certifies that</p><h3>' + name + '</h3><p>has completed all ' + s.total + ' units and the final assessment of</p><h4>' + esc(C.title) + (C.code ? ' (' + esc(C.code) + ')' : '') + '</h4>' +
           '<div class="mc-crow"><div><b>' + s.score + '/100</b><small>course score</small></div><div><b>' + s.final.best + '%</b><small>final assessment</small></div><div><b>' + on + '</b><small>completed on</small></div></div>' +
@@ -275,6 +326,7 @@
     replace: function (d) {
       D = d && d.units ? d : { units: {}, name: '' }; store(D);
       drawSide(); showStatus(); drawHome(); if (nm && document.activeElement !== nm) nm.value = D.name || '';
+      quizzes.forEach(function (q) { q.refresh(); });
     }
   };
   document.dispatchEvent(new Event('mooc:ready'));
