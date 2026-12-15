@@ -2,7 +2,7 @@
    To add a unit: copy one unit page in this folder, give it a new file name and id, and add one line here.
    Unit ids must stay the same once learners have started, because scores are saved under the id. */
 window.MOOC_COURSE = {
-  id: 'lcs', code: 'EACT 533', title: 'Linear Control Systems', pass: 70,
+  id: 'lcs', title: 'Linear Control Systems', pass: 70,
   modules: [
     { n: 1, title: "Control systems and models", blurb: "Open and closed loops, classes of systems, transfer functions, block diagrams and Mason's rule.", units: [
       { id: '1.1', file: '1-1-open-and-closed-loop.html', title: "Open loop and closed loop", mins: 10 },

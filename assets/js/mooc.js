@@ -226,7 +226,7 @@
         var name = D.name ? esc(D.name) : '<span class="mc-noname">Type your name above</span>';
         var on = (s.final && s.final.passedOn) || today();
         var code = (C.id + '-' + hash((D.name || '') + '|' + s.score + '|' + on)).toUpperCase();
-        cert.innerHTML = '<div class="mc-certcard" id="mc-print"><div class="mc-ctop">Certificate of completion · Self-paced course</div><p>This certifies that</p><h3>' + name + '</h3><p>has completed all ' + s.total + ' units and the final assessment of</p><h4>' + esc(C.title) + ' (' + esc(C.code) + ')</h4>' +
+        cert.innerHTML = '<div class="mc-certcard" id="mc-print"><div class="mc-ctop">Certificate of completion · Self-paced course</div><p>This certifies that</p><h3>' + name + '</h3><p>has completed all ' + s.total + ' units and the final assessment of</p><h4>' + esc(C.title) + (C.code ? ' (' + esc(C.code) + ')' : '') + '</h4>' +
           '<div class="mc-crow"><div><b>' + s.score + '/100</b><small>course score</small></div><div><b>' + s.final.best + '%</b><small>final assessment</small></div><div><b>' + on + '</b><small>completed on</small></div></div>' +
           '<p class="mc-sig">Dr. Saravanakumar Gurusamy · course author</p><p class="mc-fine">Record ' + code + '. This is a self-learning record created in the learner\'s browser from their own quiz results. It is not academic credit from any university.</p></div>' +
           '<div class="qbar"><button type="button" class="btn" id="mc-printbtn">Print or save as PDF</button></div>';
