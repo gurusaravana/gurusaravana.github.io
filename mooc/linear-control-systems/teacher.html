@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-skin="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Teacher view · Linear Control Systems · Self-paced course</title>
+<link rel="icon" href="../../assets/img/favicon1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/mooc.css">
+</head>
+<body>
+<!--
+  TEACHER VIEW (Linear Control Systems self-paced course)
+  Shows every signed-in learner's scores. Only accounts listed in the mooc_teachers table can see them;
+  the database refuses everyone else (row-level security in supabase/setup.sql).
+  Filled in by assets/js/mooc-teacher.js. Guide: HOW-TO-ADD-TEACHING-CONTENT.md, section 33.
+  This page is not linked from the menus on purpose. Bookmark it.
+-->
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../index.html">Saravanakumar G</a>
+  <nav class="links" aria-label="Course"><a href="index.html">Course home</a><a href="teacher.html" aria-current="page">Teacher view</a></nav>
+  <button id="theme" title="Switch light / dark" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+<div class="band course-band"><div class="wrap">
+  <div class="crumb"><a href="index.html">← Linear Control Systems · self-paced course</a></div>
+  <div class="course-head">
+    <div class="eyebrow">Teacher view · learners who signed in</div>
+    <h1>Class scores</h1>
+    <p>Every learner who signed in, with their course score, units passed and final assessment. Click a learner to see each unit. Learners who never signed in keep their scores only in their own browser and are not listed.</p>
+  </div>
+</div></div>
+<main class="wrap">
+  <section id="tv"><div id="tv-box"><p class="note">Loading… (this needs JavaScript)</p></div></section>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="index.html">Course home</a></div></footer>
+<script src="../../assets/js/site.js"></script>
+<script src="course.js"></script>
+<script src="../../assets/js/mooc-config.js"></script>
+<script src="../../assets/js/mooc-cloud.js"></script>
+<script src="../../assets/js/mooc-teacher.js"></script>
+</body>
+</html>

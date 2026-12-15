@@ -1,0 +1,1 @@
+@supabase/supabase-js 2.120.0 (dist/umd/supabase.js from npm), MIT licence. Used by assets/js/mooc-cloud.js.
