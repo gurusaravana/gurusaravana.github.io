@@ -35,7 +35,7 @@
           var u = (x.data && x.data.units) || {}, sum = 0, tries = 0;
           units.forEach(function (n) { if (u[n.id]) { sum += u[n.id].best || 0; } });
           all.forEach(function (n) { if (u[n.id]) tries += u[n.id].tries || 0; });
-          x.u = u; x.avg = Math.round(sum / units.length); x.tries = tries; x.name = x.name || (x.email || '').split('@')[0];
+          x.mods = C.modules.filter(function (m) { return m.units.every(function (n) { return !!u[n.id]; }); }).length; x.u = u; x.avg = Math.round(sum / units.length); x.tries = tries; x.name = x.name || (x.email || '').split('@')[0];
           return x;
         });
         draw();
@@ -62,13 +62,13 @@
 
     h += '<div class="mc-data tv-tools"><input type="text" id="tv-q" placeholder="Search name or email" value="' + esc(query) + '" aria-label="Search learners"><button type="button" class="btn ghost" id="tv-csv">Download CSV</button><button type="button" class="btn ghost" id="tv-re">Refresh</button><button type="button" class="btn ghost" id="tv-out">Sign out</button></div>';
 
-    var cols = [['name', 'Learner'], ['email', 'Email'], ['units_passed', 'Units passed'], ['avg', 'Avg unit'], ['final_best', 'Final'], ['score', 'Course score'], ['updated_at', 'Last active'], ['completed', 'Status']];
+    var cols = [['name', 'Learner'], ['email', 'Email'], ['units_passed', 'Units passed'], ['avg', 'Avg unit'], ['final_best', 'Final'], ['score', 'Course score'], ['updated_at', 'Last active'], ['mods', 'Modules done']];
     var list = rows.filter(function (r) { return !query || ((r.name || '') + ' ' + (r.email || '')).toLowerCase().indexOf(query.toLowerCase()) > -1; })
       .sort(function (a, b) { var x = a[sortKey], y = b[sortKey]; if (x == null) x = -1; if (y == null) y = -1; return (x > y ? 1 : x < y ? -1 : 0) * sortDir; });
     h += '<div class="mc-tblwrap"><table class="tbl mc-tbl tv-tbl"><thead><tr>' + cols.map(function (c) { return '<th><button type="button" data-k="' + c[0] + '">' + c[1] + (sortKey === c[0] ? (sortDir > 0 ? ' ▲' : ' ▼') : '') + '</button></th>'; }).join('') + '</tr></thead><tbody>';
     if (!list.length) h += '<tr><td colspan="' + cols.length + '" class="note">' + (n ? 'No learner matches the search.' : 'No learner has signed in yet. Scores appear here as soon as a signed-in learner takes a quiz.') + '</td></tr>';
     list.forEach(function (r) {
-      h += '<tr class="tv-row' + (openId === r.user_id ? ' on' : '') + '" data-id="' + r.user_id + '" tabindex="0"><td><b>' + esc(r.name) + '</b></td><td>' + esc(r.email) + '</td><td>' + (r.units_passed || 0) + ' / ' + units.length + '</td><td>' + r.avg + '%</td><td>' + (r.final_best == null ? '–' : r.final_best + '%') + '</td><td><b>' + (r.score || 0) + '</b></td><td>' + day(r.updated_at) + '</td><td>' + (r.completed ? '✓ Completed' : 'In progress') + '</td></tr>';
+      h += '<tr class="tv-row' + (openId === r.user_id ? ' on' : '') + '" data-id="' + r.user_id + '" tabindex="0"><td><b>' + esc(r.name) + '</b></td><td>' + esc(r.email) + '</td><td>' + (r.units_passed || 0) + ' / ' + units.length + '</td><td>' + r.avg + '%</td><td>' + (r.final_best == null ? '–' : r.final_best + '%') + '</td><td><b>' + (r.score || 0) + '</b></td><td>' + day(r.updated_at) + '</td><td>' + r.mods + ' / ' + C.modules.length + (r.completed ? ' ✓' : '') + '</td></tr>';
       if (openId === r.user_id) {
         h += '<tr class="tv-detail"><td colspan="' + cols.length + '"><div class="tv-grid">' + all.map(function (un) {
           var x = r.u[un.id];
@@ -92,10 +92,10 @@
   }
 
   function csv() {
-    var head = ['name', 'email', 'course_score', 'units_passed', 'avg_unit', 'final_best', 'completed', 'last_active', 'signed_up'].concat(all.map(function (u) { return 'best_' + u.id; }));
+    var head = ['name', 'email', 'course_score', 'units_passed', 'avg_unit', 'final_best', 'modules_completed', 'completed', 'last_active', 'signed_up'].concat(all.map(function (u) { return 'best_' + u.id; }));
     var lines = [head.join(',')];
     rows.forEach(function (r) {
-      var v = [r.name, r.email, r.score, r.units_passed, r.avg, r.final_best, r.completed ? 'yes' : 'no', (r.updated_at || '').slice(0, 10), (r.created_at || '').slice(0, 10)]
+      var v = [r.name, r.email, r.score, r.units_passed, r.avg, r.final_best, r.mods, r.completed ? 'yes' : 'no', (r.updated_at || '').slice(0, 10), (r.created_at || '').slice(0, 10)]
         .concat(all.map(function (u) { return r.u[u.id] ? r.u[u.id].best : ''; }));
       lines.push(v.map(function (x) { x = x == null ? '' : String(x); if (/^[=+\-@]/.test(x)) x = "'" + x; return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }).join(','));
     });

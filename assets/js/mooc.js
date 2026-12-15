@@ -233,7 +233,7 @@
       dash.innerHTML =
         '<div class="mc-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg"' + (frac ? '' : ' style="display:none"') + ' stroke-dasharray="' + (ring * frac).toFixed(1) + ' ' + ring.toFixed(1) + '"/></svg><div><b>' + Math.round(frac * 100) + '%</b><small>complete</small></div></div>' +
         '<div class="mc-kpis"><div><b>' + s.score + '</b><small>course score / 100</small></div><div><b>' + s.passed + '<span>/' + s.total + '</span></b><small>units passed</small></div><div><b>' + s.unitAvg + '%</b><small>average unit score</small></div><div><b>' + (s.final ? s.final.best + '%' : '–') + '</b><small>final assessment</small></div></div>' +
-        '<div class="mc-next">' + (s.tried === 0 ? '<a class="btn" href="' + units[0].file + '">Start Unit 1.1 →</a>' : next ? '<a class="btn" href="' + next.file + '">Continue with Unit ' + next.id + ' →</a>' : s.done ? '<a class="btn" href="#cert">View my certificate →</a>' : !s.final ? '<a class="btn" href="' + C.final.file + '">Take the final assessment →</a>' : '<a class="btn ghost" href="#mc-table">See my results →</a>') +
+        '<div class="mc-next">' + (s.tried === 0 ? '<a class="btn" href="' + units[0].file + '">Start Unit 1.1 →</a>' : next ? '<a class="btn" href="' + next.file + '">Continue with Unit ' + next.id + ' →</a>' : s.allIn ? '<a class="btn" href="#cert">View my certificate →</a>' : !s.final ? '<a class="btn" href="' + C.final.file + '">Take the final assessment →</a>' : '<a class="btn ghost" href="#mc-table">See my results →</a>') +
         '<p class="note">Each quiz can be submitted once. Course score = 70% from your unit quiz scores (quizzes not yet submitted count as 0) + 30% from the final assessment.</p></div>';
       var badges = '';
       C.modules.forEach(function (m) {
@@ -268,19 +268,37 @@
     }
     var cert = document.getElementById('mc-cert');
     if (cert) {
-      if (!s.done) {
-        var left = []; if (s.tried < s.total) left.push('submit ' + (s.total - s.tried) + ' more unit quiz' + (s.total - s.tried > 1 ? 'zes' : ''));
-        if (!s.final) left.push('submit the final assessment');
-        cert.innerHTML = '<div class="mc-locked"><span>🔒</span><div><b>Certificate locked</b><br>' + (s.allIn ? 'Your course score is ' + s.score + ', below the pass mark of ' + PASS + ', so a certificate cannot be issued.' :
-          'To unlock it, ' + left.join(' and ') + '. You need a course score of at least ' + PASS + '.') + '</div></div>';
+      /* The certificate is issued as soon as ONE module is completed (all its unit quizzes submitted).
+         It states how many modules were completed (e.g. 5 of 6), the score in each, and the final assessment
+         if taken. All 6 modules + the final = "Certificate of completion"; otherwise "Certificate of progress". */
+      var mods = C.modules.map(function (m) {
+        var rs = m.units.map(function (u) { return rec(u.id); }), done = rs.every(Boolean);
+        var avg = done ? Math.round(rs.reduce(function (a, r) { return a + r.best; }, 0) / rs.length) : null;
+        var last = done ? rs.map(function (r) { return r.at || ''; }).sort().pop() : '';
+        return { m: m, done: done, avg: avg, last: last, n: rs.filter(Boolean).length };
+      });
+      var got = mods.filter(function (x) { return x.done; }), full = got.length === mods.length && !!s.final;
+      if (!got.length) {
+        var near = mods.slice().sort(function (a, b) { return (b.n / b.m.units.length) - (a.n / a.m.units.length); })[0];
+        cert.innerHTML = '<div class="mc-locked"><span>🔒</span><div><b>Certificate not available yet</b><br>Complete one module (submit all its unit quizzes) to get a certificate. It will show how many of the ' + mods.length + ' modules you have completed and your score in each.' +
+          (near && near.n ? ' Closest: Module ' + near.m.n + ', ' + near.n + ' of ' + near.m.units.length + ' quizzes submitted.' : '') + '</div></div>';
       } else {
         var name = D.name ? esc(D.name) : '<span class="mc-noname">Type your name above</span>';
-        var on = (s.final && (s.final.passedOn || s.final.at)) || today();
-        var code = (C.id + '-' + hash((D.name || '') + '|' + s.score + '|' + on)).toUpperCase();
-        cert.innerHTML = '<div class="mc-certcard" id="mc-print">' + (C.logo ? '<div class="mc-clogo"><img src="' + esc(C.logo) + '" alt="' + esc(C.logoAlt || '') + '"></div>' : '') + '<div class="mc-ctop">Certificate of completion · Self-paced course</div><p>This certifies that</p><h3>' + name + '</h3><p>has completed all ' + s.total + ' units and the final assessment of</p><h4>' + esc(C.title) + (C.code ? ' (' + esc(C.code) + ')' : '') + '</h4>' +
-          '<div class="mc-crow"><div><b>' + s.score + '/100</b><small>course score</small></div><div><b>' + s.final.best + '%</b><small>final assessment</small></div><div><b>' + on + '</b><small>completed on</small></div></div>' +
+        var modAvg = Math.round(got.reduce(function (a, x) { return a + x.avg; }, 0) / got.length);
+        var on = got.map(function (x) { return x.last; }).concat(s.final ? [s.final.at || ''] : []).sort().pop() || today();
+        var code = (C.id + '-' + hash((D.name || '') + '|' + got.length + '|' + modAvg + '|' + on)).toUpperCase();
+        var rows = mods.map(function (x) {
+          return '<tr' + (x.done ? '' : ' class="no"') + '><td>Module ' + x.m.n + ' · ' + esc(x.m.title) + '</td><td>' + (x.done ? x.avg + '%' : 'not completed') + '</td></tr>';
+        }).join('') + '<tr' + (s.final ? '' : ' class="no"') + '><td>★ Final assessment</td><td>' + (s.final ? s.final.best + '%' : 'not taken') + '</td></tr>';
+        cert.innerHTML = '<div class="mc-certcard" id="mc-print">' + (C.logo ? '<div class="mc-clogo"><img src="' + esc(C.logo) + '" alt="' + esc(C.logoAlt || '') + '"></div>' : '') +
+          '<div class="mc-ctop">' + (full ? 'Certificate of completion' : 'Certificate of progress') + ' · Self-paced course</div><p>This certifies that</p><h3>' + name + '</h3>' +
+          '<p>has completed <b class="mc-cmods">' + got.length + ' of ' + mods.length + ' modules</b>' + (s.final ? ' and the final assessment' : '') + ' of</p><h4>' + esc(C.title) + (C.code ? ' (' + esc(C.code) + ')' : '') + '</h4>' +
+          '<div class="mc-crow"><div><b>' + got.length + '/' + mods.length + '</b><small>modules completed</small></div><div><b>' + modAvg + '%</b><small>score in completed modules</small></div>' +
+          (full ? '<div><b>' + s.score + '/100</b><small>course score</small></div>' : '') + '<div><b>' + on + '</b><small>date</small></div></div>' +
+          '<table class="mc-ctbl"><tbody>' + rows + '</tbody></table>' +
           '<p class="mc-sig">Dr. Saravanakumar Gurusamy · course author</p><p class="mc-fine"><b>Self Learning purpose only.</b> Record ' + code + '.</p></div>' +
-          '<div class="qbar"><button type="button" class="btn" id="mc-printbtn">Print or save as PDF</button></div>';
+          '<div class="qbar"><button type="button" class="btn" id="mc-printbtn">Print or save as PDF</button></div>' +
+          (full ? '' : '<p class="note" style="text-align:center">Complete more modules and the final assessment, then print again: the certificate updates itself.</p>');
         document.getElementById('mc-printbtn').onclick = function () { document.documentElement.classList.add('mc-printing'); window.print(); setTimeout(function () { document.documentElement.classList.remove('mc-printing'); }, 500); };
       }
     }
