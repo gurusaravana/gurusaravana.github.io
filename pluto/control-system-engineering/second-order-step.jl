@@ -194,7 +194,7 @@ const Ks = $(Ks), zs = $(ζs), grid = $(grid);
 const iCrit = zs.indexOf(1);
 const kIn = box.querySelector('.k'), zIn = box.querySelector('.z'), cv = box.querySelector('canvas');
 const q = s => box.querySelector(s);
-const fmt = (v, u) => v === null ? '—' : v + u;
+const fmt = (v, u) => v == null ? '—' : v + u;   // Julia's nothing arrives as null or undefined
 function update() {
   const i = +kIn.value, j = +zIn.value, K = Ks[i], d = grid[i][j];
   q('.kv').textContent = K; q('.zv').textContent = zs[j];
@@ -209,7 +209,7 @@ function update() {
   q('.o-mp').textContent = d.Mp + ' %';
   q('.o-tp').textContent = fmt(d.tp, ' s');
   q('.o-tr').textContent = fmt(d.tr, ' s');
-  q('.o-ts').textContent = d.ts === null ? 'more than 8 s' : d.ts + ' s';
+  q('.o-ts').textContent = d.ts == null ? 'more than 8 s' : d.ts + ' s';
   q('.o-fv').textContent = K;
 }
 kIn.addEventListener('input', update);
