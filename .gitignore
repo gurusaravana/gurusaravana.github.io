@@ -1,3 +1,6 @@
 # Quarto build output (the website builds the slides by itself)
 slides/_output/
 slides/.quarto/
+
+# Pluto notebook pages (the website builds them by itself)
+_pluto/

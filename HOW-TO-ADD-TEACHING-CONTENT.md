@@ -747,3 +747,35 @@ The self-paced Linear Control Systems course can save each learner's quiz scores
 - **Another self-paced course:** copy `teacher.html` into the new course folder. The same tables are used; rows are separated by the course `id` in `course.js`.
 - **Turn sign-in off:** empty the `url` and `key` in `mooc-config.js`. Scores already in browsers are kept.
 
+
+## 34. Pluto notebooks with ControlSystems.jl (Julia, interactive)
+
+Real Julia notebooks with sliders, made with **Pluto.jl** and **ControlSystems.jl**. Students can use them in three ways:
+
+1. **In the browser, instantly.** The website's publish workflow runs each notebook with Julia and turns it into a web page. Sliders in "Part 1" of a notebook work right away because Julia computed every slider position when the site was published.
+2. **Live on Binder (free).** On the notebook page, **Edit or run this notebook → binder** (top right) starts a real Julia in the cloud. Every slider then works for any value. It takes about 3 to 6 minutes to start.
+3. **On their own computer.** "Download .jl", then open it in Pluto (steps are on the course page).
+
+**Where things are**
+- Notebooks: `pluto/<course>/<name>.jl` (top of the repository). First one: `pluto/control-system-engineering/second-order-step.jl`.
+- Course page that links to them: `courses/control-system-engineering/pluto-notebooks.html` (Course menu → Simulations → Pluto notebooks).
+- The script that runs them: `tools/export_pluto.jl`. The workflow step "Run the Pluto notebooks" in `.github/workflows/deploy.yml` calls it.
+- Published pages: `https://gurusaravana.github.io/pluto/<course>/<name>.html` and the download `…/<name>.jl`.
+
+**What happens when you merge**
+- GitHub installs Julia, runs every notebook and publishes the pages. The first run takes about 10 to 15 minutes (it installs the packages); later runs are faster because the packages are kept.
+- On a pull request the same build runs as a check, but nothing is published. If a notebook cell has an error, the check turns red and the log names the cell.
+- On master, a broken notebook does not stop the rest of the website from publishing; only the Pluto pages are missing that time.
+
+**Add a new notebook**
+1. On your computer, install Julia and Pluto (`]add Pluto`, then `using Pluto; Pluto.run()`).
+2. Make the notebook in Pluto. Start from a copy of `second-order-step.jl` if you like: it shows the two kinds of sliders.
+   - **Part 1 style (works on the website):** compute every case in Julia on a small grid (keep it under about 100 cases), then draw with JavaScript (the `@htl` cell). This is what works without a running Julia.
+   - **Part 2 style (needs Binder or a computer):** `@bind K Slider(...)` from PlutoUI. On the website these show their default value; on Binder they are live.
+3. Save the `.jl` file and put it in `pluto/<course>/` on GitHub (**Add file → Upload files**, then **Commit changes** to a new branch and open a pull request). Wait for the green check, then merge.
+4. Add a link on the course page: in `pluto-notebooks.html` copy the block between `NOTEBOOK START` and `NOTEBOOK END` and change the file names, title and text.
+
+**Notes**
+- Do not commit anything in `_pluto/`; the website makes it by itself.
+- The `.jl` file you put in the repository does not need package versions; the published download includes them.
+- Keep slider grids small: a 6 × 11 grid (66 step responses) adds about 0.2 MB to the page.
