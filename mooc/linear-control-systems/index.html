@@ -39,8 +39,8 @@
     <div class="mc-steps">
       <div class="card"><h3>Read</h3><p>Each unit gives the key ideas in a few minutes, with a figure and links to the full lesson.</p></div>
       <div class="card"><h3>Try</h3><p>Most units have a live simulation. Move the sliders and see the theory happen.</p></div>
-      <div class="card"><h3>Quiz</h3><p>Five questions, checked instantly. Score 70% to pass. Retry as often as you like; your best score counts.</p></div>
-      <div class="card"><h3>Finish</h3><p>Pass all 19 units and the final assessment to unlock a printable certificate.</p></div>
+      <div class="card"><h3>Quiz</h3><p>Five questions, one attempt. Submit when you are ready; your answers are saved and locked. The correct answers appear when you finish every quiz in the module.</p></div>
+      <div class="card"><h3>Finish</h3><p>Submit all 19 unit quizzes and the final assessment with a course score of 70 or more to unlock a printable certificate.</p></div>
     </div>
   </section>
   <section id="progress">
@@ -51,7 +51,7 @@
   </section>
   <section id="units">
     <h2>Course units</h2>
-    <p class="note mc-legend"><i class="st st-0"></i>not started <i class="st st-1"></i>tried, not passed yet <i class="st st-2"></i>passed · take them in order, or jump to any unit.</p>
+    <p class="note mc-legend"><i class="st st-0"></i>not started <i class="st st-1"></i>submitted, below the pass mark <i class="st st-2"></i>passed · take them in order, or jump to any unit.</p>
     <div class="modgrid" id="mc-units"></div>
   </section>
   <section id="cert">
@@ -63,7 +63,7 @@
     <h2>Where your progress is saved</h2>
     <p data-cloud="off">There is no account. Your scores are saved <b>only in this browser on this device</b>, and nothing is sent to any server. Clearing your browser data erases them, and another phone or computer will not see them. To move to another device, or to show your teacher, download your progress file and load it there.</p>
     <p data-cloud="on"><b>Signed in</b> (Google or email): your scores are saved in your account and in this browser, so you can continue on any phone or computer, and your teacher can follow your progress. Only your name, email and quiz progress are kept. <b>Not signed in:</b> your scores stay only in this browser on this device; if you sign in later, they are added to your account. On a shared computer, sign out when you finish.</p>
-    <div class="mc-data"><button type="button" class="btn ghost" id="mc-export">Download my progress</button><span class="btn ghost mc-file">Load a progress file<input type="file" id="mc-import" accept=".json,application/json" aria-label="Load a progress file"></span><button type="button" class="btn ghost" id="mc-reset">Reset my progress</button><p class="note" id="mc-datamsg" aria-live="polite"></p></div>
+    <div class="mc-data"><button type="button" class="btn ghost" id="mc-export">Download my progress</button><span class="btn ghost mc-file mc-guestonly">Load a progress file<input type="file" id="mc-import" accept=".json,application/json" aria-label="Load a progress file"></span><button type="button" class="btn ghost mc-guestonly" id="mc-reset">Reset my progress</button><p class="note" id="mc-datamsg" aria-live="polite"></p></div>
   </section>
 </main>
 <footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a><span data-cloud="off"> · Your progress is saved only in this browser.</span><span data-cloud="on"> · <a href="teacher.html">Teacher view</a></span></div></footer>
