@@ -11,10 +11,10 @@
    row-level security rules in supabase/setup.sql. NEVER paste the secret / service_role key here.
    ========================================================================== */
 window.MOOC_CLOUD = {
-  url: '',
-  key: '',
+  url: 'https://rerhwgfsdpafycgxtgdt.supabase.co',
+  key: 'sb_publishable_GC2FwrVRAiHErT_hFQnjWw_MbEiCpP0',
 
   /* Which sign-in buttons to show. Turn google on only after the Google provider is set up in Supabase. */
-  google: true,
+  google: false,       /* change to true after step 6 of the guide (Google provider) */
   email: true          /* email + password (needs "Confirm email" switched off in Supabase, see the guide) */
 };
