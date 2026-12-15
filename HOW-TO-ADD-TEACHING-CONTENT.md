@@ -635,7 +635,7 @@ The self-paced Linear Control Systems course lives in `mooc/linear-control-syste
   - Optional `data-hint="..."` appears after a wrong answer; `<div class="why">` is the worked answer, shown after the learner passes or after two attempts.
 - Pass mark is 70% (`pass` in course.js). Retries are unlimited and the best score counts. The final assessment (`final-assessment.html`) uses `data-pick="12"` to draw 12 questions at random from its pool each attempt; add questions to make the pool bigger.
 - Course score = 70% average of best unit scores (untried units count 0) + 30% final assessment. A module badge is earned when all its units are passed. The certificate unlocks when every unit and the final are passed; the learner types their name and can print it or save it as PDF. It says clearly that it is a self-learning record, not university credit.
-- **Where scores are kept:** only in the learner's browser (localStorage key `mooc:lcs`). There is no account and nothing is sent to a server, so scores do not move between devices and you cannot see learners' scores. Learners can "Download my progress" as a file and load it on another device or send it to you. A login, a class leaderboard or a teacher view would need an outside service (for example Firebase or Supabase).
+- **Where scores are kept:** always in the learner's browser (localStorage key `mooc:lcs`). Learners can "Download my progress" as a file and load it on another device. Once you set up Supabase (section 33), learners can also sign in with Google or email; their scores are then saved in their account, follow them to any device, and you see everyone on the teacher page.
 - Keep a unit's id unchanged once learners have started, because scores are saved under the id.
 - To add another self-paced course: copy the folder, change `id`, `code`, `title` and the units in its `course.js`, and add a card in `mooc/index.html` and in teaching.html.
 - The answers are visible in the page source (any static site has this limit), so these quizzes are for self-checking, not for marked exams.
@@ -672,3 +672,78 @@ Fifteen lessons and a tutorial page live in `courses/fundamentals-of-industrial-
   - `<div class="sim plcw" data-widget="sar"></div>` successive-approximation A/D stepper (Lesson 12)
 - Corrections to the slides are shown in pink "warn" boxes (Lessons 1, 4, 12, 14 and 15).
 - The Petruzella textbook chapters were used only as a topic reference: no text or figures are copied.
+
+## 33. Student sign-in, cloud scores and the teacher page (self-paced courses)
+
+The self-paced Linear Control Systems course can save each learner's quiz scores in the cloud, using a free **Supabase** project. The website stays on GitHub Pages; Supabase only stores the scores and handles sign-in.
+
+**How it behaves**
+- Learners who do not sign in: nothing changes. Scores stay in their own browser.
+- Learners who sign in (Google, or email + password): their scores are saved in their account after every quiz and appear on any phone or computer where they sign in. Scores they earned before signing in are added to the account (the best score of each unit wins). Signing out clears the scores from that browser, so the next person on a shared computer starts fresh.
+- You open **`mooc/linear-control-systems/teacher.html`** (link "Teacher view" at the bottom of the course home, once sign-in is on), sign in, and see every signed-in learner: course score, units passed, final assessment, last active, a bar for each unit showing how many passed, and each learner's unit-by-unit results when you click their row. "Download CSV" gives a spreadsheet.
+- Until the keys are filled in, the site works exactly as before and shows no sign-in button.
+
+**Files**
+- `assets/js/mooc-config.js`: **the only file you edit**: Supabase URL and key, and which sign-in buttons to show.
+- `assets/js/mooc-cloud.js`: sign-in button and dialog, saving and merging scores. `assets/js/mooc-teacher.js`: the teacher page. `assets/vendor/supabase/`: the Supabase library (version 2.120.0, copied into the site).
+- `supabase/setup.sql`: tables and security rules (run once). `supabase/make-me-teacher.sql`: makes your account the teacher.
+
+### One-time setup (about 20 minutes)
+
+**Step 1. Create the Supabase project**
+1. Go to https://supabase.com and press **Start your project**. Sign up with your GitHub or Google account (free plan, no card needed).
+2. Press **New project**. Organization: your own. Project name: `course-scores` (any name). Database password: press **Generate a password** and save it somewhere safe (you will not need it for the website). Region: choose **South Asia (Mumbai)**, the closest to your students. Press **Create new project** and wait about two minutes.
+
+**Step 2. Copy the URL and the key**
+1. In the project, press **Connect** at the top (or open **Project Settings → API Keys** and **Project Settings → Data API**).
+2. Copy the **Project URL**. It looks like `https://abcdefghijklmnop.supabase.co`.
+3. Copy the **Publishable key** (starts with `sb_publishable_`). If you only see the older keys, copy the **anon public** key (a long text starting with `eyJ`). Both are made to be put in web pages.
+4. **Never** copy the **secret** key or the **service_role** key into the website.
+
+**Step 3. Paste them into the website**
+1. On GitHub, open `assets/js/mooc-config.js` and press the pencil (Edit).
+2. Put the URL between the quotes after `url:` and the key between the quotes after `key:`. Example:
+   ```js
+   url: 'https://abcdefghijklmnop.supabase.co',
+   key: 'sb_publishable_AbC123...',
+   ```
+3. If you are not setting up Google sign-in yet (step 6), change `google: true` to `google: false` for now.
+4. Press **Commit changes**. The site updates in a minute or two.
+
+**Step 4. Create the tables and the security rules**
+1. In Supabase, open **SQL Editor** (left side) and press **New query** (or the + button).
+2. Open `supabase/setup.sql` on GitHub, press the **Copy raw file** button, paste everything into the editor and press **Run**. It should say "Success. No rows returned". (Running it again later is safe.)
+3. What the rules do: each learner can read and change only their own row; a teacher can read everyone's rows but cannot change them; visitors who are not signed in cannot read anything. The email in each row always comes from the signed-in account.
+
+**Step 5. Settings for email sign-in and the website address**
+1. **Authentication → URL Configuration**: Site URL `https://gurusaravana.github.io`. Under **Redirect URLs** press **Add URL** and add `https://gurusaravana.github.io/**` (with the two stars). Save.
+2. **Authentication → Sign In / Providers → Email**: keep it enabled and switch **Confirm email** **off**, then Save. Reason: Supabase's free built-in email sender only delivers to your own team's addresses (and only a few per hour), so confirmation emails would not reach students. With it off, students can create an account with email + password and start at once.
+3. Forgotten passwords: the reset email also needs an email sender, so ask students to prefer **Continue with Google** (no password to forget). If you want email resets to work, set up a free sender such as Brevo or Resend under **Authentication → Emails → SMTP Settings** (optional; their sites explain the values to paste).
+
+**Step 6. Google sign-in (recommended: one tap for students)**
+1. Open https://console.cloud.google.com and sign in with your Google account. At the top, create a **New project** (name: `course-sign-in`).
+2. Open **Google Auth Platform** (search "OAuth consent screen" in the top search box). Press **Get started**: App name `Saravanakumar G courses`, support email your email, Audience **External**, contact email your email, agree and **Create**.
+3. In **Audience**, press **Publish app** so any student can sign in (Google only asks for name, email and photo, so no review is needed).
+4. Go to **Clients → Create client**. Application type **Web application**, name `Supabase`.
+   - Authorized JavaScript origins: `https://gurusaravana.github.io`
+   - Authorized redirect URIs: the **Callback URL** shown in Supabase under **Authentication → Sign In / Providers → Google** (it looks like `https://abcdefghijklmnop.supabase.co/auth/v1/callback`).
+   - Press **Create**, then copy the **Client ID** and the **Client secret**.
+5. Back in Supabase: **Authentication → Sign In / Providers → Google**: switch it on, paste the Client ID and Client secret, **Save**.
+6. If you set `google: false` in step 3, change it back to `google: true` in `assets/js/mooc-config.js`.
+
+**Step 7. Make yourself the teacher**
+1. Open https://gurusaravana.github.io/mooc/linear-control-systems/ and press **Sign in** (top right). Sign in with the Google account (or email) you want to use as teacher.
+2. In Supabase, **Authentication → Users**: check that your email appears once.
+3. **SQL Editor → New query**: paste `supabase/make-me-teacher.sql`, change `your.email@gmail.com` to your email, press **Run**. The result should show your email.
+4. Open https://gurusaravana.github.io/mooc/linear-control-systems/teacher.html (bookmark it). You now see the class.
+
+**Step 8. Quick test**: on your phone, sign in as a student with a second account, pass one quiz, then open the course on your computer with the same account: the unit should show as passed. Refresh the teacher page and the learner is listed.
+
+### Good to know
+- **Free plan limits:** 50,000 monthly active users and 500 MB database (each learner uses about 2 KB). A free project is **paused after 7 days with no activity**; Supabase emails you first, and you press **Restore** in the dashboard. While paused, the course still works, saving only in browsers. Any learner activity keeps it awake during term.
+- **Scores are self-check scores.** The quiz answers are in the page, and a determined student could send any score for themselves. Use the teacher page to follow study, not for marks.
+- **Privacy:** only name, email and quiz progress are stored, in your Supabase project. The sign-in box tells students this. Do not add other personal data.
+- **Add another teacher:** run `make-me-teacher.sql` with their email after they have signed in once.
+- **Another self-paced course:** copy `teacher.html` into the new course folder. The same tables are used; rows are separated by the course `id` in `course.js`.
+- **Turn sign-in off:** empty the `url` and `key` in `mooc-config.js`. Scores already in browsers are kept.
+

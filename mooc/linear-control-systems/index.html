@@ -15,8 +15,9 @@
 <!--
   SELF-PACED COURSE HOME (Linear Control Systems)
   The unit list, the dashboard and the certificate are filled in by assets/js/mooc.js from course.js.
-  Learner scores are kept in the learner's own browser (localStorage); nothing is sent anywhere.
-  Guide: HOW-TO-ADD-TEACHING-CONTENT.md, section 31.
+  Learner scores are kept in the learner's own browser (localStorage). When assets/js/mooc-config.js is filled in,
+  learners can also sign in and their scores are saved to the cloud (assets/js/mooc-cloud.js).
+  Guide: HOW-TO-ADD-TEACHING-CONTENT.md, sections 31 and 33.
 -->
 <header class="nav"><div class="wrap">
   <a class="brand" href="../../index.html">Saravanakumar G</a>
@@ -26,7 +27,7 @@
 <div class="band course-band"><div class="wrap">
   <div class="crumb"><a href="../index.html">← Self-paced courses</a></div>
   <div class="course-head">
-    <div class="eyebrow">Self-paced course · free · no sign-up</div>
+    <div class="eyebrow">Self-paced course · free<span data-cloud="off"> · no sign-up</span><span data-cloud="on"> · sign-in optional</span></div>
     <h1>Linear Control Systems</h1>
     <p>Learn at your own pace in 19 short units: read the key ideas, try a live simulation, then take an auto-graded quiz. Your scores build up to a course score and a certificate of completion. Based on the postgraduate course EACT 533; every unit links to the full lesson notes.</p>
     <div class="mc-meta"><span>6 modules</span><span>19 units · 95 quiz questions</span><span>about 4 hours</span><span>pass mark 70%</span></div>
@@ -60,13 +61,16 @@
   </section>
   <section id="data">
     <h2>Where your progress is saved</h2>
-    <p>There is no account. Your scores are saved <b>only in this browser on this device</b>, and nothing is sent to any server. Clearing your browser data erases them, and another phone or computer will not see them. To move to another device, or to show your teacher, download your progress file and load it there.</p>
+    <p data-cloud="off">There is no account. Your scores are saved <b>only in this browser on this device</b>, and nothing is sent to any server. Clearing your browser data erases them, and another phone or computer will not see them. To move to another device, or to show your teacher, download your progress file and load it there.</p>
+    <p data-cloud="on"><b>Signed in</b> (Google or email): your scores are saved in your account and in this browser, so you can continue on any phone or computer, and your teacher can follow your progress. Only your name, email and quiz progress are kept. <b>Not signed in:</b> your scores stay only in this browser on this device; if you sign in later, they are added to your account. On a shared computer, sign out when you finish.</p>
     <div class="mc-data"><button type="button" class="btn ghost" id="mc-export">Download my progress</button><span class="btn ghost mc-file">Load a progress file<input type="file" id="mc-import" accept=".json,application/json" aria-label="Load a progress file"></span><button type="button" class="btn ghost" id="mc-reset">Reset my progress</button><p class="note" id="mc-datamsg" aria-live="polite"></p></div>
   </section>
 </main>
-<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a> · Your progress is saved only in this browser.</div></footer>
+<footer><div class="wrap">© <span id="yr"></span> Saravanakumar Gurusamy · <a href="../../index.html">Home</a> · <a href="../../teaching.html">All courses</a><span data-cloud="off"> · Your progress is saved only in this browser.</span><span data-cloud="on"> · <a href="teacher.html">Teacher view</a></span></div></footer>
 <script src="../../assets/js/site.js"></script>
 <script src="course.js"></script>
+<script src="../../assets/js/mooc-config.js"></script>
 <script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/mooc-cloud.js"></script>
 </body>
 </html>
