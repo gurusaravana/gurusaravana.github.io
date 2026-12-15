@@ -3,6 +3,8 @@
    Unit ids must stay the same once learners have started, because scores are saved under the id. */
 window.MOOC_COURSE = {
   id: 'lcs', code: 'PUMOOC_EEE01', title: 'Linear Control Systems', pass: 70,
+  /* logo at the top of the certificate (leave out to show none) */
+  logo: '../../assets/img/presidency-university-logo.png', logoAlt: 'Presidency University',
   modules: [
     { n: 1, title: "Control systems and models", blurb: "Open and closed loops, classes of systems, transfer functions, block diagrams and Mason's rule.", units: [
       { id: '1.1', file: '1-1-open-and-closed-loop.html', title: "Open loop and closed loop", mins: 10 },
