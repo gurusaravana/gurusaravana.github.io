@@ -637,7 +637,7 @@ The self-paced Linear Control Systems course lives in `mooc/linear-control-syste
 - Course score = 70% average of best unit scores (untried units count 0) + 30% final assessment. A module badge is earned when all its units are passed. The certificate unlocks when every unit and the final are passed; the learner types their name and can print it or save it as PDF. It says clearly that it is a self-learning record, not university credit.
 - **Where scores are kept:** always in the learner's browser (localStorage key `mooc:lcs`). Learners can "Download my progress" as a file and load it on another device. Once you set up Supabase (section 33), learners can also sign in with Google or email; their scores are then saved in their account, follow them to any device, and you see everyone on the teacher page.
 - Keep a unit's id unchanged once learners have started, because scores are saved under the id.
-- To add another self-paced course: copy the folder, change `id`, `title` (and optionally `code`, a course code shown on the certificate) and the units in its `course.js`, and add a card in `mooc/index.html` and in teaching.html.
+- To add another self-paced course: copy the folder, change `id`, `title` and `code` (the course code shown on the course home and the certificate, e.g. `PUMOOC_EEE01`) and the units in its `course.js`, and add a card in `mooc/index.html` and in teaching.html.
 - The answers are visible in the page source (any static site has this limit), so these quizzes are for self-checking, not for marked exams.
 
 ## 32. Fundamentals of Industrial Automation (EEE3102) lessons
