@@ -93,7 +93,7 @@
     A.units.forEach(function (u) { var r = d.units[u.id]; if (r) { sum += r.best; if (r.passed) passed++; } });
     var fin = d.units.final, fb = fin ? fin.best : null;
     return { passed: passed, finalBest: fb, score: Math.round((sum / A.units.length) * 0.7 + (fb || 0) * 0.3),
-      done: passed === A.units.length && !!(fin && fin.passed) };
+      done: A.units.every(function (u) { return !!d.units[u.id]; }) && !!fin };
   }
   function pull() {
     return sb.from(TABLE).select('data').eq('user_id', user.id).eq('course', api().course.id).maybeSingle()
