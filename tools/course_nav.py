@@ -62,6 +62,7 @@ SIMS = [
     (C + "/industrial-simulations.html", "Industrial simulations", "Tank level, temperature, conveyor, PID tuning"),
     (C + "/julia-simulations.html", "Julia simulations", "Code and interactive plots"),
     (C + "/julia-notebook.html", "Julia notebook", "The same examples as a Jupyter notebook"),
+    (C + "/pluto-notebooks.html", "Pluto notebooks", "ControlSystems.jl with sliders, live on Binder"),
 ]
 LABMENU = [
     (LAB + ".html", "Lab course home", "EEE2563: materials and simulations"),
@@ -91,6 +92,7 @@ ON_PAGE = {
     C + "/julia-simulations.html": [("#setup", "Set up Julia"), ("#first-order", "1 · First order"),
                                     ("#second-order", "2 · Second order"), ("#pid", "3 · PID"),
                                     ("#root-locus", "4 · Root locus"), ("#bode", "5 · Bode"), ("#tank", "6 · Tank level")],
+    C + "/pluto-notebooks.html": [("#second-order", "1 · Second-order step"), ("#run-locally", "Run it on your computer")],
     LAB + ".html": [("#experiments", "Lab experiments"), ("#materials", "Materials"), ("#simulations", "Simulations")],
     LAB + "/experiments.html": [("#exp1", "Cycle 1 (Exp 1-5)"), ("#exp6", "Cycle 2 (Exp 6-10)"),
                                 ("#exp11", "Additional (Exp 11-12)")],
@@ -180,7 +182,8 @@ def build(page):
 
 PAGES = ([C + ".html"] + [C + "/" + f for f, _ in LESSONS] +
          [C + "/" + p for p in ("syllabus.html", "schedule.html", "formula-sheet.html", "industrial-simulations.html",
-                                "problem-labs.html", "pid-applications.html", "julia-simulations.html", "julia-notebook.html")] +
+                                "problem-labs.html", "pid-applications.html", "julia-simulations.html", "julia-notebook.html",
+                                "pluto-notebooks.html")] +
          [LAB + ".html", LAB + "/experiments.html"])
 
 def review_box(page):

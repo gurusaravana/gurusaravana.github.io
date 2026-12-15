@@ -3,6 +3,8 @@ name: Publish website
 on:
   push:
     branches: [master]
+  # On a pull request the site is built and checked but NOT published
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -18,12 +20,28 @@ jobs:
       - name: Build slide decks
         # Turns every slides/<course>/*.qmd file into a reveal.js slide deck in slides/_output
         run: quarto render slides
+      - name: Install Julia (for the Pluto notebooks)
+        uses: julia-actions/setup-julia@v2
+        with:
+          version: "1"
+      - name: Keep Julia packages between runs (faster builds)
+        uses: julia-actions/cache@v2
+      - name: Run the Pluto notebooks and turn them into web pages
+        # Runs every pluto/<course>/*.jl notebook with Julia and writes the pages to _pluto.
+        # On master a failure here does not stop the rest of the website from publishing;
+        # on a pull request it fails the check so the problem is seen before merging.
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        run: |
+          julia -e 'import Pkg; Pkg.activate(temp=true); Pkg.add(name="Pluto", version="1"); include("tools/export_pluto.jl")' _pluto
       - name: Collect site files
         run: |
           mkdir _site
           cp -r *.html .nojekyll assets courses mooc _site/
           cp -r slides/_output _site/slides
+          if [ -d _pluto ]; then cp -r _pluto _site/pluto; fi
+          ls -la _site/pluto/* || echo "No Pluto pages this time"
       - name: Publish to GitHub Pages
+        if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: _site
