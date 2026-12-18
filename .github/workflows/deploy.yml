@@ -36,7 +36,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp -r *.html .nojekyll assets courses mooc _site/
+          cp -r *.html .nojekyll assets courses mooc ee7601 _site/
           cp -r slides/_output _site/slides
           if [ -d _pluto ]; then cp -r _pluto _site/pluto; fi
           ls -la _site/pluto/* || echo "No Pluto pages this time"
