@@ -31,13 +31,22 @@
   <div class="course-head">
     <div class="eyebrow">Module 1 · Control systems and models · Unit 1.3</div>
     <h1>Transfer functions</h1>
-    <p>About 12 minutes · short notes, a live simulation, links to the full lesson and a 5-question quiz.</p>
+    <p>About 12 minutes · short notes, a worked example, quick checks, a live simulation, links to the full lesson and a 5-question quiz.</p>
   </div>
 </div></div>
 <main class="wrap lesson-layout">
   <aside class="lside" id="mc-side"></aside>
   <div class="lmain">
     <div class="mc-status" id="mc-status" data-unit="1.3"></div>
+    <!-- STUDY FEATURES (guide section 35): versions bar, the opening question and the unit facts -->
+    <div class="lx-formats" aria-label="Versions of this unit"><span class="lab">Versions</span><span class="on" aria-current="page">Interactive</span><button type="button" class="lx-print" title="Print this unit or save it as a PDF">PDF / print</button><a href="../../courses/linear-control-systems/01-transfer-functions.html">Full lesson notes</a><a href="#try">Simulation</a></div>
+    <div class="lx-question"><b>The question</b><p>A system obeys a differential equation. Is there one expression that gives its response to any input, without solving the equation again for each new input?</p></div>
+    <dl class="lx-front">
+      <dt>Prerequisites</dt><dd><a href="1-2-classifying-systems-and-models.html">Unit 1.2 · Classifying systems and building models</a></dd>
+      <dt>Simulation</dt><dd><a href="#try">Try it</a>, live on this page</dd>
+      <dt>Practice</dt><dd>4 quick checks (not graded) · <span id="lx-qc-line">0 of 4 done</span></dd>
+      <dt>Graded</dt><dd><a href="#quiz">Unit quiz</a>, 5 questions, one attempt</dd>
+    </dl>
     <div class="objectives card"><h3>In this unit you will</h3><ul><li>Turn a differential equation into a transfer function</li><li>Find poles, zeros and DC gain</li><li>Get a step response with partial fractions</li></ul></div>
     <section class="lsec"><h2>Key ideas</h2>
     <!-- KEY IDEAS: one <li> per idea -->
@@ -50,10 +59,58 @@
         <li>Example: $\ddot{y} + 12\dot{y} + 32y = 32u$ gives $G(s) = \dfrac{32}{(s+4)(s+8)}$. For a unit step, $Y(s) = \dfrac{1}{s} - \dfrac{2}{s+4} + \dfrac{1}{s+8}$, so $y(t) = 1 - 2e^{-4t} + e^{-8t}$.</li>
       </ul>
     </article>
+        <!-- QUICK CHECK (practice, not graded; guide section 35). data-id must be unique and never change.
+       data-type="one"     multiple choice, data-answer = number of the right <li>
+       data-type="num"     number, data-answer + data-tol ("2%" or an absolute value) + optional data-unit-label
+       data-type="predict" choose, lock in, then reveal (data-answer as for "one")
+       data-type="words"   free text, then <div class="qc-key"> key points, <div class="qc-ans"> the notes' answer, <div class="qc-myth">
+       Optional: <ol class="qc-hints"> (shown one by one), <div class="qc-src"> link back to the full lesson. -->
+    <div class="qc" data-type="one" data-id="1.3-a" data-answer="1">
+      <div class="qc-q">Which is the transfer function $Y(s)/U(s)$ of $\dot{y} + 4y = 8u$?</div>
+      <ol><li>$\dfrac{8}{s + 4}$</li><li>$\dfrac{s + 4}{8}$</li><li>$\dfrac{8s}{s + 4}$</li><li>$\dfrac{8}{s} + 4$</li></ol>
+      <div class="qc-ans">$sY + 4Y = 8U$, so $Y/U = 8/(s + 4)$: output over input, initial conditions zero.</div>
+      <div class="qc-src"><a href="../../courses/linear-control-systems/01-transfer-functions.html#tf">Lesson 1 · The transfer function</a></div>
+    </div>
     </section>
-    <section class="lsec mc-try"><h2>Try it</h2>
+    <section class="lsec lx-ex"><h2>Worked example</h2>
+    <!-- WORKED EXAMPLE: Problem, Solution steps (one <li> each), Check -->
+    <div class="lx-example card">
+      <div class="lx-ex-title">Example 1.3 · From a differential equation to a step response</div>
+      <p><span class="lbl">Problem</span>Find the transfer function of $\ddot{y} + 12\dot{y} + 32y = 32u(t)$, its poles and DC gain, and its unit-step response (the example from the notes).</p>
+      <div><span class="lbl">Solution</span><ol>
+        <li>Transform with zero initial conditions: $s^2Y + 12sY + 32Y = 32U$.</li>
+        <li>So $G(s) = \dfrac{Y(s)}{U(s)} = \dfrac{32}{s^2 + 12s + 32} = \dfrac{32}{(s + 4)(s + 8)}$: poles at $-4$ and $-8$, no zeros, second order.</li>
+        <li>DC gain: $G(0) = 32/32 = 1$.</li>
+        <li>Unit step: $Y(s) = \dfrac{32}{s(s + 4)(s + 8)} = \dfrac{A}{s} + \dfrac{B}{s + 4} + \dfrac{C}{s + 8}$.</li>
+        <li>Cover-up: $A = \dfrac{32}{4 \cdot 8} = 1$, $B = \dfrac{32}{(-4)(4)} = -2$, $C = \dfrac{32}{(-8)(-4)} = 1$.</li>
+        <li>So $y(t) = 1 - 2e^{-4t} + e^{-8t}$.</li>
+      </ol></div>
+      <p class="lx-check"><span class="lbl">Check</span>$y(0) = 1 - 2 + 1 = 0$, as it must be from rest, and $y(\infty) = 1 = G(0)$, the DC gain.</p>
+    </div>
+    <div class="qc" data-type="num" data-id="1.3-b" data-answer="-6" data-tol="0.01">
+      <div class="qc-q">The unit-step response of $G(s) = \dfrac{12}{(s + 2)(s + 3)}$ is $y(t) = 2 + Be^{-2t} + 4e^{-3t}$. Find $B$.</div>
+      <ol class="qc-hints"><li>Use the cover-up rule at $s = -2$ on $\dfrac{12}{s(s + 2)(s + 3)}$.</li><li>Or use $y(0) = 0$: $2 + B + 4 = 0$.</li></ol>
+      <div class="qc-ans">$B = \dfrac{12}{(-2)(-2 + 3)} = -6$. Check: $y(0) = 2 - 6 + 4 = 0$.</div>
+    </div>
+    <div class="qc" data-type="predict" data-id="1.3-c" data-answer="1">
+      <div class="qc-q">Before computing anything: in the step response of $\dfrac{32}{(s + 4)(s + 8)}$, which exponential dies out first?</div>
+      <ol><li>$e^{-8t}$, from the pole further left</li><li>$e^{-4t}$, from the pole nearer the origin</li><li>Both die out at the same rate</li></ol>
+      <div class="qc-ans">A pole at $-p$ gives $e^{-pt}$, so the pole further from the origin decays faster. $e^{-8t}$ is gone first; the slower pole at $-4$ dominates the response.</div>
+    </div>
+    </section>
+    <section class="lsec mc-try" id="try"><h2>Try it</h2>
     <p class="note">Pick a case and move the poles: the page splits F(s) into partial fractions and plots each term.</p>
     <div class="sim" data-sim="laplace"></div>
+    </section>
+        <section class="lsec lx-wrap"><h2>Wrap-up</h2>
+    <div class="qc" data-type="words" data-id="1.3-d">
+      <div class="qc-q">In your own words, explain why a transfer function belongs to the system and not to the input.</div>
+      <div class="qc-key"><ul><li>It is the ratio of output to input transforms, with zero initial conditions.</li><li>It depends only on the coefficients of the differential equation (the system's parts).</li><li>Different inputs give different outputs, but the same $G(s)$.</li><li>So one $G(s)$ predicts the response to every input.</li></ul></div>
+      <div class="qc-ans">$G(s)$ is built from the coefficients of the differential equation, which are set by the physical parts. Change the input and $C(s)$ changes, but the ratio $C(s)/R(s)$ stays the same.</div>
+      <div class="qc-myth">“The transfer function changes when the input changes.” Only the output changes; $G(s)$ stays fixed.</div>
+    </div>
+    <div class="lx-takeaways card"><h3>Key takeaways</h3><ul><li>$G(s) = C(s)/R(s)$ with zero initial conditions.</li><li>Poles are the roots of the denominator, zeros the roots of the numerator.</li><li>DC gain $G(0)$ is the final value of the unit-step response (if stable).</li><li>Partial fractions plus the cover-up rule give the time response.</li></ul></div>
+    <div class="lx-back"><b>Back to the question</b><p>Yes: the transfer function $G(s) = C(s)/R(s)$. Once you have it, the response to any input is $C(s) = G(s)R(s)$, followed by an inverse Laplace transform.</p></div>
     </section>
     <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
     <div class="card"><ul>
@@ -102,6 +159,7 @@
 <script src="course.js"></script>
 <script src="../../assets/js/mooc-config.js"></script>
 <script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/mooc-learn.js"></script>
 <script src="../../assets/js/mooc-cloud.js"></script>
 <script src="../../assets/js/sims.js"></script>
 </body>

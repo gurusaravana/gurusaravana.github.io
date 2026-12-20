@@ -192,3 +192,82 @@ html.mc-signedin .mc-guestonly{display:none!important}
 .mc-ctbl tr.no td{color:var(--muted);font-weight:400}
 .mc-cmods{color:var(--ink)}
 @media print{html.mc-printing #mc-print .mc-ctbl td{border-color:#ccc}html.mc-printing #mc-print .mc-ctbl tr.no td{color:#777}}
+
+/* ---------- unit study features (assets/js/mooc-learn.js): versions bar, opening question,
+   numbered sections, "On this page", worked examples, quick checks, wrap-up, print ---------- */
+.mc-toc{margin:0 0 18px;padding:12px 12px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.mc-toc .toc-h{font-weight:600;margin-bottom:6px}
+.mc-toc li a{padding:4px 8px}
+.mc-toc li.here a{background:var(--accent-soft);color:var(--accent)}
+.mc-toc .n{min-width:38px}
+.toc-qc{display:flex;flex-direction:column;gap:6px;margin:10px 4px 2px}
+.toc-qc .mc-bar{max-width:none;flex:none}
+.toc-qc small{color:var(--muted);font-size:12.5px}
+.secno{font:600 .7em var(--mono);color:var(--accent);margin-right:4px;vertical-align:.12em}
+h2 .anchor{font-size:.7em;color:var(--muted);opacity:0;text-decoration:none;margin-left:4px}
+h2:hover .anchor,h2 .anchor:focus{opacity:1}
+.lx-formats{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.lx-formats>*{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 13.5px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.lx-formats>a:hover,.lx-formats>button:hover{border-color:var(--accent);text-decoration:none}
+.lx-formats .on{background:linear-gradient(135deg,#4f46e5,#db2777);border-color:transparent;color:#fff;cursor:default}
+.lx-formats .lab{border:0;background:none;padding:6px 2px;color:var(--muted);font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.04em;cursor:default}
+.lx-question{margin:0 0 18px;padding:16px 20px 16px 22px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,#4f46e5 10%,var(--surface)),color-mix(in srgb,#db2777 8%,var(--surface)));box-shadow:inset 4px 0 0 #4f46e5}
+.lx-question b{display:block;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin-bottom:4px}
+.lx-question p{margin:0;font-size:17px;font-style:italic}
+.lx-front{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0 0 20px;font-size:14.5px}
+.lx-front dt{font-weight:600;color:var(--muted)}
+.lx-front dd{margin:0}
+.lx-example{padding:18px 22px}
+.lx-example .lx-ex-title{font:600 17px var(--display);margin-bottom:10px}
+.lx-example .lbl{display:inline-block;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin-right:6px;font-style:normal}
+.lx-example p{margin:8px 0}
+.lx-example ol{margin:6px 0 10px;padding-left:22px}
+.lx-example li{margin:5px 0}
+.lx-example .lx-check{padding:10px 14px;border-radius:10px;background:rgba(22,163,74,.09);border:1px solid rgba(22,163,74,.35)}
+.lx-example,.qc{overflow-x:auto}
+.qc{margin:18px 0;padding:16px 18px;border:1px dashed color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--accent-soft) 45%,var(--surface))}
+.qc.done{border-style:solid}
+.qc.done.qc-ok{border-color:#16a34a}
+.qc-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:8px}
+.qc-tag{font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+.qc-type{font-size:13px;color:var(--muted)}
+.qc-pill{margin-left:auto;font:500 11.5px var(--mono);padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.qc-q{font-weight:500;margin-bottom:10px}
+.qc .qopts{margin-bottom:10px}
+.qc .qopts input:disabled+span{opacity:.85}
+.qc .qnum{margin-bottom:10px}
+.qc textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;margin-bottom:10px;resize:vertical}
+.qc-bar{display:flex;flex-wrap:wrap;gap:8px}
+.qc-bar .btn{padding:7px 14px;font-size:14px}
+.qc-fb{margin-top:8px;font-size:14.5px;color:var(--muted);min-height:1em}
+.qc-fb .good{color:#16a34a}.qc-fb .bad{color:#dc2626}
+ol.qc-hints{margin:10px 0 0;padding:10px 14px 10px 34px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:14.5px}
+ol.qc-hints::before{content:"Hints";display:block;margin:0 0 4px -20px;font-weight:600}
+ol.qc-hints li{margin:3px 0}
+.qc-ans,.qc-key,.qc-myth,.qc-src{margin-top:10px;padding:10px 14px;border-radius:10px;font-size:15px}
+.qc-ans{background:var(--accent-soft)}
+.qc-ans::before{content:"Answer: ";font-weight:600}
+.qc[data-type="words"] .qc-ans::before{content:"The notes' answer: "}
+.qc-key{background:var(--surface);border:1px solid var(--line)}
+.qc-key::before{content:"Key points of a good answer";display:block;font-weight:600;margin-bottom:4px}
+.qc-key ul{margin:0;padding-left:20px}
+.qc-myth{background:rgba(217,119,6,.10);border:1px solid rgba(217,119,6,.35)}
+.qc-myth::before{content:"Common misconception: ";font-weight:600}
+.qc-src{padding:2px 2px 0;font-size:13.5px;color:var(--muted)}
+.qc-src::before{content:"From the notes: "}
+.lx-takeaways ul{margin:0;padding-left:20px}
+.lx-takeaways li{margin:6px 0}
+.lx-back{margin-top:14px;padding:14px 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface);box-shadow:inset 4px 0 0 #db2777}
+.lx-back b{display:block;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:#db2777;margin-bottom:4px}
+.lx-back p{margin:0}
+@media (max-width:899px){.mc-toc ol{columns:1}.lx-question p{font-size:16px}.lx-front{grid-template-columns:1fr;gap:0}.lx-front dd{margin-bottom:6px}}
+@media print{
+  header.nav,.lside,#quiz,.prevnext,footer,.mc-status,.lx-formats,.qc-bar,.qc-fb,.qc textarea,.qc-pill,h2 .anchor,#theme{display:none!important}
+  .lesson-layout{display:block;padding-top:0}
+  .band.course-band{padding:10px 0}
+  .qc,.lx-example,.lx-question,.mc-key li,.card{break-inside:avoid;box-shadow:none;background:#fff!important}
+  .qc [hidden],.qc ol.qc-hints li[hidden]{display:block!important}
+  .qc ol.qc-hints li[hidden]{display:list-item!important}
+  body{background:#fff!important;color:#000}
+  .course-head h1,.course-head h1 *{background:none!important;-webkit-text-fill-color:#111!important;color:#111!important}
+}

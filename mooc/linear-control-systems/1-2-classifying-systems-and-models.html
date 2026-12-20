@@ -31,13 +31,21 @@
   <div class="course-head">
     <div class="eyebrow">Module 1 · Control systems and models · Unit 1.2</div>
     <h1>Classifying systems and building models</h1>
-    <p>About 10 minutes · short notes, links to the full lesson and a 5-question quiz.</p>
+    <p>About 10 minutes · short notes, a worked example, quick checks, links to the full lesson and a 5-question quiz.</p>
   </div>
 </div></div>
 <main class="wrap lesson-layout">
   <aside class="lside" id="mc-side"></aside>
   <div class="lmain">
     <div class="mc-status" id="mc-status" data-unit="1.2"></div>
+    <!-- STUDY FEATURES (guide section 35): versions bar, the opening question and the unit facts -->
+    <div class="lx-formats" aria-label="Versions of this unit"><span class="lab">Versions</span><span class="on" aria-current="page">Interactive</span><button type="button" class="lx-print" title="Print this unit or save it as a PDF">PDF / print</button><a href="../../courses/linear-control-systems/01-transfer-functions.html">Full lesson notes</a></div>
+    <div class="lx-question"><b>The question</b><p>The valve position of a room heater and the room temperature were measured, but nothing is known about what is inside. Can you still build a model good enough to predict the temperature at a new valve setting?</p></div>
+    <dl class="lx-front">
+      <dt>Prerequisites</dt><dd><a href="1-1-open-and-closed-loop.html">Unit 1.1 · Open loop and closed loop</a></dd>
+      <dt>Practice</dt><dd>4 quick checks (not graded) · <span id="lx-qc-line">0 of 4 done</span></dd>
+      <dt>Graded</dt><dd><a href="#quiz">Unit quiz</a>, 5 questions, one attempt</dd>
+    </dl>
     <div class="objectives card"><h3>In this unit you will</h3><ul><li>Test a system for linearity with superposition</li><li>Use the labels time-invariant, lumped, discrete, SISO and MIMO</li><li>Choose between white-, grey- and black-box models</li></ul></div>
     <section class="lsec"><h2>Key ideas</h2>
     <!-- KEY IDEAS: one <li> per idea -->
@@ -51,6 +59,51 @@
       </ul>
       <figure class="diagram"><img src="../../assets/img/diagrams/cs-classification.svg" alt="A system carries several independent labels at once." loading="lazy"><figcaption>A system carries several independent labels at once.</figcaption></figure>
     </article>
+        <!-- QUICK CHECK (practice, not graded; guide section 35). data-id must be unique and never change.
+       data-type="one"     multiple choice, data-answer = number of the right <li>
+       data-type="num"     number, data-answer + data-tol ("2%" or an absolute value) + optional data-unit-label
+       data-type="predict" choose, lock in, then reveal (data-answer as for "one")
+       data-type="words"   free text, then <div class="qc-key"> key points, <div class="qc-ans"> the notes' answer, <div class="qc-myth">
+       Optional: <ol class="qc-hints"> (shown one by one), <div class="qc-src"> link back to the full lesson. -->
+    <div class="qc" data-type="one" data-id="1.2-a" data-answer="1">
+      <div class="qc-q">A microprocessor speed controller reads the motor speed every 10 ms. Its signals are best described as</div>
+      <ol><li>Discrete (sampled)</li><li>Continuous</li><li>Distributed</li><li>Stochastic</li></ol>
+      <div class="qc-ans">The speed is known only at the sampling instants $x[n]$, which makes the controller a discrete system. The notes use exactly this example.</div>
+      <div class="qc-src"><a href="../../courses/linear-control-systems/01-transfer-functions.html#classes">Lesson 1 · Classifying control systems</a></div>
+    </div>
+    </section>
+    <section class="lsec lx-ex"><h2>Worked example</h2>
+    <!-- WORKED EXAMPLE: Problem, Solution steps (one <li> each), Check -->
+    <div class="lx-example card">
+      <div class="lx-ex-title">Example 1.2 · Test for linearity and time invariance</div>
+      <p><span class="lbl">Problem</span>Classify each system as linear or nonlinear and as time-invariant or time-varying: (a) $y = 3u$, (b) $y = u^2$, (c) $y(t) = 2u(t) - 3t$.</p>
+      <div><span class="lbl">Solution</span><ol>
+        <li>(a) Additivity: $3(u_1 + u_2) = 3u_1 + 3u_2$. Homogeneity: $3(au) = a(3u)$. Both hold, so it is <b>linear</b>. The gain 3 never changes, so it is <b>time-invariant</b>.</li>
+        <li>(b) $(u_1 + u_2)^2 = u_1^2 + 2u_1u_2 + u_2^2 \ne u_1^2 + u_2^2$, so additivity fails: <b>nonlinear</b>. Nothing depends on $t$ directly: <b>time-invariant</b>.</li>
+        <li>(c) The term $-3t$ changes with time on its own, so the system is <b>time-varying</b> (this is the notes' example). It also fails homogeneity, because doubling $u$ does not double $-3t$.</li>
+      </ol></div>
+      <p class="lx-check"><span class="lbl">Check</span>A quick test for linearity: double the input. In (a) the output doubles; in (b) it becomes four times larger, so (b) cannot be linear.</p>
+    </div>
+    <div class="qc" data-type="num" data-id="1.2-b" data-answer="8.62" data-tol="2%" data-unit-label="°C">
+      <div class="qc-q">Use the black-box heater model from the notes, $y \approx 0.31x^2 + 0.046x + 0.64$, to predict the room temperature at valve position $x = 5$.</div>
+      <ol class="qc-hints"><li>Substitute $x = 5$.</li><li>$0.31 \times 25 = 7.75$ and $0.046 \times 5 = 0.23$.</li></ol>
+      <div class="qc-ans">$y = 7.75 + 0.23 + 0.64 = 8.62$ °C, which sits between the measured 6 °C at $x = 4$ and 12 °C at $x = 6$.</div>
+    </div>
+    <div class="qc" data-type="predict" data-id="1.2-c" data-answer="2">
+      <div class="qc-q">The input to $y = u^2$ is doubled. Predict the output.</div>
+      <ol><li>It doubles</li><li>It becomes four times larger</li><li>It stays the same</li></ol>
+      <div class="qc-ans">$(2u)^2 = 4u^2$. Homogeneity fails, so the system is nonlinear. A linear system would have doubled its output.</div>
+    </div>
+    </section>
+        <section class="lsec lx-wrap"><h2>Wrap-up</h2>
+    <div class="qc" data-type="words" data-id="1.2-d">
+      <div class="qc-q">In your own words, explain the difference between white-box, grey-box and black-box models. When would you choose a black box?</div>
+      <div class="qc-key"><ul><li>White box: built from physical laws, with full knowledge of the inside.</li><li>Black box: built only from measured input and output data.</li><li>Grey box: data plus some knowledge of the internal behaviour.</li><li>Choose a black box when the physics is unknown or too complex but measurements are easy.</li></ul></div>
+      <div class="qc-ans">A white-box model comes from physical laws, a black-box model only from input–output data, and a grey-box model mixes the two. A black box suits a plant whose inside is unknown or too complicated, as long as we can measure it, like the room heater in the notes.</div>
+      <div class="qc-myth">“A linear model is wrong because real systems are nonlinear.” Most parts are linear over a limited range of signals, so a linear model is accurate as long as we stay in that range.</div>
+    </div>
+    <div class="lx-takeaways card"><h3>Key takeaways</h3><ul><li>Linear means superposition: additivity and homogeneity.</li><li>Time-invariant means the parameters do not change with time.</li><li>Lumped systems need ODEs; distributed systems need PDEs.</li><li>White, grey and black boxes differ in how much of the inside we know.</li></ul></div>
+    <div class="lx-back"><b>Back to the question</b><p>Yes, with a black-box model fitted to the data. The notes fit $y \approx 0.31x^2 + 0.046x + 0.64$ to six measurements. It predicts well inside the measured range (for example 8.6 °C at $x = 5$), but it explains nothing about the inside and it is nonlinear.</p></div>
     </section>
     <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
     <div class="card"><ul>
@@ -103,6 +156,7 @@
 <script src="course.js"></script>
 <script src="../../assets/js/mooc-config.js"></script>
 <script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/mooc-learn.js"></script>
 <script src="../../assets/js/mooc-cloud.js"></script>
 </body>
 </html>

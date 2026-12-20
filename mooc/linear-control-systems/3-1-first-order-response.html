@@ -31,13 +31,22 @@
   <div class="course-head">
     <div class="eyebrow">Module 3 · Time response · Unit 3.1</div>
     <h1>Test signals and first-order systems</h1>
-    <p>About 10 minutes · short notes, a live simulation, links to the full lesson and a 5-question quiz.</p>
+    <p>About 10 minutes · short notes, a worked example, quick checks, a live simulation, links to the full lesson and a 5-question quiz.</p>
   </div>
 </div></div>
 <main class="wrap lesson-layout">
   <aside class="lside" id="mc-side"></aside>
   <div class="lmain">
     <div class="mc-status" id="mc-status" data-unit="3.1"></div>
+    <!-- STUDY FEATURES (guide section 35): versions bar, the opening question and the unit facts -->
+    <div class="lx-formats" aria-label="Versions of this unit"><span class="lab">Versions</span><span class="on" aria-current="page">Interactive</span><button type="button" class="lx-print" title="Print this unit or save it as a PDF">PDF / print</button><a href="../../courses/linear-control-systems/03-time-domain-analysis.html">Full lesson notes</a><a href="#try">Simulation</a></div>
+    <div class="lx-question"><b>The question</b><p>A thermometer reads 98% of a sudden temperature change after one minute. If the bath then warms steadily at 10 °C per minute, how wrong is the reading?</p></div>
+    <dl class="lx-front">
+      <dt>Prerequisites</dt><dd><a href="2-3-two-masses-and-analogies.html">Unit 2.3 · Two masses, suspension and analogies</a></dd>
+      <dt>Simulation</dt><dd><a href="#try">Try it</a>, live on this page</dd>
+      <dt>Practice</dt><dd>4 quick checks (not graded) · <span id="lx-qc-line">0 of 4 done</span></dd>
+      <dt>Graded</dt><dd><a href="#quiz">Unit quiz</a>, 5 questions, one attempt</dd>
+    </dl>
     <div class="objectives card"><h3>In this unit you will</h3><ul><li>Know the Laplace transforms of the test signals</li><li>Use the time constant of a first-order system</li><li>Find the ramp-following error</li></ul></div>
     <section class="lsec"><h2>Key ideas</h2>
     <!-- KEY IDEAS: one <li> per idea -->
@@ -50,10 +59,55 @@
       </ul>
       <figure class="diagram"><img src="../../assets/img/diagrams/tr-first-order.svg" alt="c(t) = 1 - e^{-t/T}: 63.2% at T, 98% at 4T." loading="lazy"><figcaption>$c(t) = 1 - e^{-t/T}$: 63.2% at $T$, 98% at $4T$.</figcaption></figure>
     </article>
+        <!-- QUICK CHECK (practice, not graded; guide section 35). data-id must be unique and never change.
+       data-type="one"     multiple choice, data-answer = number of the right <li>
+       data-type="num"     number, data-answer + data-tol ("2%" or an absolute value) + optional data-unit-label
+       data-type="predict" choose, lock in, then reveal (data-answer as for "one")
+       data-type="words"   free text, then <div class="qc-key"> key points, <div class="qc-ans"> the notes' answer, <div class="qc-myth">
+       Optional: <ol class="qc-hints"> (shown one by one), <div class="qc-src"> link back to the full lesson. -->
+    <div class="qc" data-type="one" data-id="3.1-a" data-answer="1">
+      <div class="qc-q">The Laplace transform of a unit step $u(t)$ is</div>
+      <ol><li>$1/s$</li><li>$1$</li><li>$1/s^2$</li><li>$s$</li></ol>
+      <div class="qc-ans">$\int_0^\infty e^{-st}dt = 1/s$. The impulse gives 1, the ramp $1/s^2$, the parabola $t^2/2$ gives $1/s^3$.</div>
+      <div class="qc-src"><a href="../../courses/linear-control-systems/03-time-domain-analysis.html#laplace">Lesson 3 · Laplace transforms of the test signals</a></div>
+    </div>
     </section>
-    <section class="lsec mc-try"><h2>Try it</h2>
+    <section class="lsec lx-ex"><h2>Worked example</h2>
+    <!-- WORKED EXAMPLE: Problem, Solution steps (one <li> each), Check -->
+    <div class="lx-example card">
+      <div class="lx-ex-title">Example 3.1 · The lagging thermometer (an exercise from the notes)</div>
+      <p><span class="lbl">Problem</span>A thermometer behaves as $1/(Ts + 1)$ and reads 98% of a step change after 1 minute. Find $T$ and the reading error when the bath temperature rises at 10 °C/min.</p>
+      <div><span class="lbl">Solution</span><ol>
+        <li>98% is reached at $t = 4T$, so $4T = 60$ s and $T = 15$ s $= 0.25$ min.</li>
+        <li>Ramp response: $c(t) = t - T + Te^{-t/T}$ (per unit ramp rate). After the transient, the output lags the input by $T$.</li>
+        <li>Error $= T \times \text{rate} = 0.25 \text{ min} \times 10\ °\text{C/min} = 2.5$ °C.</li>
+      </ol></div>
+      <p class="lx-check"><span class="lbl">Check</span>Units: min × °C/min = °C. And at $t = T = 15$ s a step response would have reached $1 - e^{-1} = 63.2\%$, which is the usual way to read $T$ off a plot.</p>
+    </div>
+    <div class="qc" data-type="num" data-id="3.1-b" data-answer="3.161" data-tol="2%">
+      <div class="qc-q">$G(s) = \dfrac{5}{2s + 1}$ gets a unit step. What is the output at $t = 2$ s?</div>
+      <ol class="qc-hints"><li>Here $T = 2$ s and the DC gain is 5.</li><li>$c(t) = 5(1 - e^{-t/2})$; at $t = T$ it is 63.2% of 5.</li></ol>
+      <div class="qc-ans">$c(2) = 5(1 - e^{-1}) = 5 \times 0.632 = 3.16$.</div>
+    </div>
+    <div class="qc" data-type="predict" data-id="3.1-c" data-answer="1">
+      <div class="qc-q">The thermometer is replaced by one with half the time constant. Predict the ramp-following error.</div>
+      <ol><li>It halves</li><li>It doubles</li><li>It stays the same</li></ol>
+      <div class="qc-ans">The ramp error is $T \times$ rate, so halving $T$ halves the error (1.25 °C here).</div>
+    </div>
+    </section>
+    <section class="lsec mc-try" id="try"><h2>Try it</h2>
     <p class="note">Change the time constant and check the 63% point.</p>
     <div class="sim" data-sim="first-order"></div>
+    </section>
+        <section class="lsec lx-wrap"><h2>Wrap-up</h2>
+    <div class="qc" data-type="words" data-id="3.1-d">
+      <div class="qc-q">In your own words, explain what the time constant $T$ tells you and how you would read it from a measured step response.</div>
+      <div class="qc-key"><ul><li>$T$ measures how fast a first-order system responds.</li><li>At $t = T$ the response reaches 63.2% of its final value.</li><li>It settles (2%) in about $4T$; the initial slope is $1/T$ of the final value per second.</li><li>Read it where the curve crosses 63.2%, or where the initial tangent meets the final value.</li></ul></div>
+      <div class="qc-ans">$T$ is the speed of the system: after one time constant it has covered 63.2% of the change and after $4T$ it is within 2%. On a plot, find where the response crosses 63.2% of its final value, or extend the initial slope until it meets the final value.</div>
+      <div class="qc-myth">“The output has reached its final value at $t = T$.” Only 63.2%; you need about $4T$ to be within 2%.</div>
+    </div>
+    <div class="lx-takeaways card"><h3>Key takeaways</h3><ul><li>Impulse → 1, step → $1/s$, ramp → $1/s^2$, parabola → $1/s^3$.</li><li>$1/(Ts + 1)$: 63.2% at $T$, settles in $4T$, rise time $2.2T$.</li><li>A first-order system lags a ramp by $T$.</li><li>The impulse response is the inverse transform of $G(s)$.</li></ul></div>
+    <div class="lx-back"><b>Back to the question</b><p>About 2.5 °C behind. $4T = 1$ min gives $T = 0.25$ min, and a first-order system lags a ramp by $T$, so the error is $0.25 \times 10 = 2.5$ °C.</p></div>
     </section>
     <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
     <div class="card"><ul>
@@ -102,6 +156,7 @@
 <script src="course.js"></script>
 <script src="../../assets/js/mooc-config.js"></script>
 <script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/mooc-learn.js"></script>
 <script src="../../assets/js/mooc-cloud.js"></script>
 <script src="../../assets/js/sims.js"></script>
 </body>

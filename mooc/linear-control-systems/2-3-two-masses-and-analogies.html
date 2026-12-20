@@ -31,13 +31,22 @@
   <div class="course-head">
     <div class="eyebrow">Module 2 · Mechanical systems · Unit 2.3</div>
     <h1>Two masses, suspension and analogies</h1>
-    <p>About 12 minutes · short notes, a live simulation, links to the full lesson and a 5-question quiz.</p>
+    <p>About 12 minutes · short notes, a worked example, quick checks, a live simulation, links to the full lesson and a 5-question quiz.</p>
   </div>
 </div></div>
 <main class="wrap lesson-layout">
   <aside class="lside" id="mc-side"></aside>
   <div class="lmain">
     <div class="mc-status" id="mc-status" data-unit="2.3"></div>
+    <!-- STUDY FEATURES (guide section 35): versions bar, the opening question and the unit facts -->
+    <div class="lx-formats" aria-label="Versions of this unit"><span class="lab">Versions</span><span class="on" aria-current="page">Interactive</span><button type="button" class="lx-print" title="Print this unit or save it as a PDF">PDF / print</button><a href="../../courses/linear-control-systems/02-mechanical-translational.html">Full lesson notes</a><a href="#try">Simulation</a></div>
+    <div class="lx-question"><b>The question</b><p>A car's road surface rises by 5 cm and stays there. How far does the car body rise in the end, and what decides how harshly it gets there?</p></div>
+    <dl class="lx-front">
+      <dt>Prerequisites</dt><dd><a href="2-2-mass-spring-damper.html">Unit 2.2 · The mass–spring–damper</a></dd>
+      <dt>Simulation</dt><dd><a href="#try">Try it</a>, live on this page</dd>
+      <dt>Practice</dt><dd>4 quick checks (not graded) · <span id="lx-qc-line">0 of 4 done</span></dd>
+      <dt>Graded</dt><dd><a href="#quiz">Unit quiz</a>, 5 questions, one attempt</dd>
+    </dl>
     <div class="objectives card"><h3>In this unit you will</h3><ul><li>Write one equation per mass and solve with matrices</li><li>Model a quarter-car suspension</li><li>Use the force–voltage and force–current analogies</li></ul></div>
     <section class="lsec"><h2>Key ideas</h2>
     <!-- KEY IDEAS: one <li> per idea -->
@@ -50,10 +59,56 @@
       </ul>
       <figure class="diagram"><img src="../../assets/img/diagrams/lcs-two-mass.svg" alt="Two masses coupled by a spring." loading="lazy"><figcaption>Two masses coupled by a spring.</figcaption></figure>
     </article>
+        <!-- QUICK CHECK (practice, not graded; guide section 35). data-id must be unique and never change.
+       data-type="one"     multiple choice, data-answer = number of the right <li>
+       data-type="num"     number, data-answer + data-tol ("2%" or an absolute value) + optional data-unit-label
+       data-type="predict" choose, lock in, then reveal (data-answer as for "one")
+       data-type="words"   free text, then <div class="qc-key"> key points, <div class="qc-ans"> the notes' answer, <div class="qc-myth">
+       Optional: <ol class="qc-hints"> (shown one by one), <div class="qc-src"> link back to the full lesson. -->
+    <div class="qc" data-type="one" data-id="2.3-a" data-answer="1">
+      <div class="qc-q">In the force–current analogy, a damper $B$ corresponds to</div>
+      <ol><li>A conductance $1/R$</li><li>A resistance $R$</li><li>A capacitance $C$</li><li>An inductance $L$</li></ol>
+      <div class="qc-ans">Force–current: force ↔ current, velocity ↔ voltage, so the damper ($f = Bv$) matches a conductance ($i = v/R$).</div>
+      <div class="qc-src"><a href="../../courses/linear-control-systems/02-mechanical-translational.html#rotational">Lesson 2 · Rotational systems and analogies</a></div>
+    </div>
     </section>
-    <section class="lsec mc-try"><h2>Try it</h2>
+    <section class="lsec lx-ex"><h2>Worked example</h2>
+    <!-- WORKED EXAMPLE: Problem, Solution steps (one <li> each), Check -->
+    <div class="lx-example card">
+      <div class="lx-ex-title">Example 2.3 · A quarter-car suspension</div>
+      <p><span class="lbl">Problem</span>A quarter-car has $m = 250$ kg, $k = 10\,000$ N/m and $b = 1000$ N·s/m. Find $X_o/X_i$, $\omega_n$ and $\zeta$ (an exercise from the notes).</p>
+      <div><span class="lbl">Solution</span><ol>
+        <li>The spring and damper act on the relative motion: $m\ddot{x}_o + b(\dot{x}_o - \dot{x}_i) + k(x_o - x_i) = 0$.</li>
+        <li>So $\dfrac{X_o}{X_i} = \dfrac{bs + k}{ms^2 + bs + k} = \dfrac{1000s + 10\,000}{250s^2 + 1000s + 10\,000} = \dfrac{4s + 40}{s^2 + 4s + 40}$.</li>
+        <li>$\omega_n = \sqrt{40} = 6.32$ rad/s.</li>
+        <li>$2\zeta\omega_n = 4$, so $\zeta = 4/(2 \times 6.32) = 0.316$.</li>
+      </ol></div>
+      <p class="lx-check"><span class="lbl">Check</span>DC gain $= 40/40 = 1$, as expected. The zero is at $-k/b = -10$, matching $4s + 40 = 4(s + 10)$.</p>
+    </div>
+    <div class="qc" data-type="num" data-id="2.3-b" data-answer="0.5" data-tol="2%" data-unit-label="mF">
+      <div class="qc-q">In the force–voltage analogue of $M\ddot{x} + B\dot{x} + Kx = f$ with $K = 2000$ N/m, what capacitance is used? Give it in mF.</div>
+      <ol class="qc-hints"><li>Force–voltage: $K \leftrightarrow 1/C$.</li><li>$C = 1/2000$ F.</li></ol>
+      <div class="qc-ans">$1/C = 2000$, so $C = 0.0005$ F $= 0.5$ mF, as in the notes' exercise.</div>
+    </div>
+    <div class="qc" data-type="predict" data-id="2.3-c" data-answer="1">
+      <div class="qc-q">In Example 4 of the notes, spring $K_2$ couples $M_1$ to a frictionless $M_2$, and a constant force pushes $M_1$. Once everything is at rest, how much is $K_2$ stretched?</div>
+      <ol><li>Not at all</li><li>As much as $K_1$</li><li>By $F/K_2$</li></ol>
+      <div class="qc-ans">At rest $M_2$ needs no force (no friction, no acceleration), so $K_2$ carries none and is unstretched. $K_1$ holds the whole force and both masses move by $F/K_1$.</div>
+    </div>
+    </section>
+    <section class="lsec mc-try" id="try"><h2>Try it</h2>
     <p class="note">Change the masses and the coupling spring and watch how both masses respond to a step force.</p>
     <div class="sim" data-sim="two-mass"></div>
+    </section>
+        <section class="lsec lx-wrap"><h2>Wrap-up</h2>
+    <div class="qc" data-type="words" data-id="2.3-d">
+      <div class="qc-q">In your own words, explain why two masses with two springs give a fourth-order characteristic polynomial.</div>
+      <div class="qc-key"><ul><li>Each mass gives a second-order equation (it has $\ddot{y}$).</li><li>Two coupled equations form a 2×2 matrix in $s$.</li><li>The determinant multiplies two quadratics: order 4.</li><li>Physically: two masses store kinetic energy and two springs store potential energy, four energy stores.</li></ul></div>
+      <div class="qc-ans">Each mass contributes a second-order equation; solving them together gives a determinant that is the product of two quadratics, so order 4. Equivalently, the system has four independent energy stores.</div>
+      <div class="qc-myth">“The order equals the number of masses.” Each mass usually adds two to the order, because it has both position and velocity.</div>
+    </div>
+    <div class="lx-takeaways card"><h3>Key takeaways</h3><ul><li>One equation per mass; solve with matrices and Cramer's rule.</li><li>The determinant is the characteristic polynomial.</li><li>Quarter car: $(bs + k)/(ms^2 + bs + k)$, DC gain 1.</li><li>Force–voltage: $M \leftrightarrow L$, $B \leftrightarrow R$, $K \leftrightarrow 1/C$.</li></ul></div>
+    <div class="lx-back"><b>Back to the question</b><p>5 cm: the quarter-car model $\dfrac{bs + k}{ms^2 + bs + k}$ has DC gain 1, so the body follows the road. How harshly it gets there is set by $\omega_n$, $\zeta$ and the damper's zero at $-k/b$.</p></div>
     </section>
     <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
     <div class="card"><ul>
@@ -106,6 +161,7 @@
 <script src="course.js"></script>
 <script src="../../assets/js/mooc-config.js"></script>
 <script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/mooc-learn.js"></script>
 <script src="../../assets/js/mooc-cloud.js"></script>
 <script src="../../assets/js/sims.js"></script>
 </body>

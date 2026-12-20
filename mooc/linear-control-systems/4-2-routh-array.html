@@ -31,13 +31,22 @@
   <div class="course-head">
     <div class="eyebrow">Module 4 · Stability · Unit 4.2</div>
     <h1>The Routh array</h1>
-    <p>About 15 minutes · short notes, a live simulation, links to the full lesson and a 5-question quiz.</p>
+    <p>About 15 minutes · short notes, a worked example, quick checks, a live simulation, links to the full lesson and a 5-question quiz.</p>
   </div>
 </div></div>
 <main class="wrap lesson-layout">
   <aside class="lside" id="mc-side"></aside>
   <div class="lmain">
     <div class="mc-status" id="mc-status" data-unit="4.2"></div>
+    <!-- STUDY FEATURES (guide section 35): versions bar, the opening question and the unit facts -->
+    <div class="lx-formats" aria-label="Versions of this unit"><span class="lab">Versions</span><span class="on" aria-current="page">Interactive</span><button type="button" class="lx-print" title="Print this unit or save it as a PDF">PDF / print</button><a href="../../courses/linear-control-systems/04-stability-routh-hurwitz.html">Full lesson notes</a><a href="#try">Simulation</a></div>
+    <div class="lx-question"><b>The question</b><p>Does $s^3 + s^2 + 2s + 24 = 0$ have any roots in the right half-plane? Can you tell without finding the roots?</p></div>
+    <dl class="lx-front">
+      <dt>Prerequisites</dt><dd><a href="4-1-poles-and-stability.html">Unit 4.1 · Poles and stability</a></dd>
+      <dt>Simulation</dt><dd><a href="#try">Try it</a>, live on this page</dd>
+      <dt>Practice</dt><dd>4 quick checks (not graded) · <span id="lx-qc-line">0 of 4 done</span></dd>
+      <dt>Graded</dt><dd><a href="#quiz">Unit quiz</a>, 5 questions, one attempt</dd>
+    </dl>
     <div class="objectives card"><h3>In this unit you will</h3><ul><li>Build a Routh array</li><li>Count right-half-plane roots from sign changes</li><li>Handle a zero in the first column</li></ul></div>
     <section class="lsec"><h2>Key ideas</h2>
     <!-- KEY IDEAS: one <li> per idea -->
@@ -51,10 +60,57 @@
       </ul>
       <figure class="diagram"><img src="../../assets/img/diagrams/lcs-rh-ex4.svg" alt="A unity loop with gain 1000: Routh shows two right-half-plane poles." loading="lazy"><figcaption>A unity loop with gain 1000: Routh shows two right-half-plane poles.</figcaption></figure>
     </article>
+        <!-- QUICK CHECK (practice, not graded; guide section 35). data-id must be unique and never change.
+       data-type="one"     multiple choice, data-answer = number of the right <li>
+       data-type="num"     number, data-answer + data-tol ("2%" or an absolute value) + optional data-unit-label
+       data-type="predict" choose, lock in, then reveal (data-answer as for "one")
+       data-type="words"   free text, then <div class="qc-key"> key points, <div class="qc-ans"> the notes' answer, <div class="qc-myth">
+       Optional: <ol class="qc-hints"> (shown one by one), <div class="qc-src"> link back to the full lesson. -->
+    <div class="qc" data-type="one" data-id="4.2-a" data-answer="1">
+      <div class="qc-q">Which polynomial fails the necessary condition for stability at a glance?</div>
+      <ol><li>$s^3 + 2s^2 + 4$</li><li>$s^3 + 2s^2 + 3s + 1$</li><li>$s^2 + 5s + 6$</li><li>$s^3 + 6s^2 + 12s + 8$</li></ol>
+      <div class="qc-ans">The $s$ term is missing (its coefficient is zero), so not all coefficients are present: it cannot be stable.</div>
+      <div class="qc-src"><a href="../../courses/linear-control-systems/04-stability-routh-hurwitz.html#routh">Lesson 4 · The Routh–Hurwitz criterion</a></div>
+    </div>
     </section>
-    <section class="lsec mc-try"><h2>Try it</h2>
+    <section class="lsec lx-ex"><h2>Worked example</h2>
+    <!-- WORKED EXAMPLE: Problem, Solution steps (one <li> each), Check -->
+    <div class="lx-example card">
+      <div class="lx-ex-title">Example 4.2 · A fourth-order Routh array (Example 5 in the notes)</div>
+      <p><span class="lbl">Problem</span>How many roots of $2s^4 + s^3 + 3s^2 + 5s + 10 = 0$ lie in the right half-plane?</p>
+      <div><span class="lbl">Solution</span><ol>
+        <li>Rows $s^4$: $2, 3, 10$ and $s^3$: $1, 5, 0$.</li>
+        <li>$s^2$: $\dfrac{(1)(3) - (2)(5)}{1} = -7$ and $\dfrac{(1)(10) - (2)(0)}{1} = 10$.</li>
+        <li>$s^1$: $\dfrac{(-7)(5) - (1)(10)}{-7} = 6.43$.</li>
+        <li>$s^0$: $10$.</li>
+        <li>First column $2, 1, -7, 6.43, 10$: signs $+, +, -, +, +$, so two sign changes and <b>two roots in the right half-plane</b>.</li>
+      </ol></div>
+      <p class="lx-check"><span class="lbl">Check</span>Every coefficient is positive, so the quick necessary test passed, yet the system is unstable. That test is not sufficient above second order; the full array is needed.</p>
+    </div>
+    <div class="qc" data-type="num" data-id="4.2-b" data-answer="10.667" data-tol="1%">
+      <div class="qc-q">For $s^3 + 6s^2 + 12s + 8$, what is the first entry of the $s^1$ row?</div>
+      <ol class="qc-hints"><li>Rows: $s^3$: 1, 12 and $s^2$: 6, 8.</li><li>$b_1 = \dfrac{6 \times 12 - 1 \times 8}{6}$.</li></ol>
+      <div class="qc-ans">$b_1 = 64/6 = 10.67$. No sign changes, so the polynomial is stable; in fact it is $(s + 2)^3$.</div>
+    </div>
+    <div class="qc" data-type="predict" data-id="4.2-c" data-answer="1">
+      <div class="qc-q">For $s^3 + 3s^2 + 3s + 1 + K = 0$, $K$ is raised from 0 to 10. Predict.</div>
+      <ol><li>It becomes unstable once $K$ passes 8</li><li>It stays stable for every $K$</li><li>It is unstable for every $K > 0$</li></ol>
+      <div class="qc-ans">The $s^1$ entry is $(8 - K)/3$, so stability needs $-1 < K < 8$ (Example 3 in the notes). Above 8, two roots cross into the right half-plane.</div>
+    </div>
+    </section>
+    <section class="lsec mc-try" id="try"><h2>Try it</h2>
     <p class="note">Choose an open-loop $G(s)$ and move $K$: the Routh table fills in live and the sign changes are counted. Use it to check your hand working.</p>
     <div class="sim" data-sim="routh"></div>
+    </section>
+        <section class="lsec lx-wrap"><h2>Wrap-up</h2>
+    <div class="qc" data-type="words" data-id="4.2-d">
+      <div class="qc-q">In your own words, say what the Routh array tells you about the roots, and what it does not tell you.</div>
+      <div class="qc-key"><ul><li>It counts the roots in the right half-plane (the number of sign changes in the first column).</li><li>It shows whether any roots are on the $j\omega$ axis (a row of zeros).</li><li>It does not give the root values.</li><li>It works with arithmetic only, so it handles unknown gains like $K$.</li></ul></div>
+      <div class="qc-ans">It tells you how many roots are in the left half-plane, the right half-plane and on the $j\omega$ axis, using only arithmetic, even with a symbolic gain. It does not tell you where the roots are.</div>
+      <div class="qc-myth">“All positive coefficients means stable.” That is only guaranteed up to second order (and for third order you also need $a_2a_1 > a_0a_3$).</div>
+    </div>
+    <div class="lx-takeaways card"><h3>Key takeaways</h3><ul><li>Sign changes in the first column = right-half-plane roots.</li><li>Each entry: a negative 2×2 determinant over the left entry of the row above.</li><li>Rows may be scaled by a positive number.</li><li>Cubic shortcut: all positive and $a_2a_1 > a_0a_3$.</li></ul></div>
+    <div class="lx-back"><b>Back to the question</b><p>Yes, two, and the Routh array shows it with arithmetic alone: the first column reads $1, 1, -22, 24$, two sign changes. (The roots are $-3$ and $1 \pm j2.65$.)</p></div>
     </section>
     <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
     <div class="card"><ul>
@@ -105,6 +161,7 @@
 <script src="course.js"></script>
 <script src="../../assets/js/mooc-config.js"></script>
 <script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/mooc-learn.js"></script>
 <script src="../../assets/js/mooc-cloud.js"></script>
 <script src="../../assets/js/sims.js"></script>
 </body>

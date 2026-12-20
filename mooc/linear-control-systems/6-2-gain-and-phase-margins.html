@@ -31,13 +31,21 @@
   <div class="course-head">
     <div class="eyebrow">Module 6 · Frequency response · Unit 6.2</div>
     <h1>Gain and phase margins</h1>
-    <p>About 12 minutes · short notes, links to the full lesson and a 5-question quiz.</p>
+    <p>About 12 minutes · short notes, a worked example, quick checks, links to the full lesson and a 5-question quiz.</p>
   </div>
 </div></div>
 <main class="wrap lesson-layout">
   <aside class="lside" id="mc-side"></aside>
   <div class="lmain">
     <div class="mc-status" id="mc-status" data-unit="6.2"></div>
+    <!-- STUDY FEATURES (guide section 35): versions bar, the opening question and the unit facts -->
+    <div class="lx-formats" aria-label="Versions of this unit"><span class="lab">Versions</span><span class="on" aria-current="page">Interactive</span><button type="button" class="lx-print" title="Print this unit or save it as a PDF">PDF / print</button><a href="../../courses/linear-control-systems/06-frequency-response.html">Full lesson notes</a></div>
+    <div class="lx-question"><b>The question</b><p>The loop $\dfrac{10}{s(1 + 0.4s)(1 + 0.1s)}$ is stable. But how close is it to the edge, and by how much could the gain rise?</p></div>
+    <dl class="lx-front">
+      <dt>Prerequisites</dt><dd><a href="6-1-bode-plots.html">Unit 6.1 · Frequency response and Bode plots</a></dd>
+      <dt>Practice</dt><dd>4 quick checks (not graded) · <span id="lx-qc-line">0 of 4 done</span></dd>
+      <dt>Graded</dt><dd><a href="#quiz">Unit quiz</a>, 5 questions, one attempt</dd>
+    </dl>
     <div class="objectives card"><h3>In this unit you will</h3><ul><li>Find the gain and phase crossover frequencies</li><li>Compute GM and PM</li><li>Judge how robust a loop is</li></ul></div>
     <section class="lsec"><h2>Key ideas</h2>
     <!-- KEY IDEAS: one <li> per idea -->
@@ -51,6 +59,53 @@
       </ul>
       <figure class="diagram"><img src="../../assets/img/diagrams/lcs-bode-ex.svg" alt="Bode plot with the gain and phase margins marked." loading="lazy"><figcaption>Bode plot with the gain and phase margins marked.</figcaption></figure>
     </article>
+        <!-- QUICK CHECK (practice, not graded; guide section 35). data-id must be unique and never change.
+       data-type="one"     multiple choice, data-answer = number of the right <li>
+       data-type="num"     number, data-answer + data-tol ("2%" or an absolute value) + optional data-unit-label
+       data-type="predict" choose, lock in, then reveal (data-answer as for "one")
+       data-type="words"   free text, then <div class="qc-key"> key points, <div class="qc-ans"> the notes' answer, <div class="qc-myth">
+       Optional: <ol class="qc-hints"> (shown one by one), <div class="qc-src"> link back to the full lesson. -->
+    <div class="qc" data-type="one" data-id="6.2-a" data-answer="1">
+      <div class="qc-q">Which pair of margins describes the most robust loop?</div>
+      <ol><li>GM 10 dB, PM 50°</li><li>GM 1 dB, PM 5°</li><li>GM 20 dB, PM 3°</li><li>GM −2 dB, PM 40°</li></ol>
+      <div class="qc-ans">Good designs aim for $GM \ge 6$ dB and $PM$ between 30° and 60°. A large GM with a tiny PM still rings badly, and a negative GM means unstable.</div>
+      <div class="qc-src"><a href="../../courses/linear-control-systems/06-frequency-response.html#margins">Lesson 6 · Gain margin and phase margin</a></div>
+    </div>
+    </section>
+    <section class="lsec lx-ex"><h2>Worked example</h2>
+    <!-- WORKED EXAMPLE: Problem, Solution steps (one <li> each), Check -->
+    <div class="lx-example card">
+      <div class="lx-ex-title">Example 6.2 · Gain margin of the notes' Bode example</div>
+      <p><span class="lbl">Problem</span>For $G(s) = \dfrac{10}{s(1 + 0.4s)(1 + 0.1s)}$, find the phase crossover frequency and the gain margin.</p>
+      <div><span class="lbl">Solution</span><ol>
+        <li>Phase: $\phi = -90° - \tan^{-1}0.4\omega - \tan^{-1}0.1\omega$.</li>
+        <li>Set $\phi = -180°$: $\tan^{-1}0.4\omega + \tan^{-1}0.1\omega = 90°$, which needs $0.4\omega \times 0.1\omega = 1$, so $\omega_{pc} = 5$ rad/s.</li>
+        <li>$|G(j5)| = \dfrac{10}{5\sqrt{1 + 4}\sqrt{1 + 0.25}} = 0.8$.</li>
+        <li>$GM = 1/0.8 = 1.25$, or $20\log 1.25 = 1.94$ dB.</li>
+        <li>The gain crossover is at 4.46 rad/s, where $\phi = -174.8°$, so $PM = 5.2°$.</li>
+      </ol></div>
+      <p class="lx-check"><span class="lbl">Check</span>At $\omega = 5$: $-90° - 63.4° - 26.6° = -180°$. Both margins are positive but tiny: stable, only just.</p>
+    </div>
+    <div class="qc" data-type="num" data-id="6.2-b" data-answer="1.5" data-tol="2%">
+      <div class="qc-q">$G(s) = \dfrac{4}{s(s + 1)(s + 2)}$ has its phase crossover at $\omega = \sqrt{2}$ rad/s. Find the gain margin as a ratio.</div>
+      <ol class="qc-hints"><li>$|G(j\omega)| = \dfrac{4}{\omega\sqrt{\omega^2 + 1}\sqrt{\omega^2 + 4}}$.</li><li>At $\omega^2 = 2$: $\sqrt{2}\cdot\sqrt{3}\cdot\sqrt{6} = 6$.</li></ol>
+      <div class="qc-ans">$|G(j\sqrt{2})| = 4/6 = 0.667$, so $GM = 1.5$ (3.5 dB).</div>
+    </div>
+    <div class="qc" data-type="predict" data-id="6.2-c" data-answer="1">
+      <div class="qc-q">A minimum-phase loop has a negative phase margin. Predict the closed loop.</div>
+      <ol><li>Unstable</li><li>Stable but slow</li><li>Marginally stable</li></ol>
+      <div class="qc-ans">For a minimum-phase loop both margins must be positive for stability. The type-3 example in the notes has $PM \approx -77°$ and its Nyquist plot encircles $-1$.</div>
+    </div>
+    </section>
+        <section class="lsec lx-wrap"><h2>Wrap-up</h2>
+    <div class="qc" data-type="words" data-id="6.2-d">
+      <div class="qc-q">In your own words, explain what the gain margin and phase margin measure, and why designers aim for a phase margin of 30° to 60°.</div>
+      <div class="qc-key"><ul><li>GM: how much the loop gain can rise (at the phase crossover) before instability.</li><li>PM: how much extra phase lag (at the gain crossover) the loop can take.</li><li>Both are distances from the critical point $-1$.</li><li>Small PM means a lightly damped, oscillatory closed loop; too large usually means a slow one.</li></ul></div>
+      <div class="qc-ans">The gain margin is the factor by which the gain can grow before the loop reaches $-1$; the phase margin is the extra lag it can take. A small phase margin means low damping and large overshoot, so 30° to 60° balances speed against ringing.</div>
+      <div class="qc-myth">“A large gain margin alone guarantees a good response.” With a tiny phase margin the response still rings badly.</div>
+    </div>
+    <div class="lx-takeaways card"><h3>Key takeaways</h3><ul><li>$\omega_{gc}$: $|GH| = 1$. $\omega_{pc}$: $\angle GH = -180°$.</li><li>$GM = 1/|GH(j\omega_{pc})|$; $PM = 180° + \angle GH(j\omega_{gc})$.</li><li>Minimum phase: both positive means stable.</li><li>Aim for $GM \ge 6$ dB and $PM$ of 30° to 60°.</li></ul></div>
+    <div class="lx-back"><b>Back to the question</b><p>Very close: the gain margin is 1.25 (1.94 dB), so a 25% gain increase makes it oscillate, and the phase margin is only 5.2°.</p></div>
     </section>
     <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
     <div class="card"><ul>
@@ -99,6 +154,7 @@
 <script src="course.js"></script>
 <script src="../../assets/js/mooc-config.js"></script>
 <script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/mooc-learn.js"></script>
 <script src="../../assets/js/mooc-cloud.js"></script>
 </body>
 </html>
