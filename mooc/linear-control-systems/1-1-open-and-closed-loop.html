@@ -31,13 +31,21 @@
   <div class="course-head">
     <div class="eyebrow">Module 1 · Control systems and models · Unit 1.1</div>
     <h1>Open loop and closed loop</h1>
-    <p>About 10 minutes · short notes, links to the full lesson and a 5-question quiz.</p>
+    <p>About 10 minutes · short notes, a worked example, quick checks, links to the full lesson and a 5-question quiz.</p>
   </div>
 </div></div>
 <main class="wrap lesson-layout">
   <aside class="lside" id="mc-side"></aside>
   <div class="lmain">
     <div class="mc-status" id="mc-status" data-unit="1.1"></div>
+    <!-- STUDY FEATURES (guide section 35): versions bar, the opening question and the unit facts -->
+    <div class="lx-formats" aria-label="Versions of this unit"><span class="lab">Versions</span><span class="on" aria-current="page">Interactive</span><button type="button" class="lx-print" title="Print this unit or save it as a PDF">PDF / print</button><a href="../../courses/linear-control-systems/01-transfer-functions.html">Full lesson notes</a></div>
+    <div class="lx-question"><b>The question</b><p>A room heater runs at full power for 30 minutes every evening. On a cold, windy night the room ends up 4 °C cooler than usual. What one change would let the heater notice this and fix it by itself?</p></div>
+    <dl class="lx-front">
+      <dt>Prerequisites</dt><dd>None. This is the first unit.</dd>
+      <dt>Practice</dt><dd>4 quick checks (not graded) · <span id="lx-qc-line">0 of 4 done</span></dd>
+      <dt>Graded</dt><dd><a href="#quiz">Unit quiz</a>, 5 questions, one attempt</dd>
+    </dl>
     <div class="objectives card"><h3>In this unit you will</h3><ul><li>Tell an open-loop system from a closed-loop one</li><li>Explain why feedback rejects disturbances</li><li>Name the price paid for feedback</li></ul></div>
     <section class="lsec"><h2>Key ideas</h2>
     <!-- KEY IDEAS: one <li> per idea -->
@@ -51,6 +59,54 @@
       </ul>
       <figure class="diagram"><img src="../../assets/img/diagrams/cs-closed-loop.svg" alt="Closed loop: a sensor feeds the output back and the controller acts on the error." loading="lazy"><figcaption>Closed loop: a sensor feeds the output back and the controller acts on the error.</figcaption></figure>
     </article>
+        <!-- QUICK CHECK (practice, not graded; guide section 35). data-id must be unique and never change.
+       data-type="one"     multiple choice, data-answer = number of the right <li>
+       data-type="num"     number, data-answer + data-tol ("2%" or an absolute value) + optional data-unit-label
+       data-type="predict" choose, lock in, then reveal (data-answer as for "one")
+       data-type="words"   free text, then <div class="qc-key"> key points, <div class="qc-ans"> the notes' answer, <div class="qc-myth">
+       Optional: <ol class="qc-hints"> (shown one by one), <div class="qc-src"> link back to the full lesson. -->
+    <div class="qc" data-type="one" data-id="1.1-a" data-answer="1">
+      <div class="qc-q">A traffic light changes every 60 seconds, however many cars are waiting. It is</div>
+      <ol><li>An open-loop system</li><li>A closed-loop system</li><li>A regulator with feedback</li><li>A servo system</li></ol>
+      <div class="qc-ans">Nothing measures the traffic (the output), so the timing never adapts. Like the toaster and the timer washing machine in the notes, it is open loop.</div>
+      <div class="qc-src"><a href="../../courses/linear-control-systems/01-transfer-functions.html#loops">Lesson 1 · Open loop and closed loop</a></div>
+    </div>
+    </section>
+    <section class="lsec lx-ex"><h2>Worked example</h2>
+    <!-- WORKED EXAMPLE: Problem, Solution steps (one <li> each), Check -->
+    <div class="lx-example card">
+      <div class="lx-ex-title">Example 1.1 · Name the parts of a feedback loop</div>
+      <p><span class="lbl">Problem</span>An electric iron with a bimetallic strip keeps its sole plate at the temperature chosen on the dial. Name the reference, sensor, controller, plant, output and a disturbance, and decide whether the iron is open loop or closed loop.</p>
+      <div><span class="lbl">Solution</span><ol>
+        <li><b>Reference:</b> the temperature set on the dial (it sets how far the strip must bend before the contacts open).</li>
+        <li><b>Sensor and comparator:</b> the bimetallic strip. It bends as the plate heats and compares the actual temperature with the dial setting.</li>
+        <li><b>Controller and actuator:</b> the contacts, which switch the heating element on and off (on/off control).</li>
+        <li><b>Plant and output:</b> the sole plate; the output is its temperature.</li>
+        <li><b>Disturbance:</b> a damp cloth that pulls heat out of the plate.</li>
+        <li>Because the strip measures the output and the heater acts on the difference, the iron is a <b>closed-loop</b> system.</li>
+      </ol></div>
+      <p class="lx-check"><span class="lbl">Check</span>Remove the strip in your head. The element would stay on and the plate would overheat: that is an open loop. Taking the sensor out breaks the loop, so the strip really is the feedback path.</p>
+    </div>
+    <div class="qc" data-type="num" data-id="1.1-b" data-answer="4" data-tol="0.01" data-unit-label="°C">
+      <div class="qc-q">In a closed loop the reference is $r = 50$ °C and the sensor reads $b = 46$ °C. What error $e$ does the controller act on?</div>
+      <ol class="qc-hints"><li>The error is the reference minus the feedback signal.</li><li>$e = r - b$.</li></ol>
+      <div class="qc-ans">$e = r - b = 50 - 46 = 4$ °C. A positive error tells the controller to heat more.</div>
+    </div>
+    <div class="qc" data-type="predict" data-id="1.1-c" data-answer="2">
+      <div class="qc-q">To make a thermostat loop react faster, its gain is raised again and again. Predict what eventually happens.</div>
+      <ol><li>The error becomes exactly zero and the response stays smooth</li><li>The temperature starts to swing and the loop can become unstable</li><li>Nothing changes, because feedback always corrects itself</li></ol>
+      <div class="qc-ans">This is the price of feedback from the notes: more parts, more cost and a possible loss of stability. A very high loop gain overcorrects, the output oscillates, and beyond a limit the oscillation grows. You will find that limit with Routh in Module 4.</div>
+    </div>
+    </section>
+        <section class="lsec lx-wrap"><h2>Wrap-up</h2>
+    <div class="qc" data-type="words" data-id="1.1-d">
+      <div class="qc-q">In your own words, explain why the human body's temperature regulation is a closed-loop system.</div>
+      <div class="qc-key"><ul><li>Something measures the output: receptors sense body temperature.</li><li>It is compared with a set point (about 37 °C).</li><li>Actuators act on the difference: sweating, shivering, blood flow to the skin.</li><li>So it corrects disturbances such as a hot day or exercise.</li></ul></div>
+      <div class="qc-ans">The body measures its own temperature, compares it with its set point and acts on the error (sweating to cool, shivering to warm). Because the output is fed back, disturbances are corrected automatically.</div>
+      <div class="qc-myth">“Automatic” does not mean “closed loop”. A timer washing machine is automatic but open loop: it never measures how clean the clothes are.</div>
+    </div>
+    <div class="lx-takeaways card"><h3>Key takeaways</h3><ul><li>Open loop: the controller never looks at the output, so disturbances go uncorrected.</li><li>Closed loop: sensor, comparison, and action on the error $e = r - b$.</li><li>Feedback gives accuracy and robustness; it costs parts and can cause instability.</li><li>Regulators hold a constant set point; servos follow a changing reference.</li></ul></div>
+    <div class="lx-back"><b>Back to the question</b><p>Add a sensor and a comparison: a thermostat. The timer-driven heater is open loop, so it never sees the room temperature. With a thermostat it becomes a closed loop that acts on the error $e = r - b$ and keeps heating until the room reaches the set point, whatever the wind does.</p></div>
     </section>
     <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
     <div class="card"><ul>
@@ -102,6 +158,7 @@
 <script src="course.js"></script>
 <script src="../../assets/js/mooc-config.js"></script>
 <script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/mooc-learn.js"></script>
 <script src="../../assets/js/mooc-cloud.js"></script>
 </body>
 </html>

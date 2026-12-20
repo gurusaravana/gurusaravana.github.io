@@ -31,13 +31,22 @@
   <div class="course-head">
     <div class="eyebrow">Module 6 · Frequency response · Unit 6.1</div>
     <h1>Frequency response and Bode plots</h1>
-    <p>About 15 minutes · short notes, a live simulation, links to the full lesson and a 5-question quiz.</p>
+    <p>About 15 minutes · short notes, a worked example, quick checks, a live simulation, links to the full lesson and a 5-question quiz.</p>
   </div>
 </div></div>
 <main class="wrap lesson-layout">
   <aside class="lside" id="mc-side"></aside>
   <div class="lmain">
     <div class="mc-status" id="mc-status" data-unit="6.1"></div>
+    <!-- STUDY FEATURES (guide section 35): versions bar, the opening question and the unit facts -->
+    <div class="lx-formats" aria-label="Versions of this unit"><span class="lab">Versions</span><span class="on" aria-current="page">Interactive</span><button type="button" class="lx-print" title="Print this unit or save it as a PDF">PDF / print</button><a href="../../courses/linear-control-systems/06-frequency-response.html">Full lesson notes</a><a href="#try">Simulation</a></div>
+    <div class="lx-question"><b>The question</b><p>A system $G(s) = \dfrac{10}{s + 5}$ is driven by $2\sin 5t$. What comes out once the transients have died away?</p></div>
+    <dl class="lx-front">
+      <dt>Prerequisites</dt><dd><a href="5-3-gain-and-root-contours.html">Unit 5.3 · Choosing a gain and root contours</a></dd>
+      <dt>Simulation</dt><dd><a href="#try">Try it</a>, live on this page</dd>
+      <dt>Practice</dt><dd>4 quick checks (not graded) · <span id="lx-qc-line">0 of 4 done</span></dd>
+      <dt>Graded</dt><dd><a href="#quiz">Unit quiz</a>, 5 questions, one attempt</dd>
+    </dl>
     <div class="objectives card"><h3>In this unit you will</h3><ul><li>Find the steady-state output for a sine input</li><li>Sketch Bode asymptotes factor by factor</li><li>Use decibels</li></ul></div>
     <section class="lsec"><h2>Key ideas</h2>
     <!-- KEY IDEAS: one <li> per idea -->
@@ -51,10 +60,56 @@
       </ul>
       <figure class="diagram"><img src="../../assets/img/diagrams/bode-first-order.svg" alt="Bode plot of a first-order lag: asymptotes and the exact curve." loading="lazy"><figcaption>Bode plot of a first-order lag: asymptotes and the exact curve.</figcaption></figure>
     </article>
+        <!-- QUICK CHECK (practice, not graded; guide section 35). data-id must be unique and never change.
+       data-type="one"     multiple choice, data-answer = number of the right <li>
+       data-type="num"     number, data-answer + data-tol ("2%" or an absolute value) + optional data-unit-label
+       data-type="predict" choose, lock in, then reveal (data-answer as for "one")
+       data-type="words"   free text, then <div class="qc-key"> key points, <div class="qc-ans"> the notes' answer, <div class="qc-myth">
+       Optional: <ol class="qc-hints"> (shown one by one), <div class="qc-src"> link back to the full lesson. -->
+    <div class="qc" data-type="one" data-id="6.1-a" data-answer="1">
+      <div class="qc-q">What is the high-frequency slope of the Bode magnitude of $\dfrac{1}{s(1 + 0.5s)}$?</div>
+      <ol><li>$-40$ dB/decade</li><li>$-20$ dB/decade</li><li>$-60$ dB/decade</li><li>0 dB/decade</li></ol>
+      <div class="qc-ans">The integrator gives $-20$ dB/decade from the start, and the pole adds another $-20$ after its corner at 2 rad/s.</div>
+      <div class="qc-src"><a href="../../courses/linear-control-systems/06-frequency-response.html#bode">Lesson 6 · Bode plots</a></div>
+    </div>
     </section>
-    <section class="lsec mc-try"><h2>Try it</h2>
+    <section class="lsec lx-ex"><h2>Worked example</h2>
+    <!-- WORKED EXAMPLE: Problem, Solution steps (one <li> each), Check -->
+    <div class="lx-example card">
+      <div class="lx-ex-title">Example 6.1 · Steady-state response to a sine (an exercise from the notes)</div>
+      <p><span class="lbl">Problem</span>Find the steady-state output of $G(s) = \dfrac{10}{s + 5}$ for $r(t) = 2\sin 5t$.</p>
+      <div><span class="lbl">Solution</span><ol>
+        <li>Put $s = j\omega = j5$: $G(j5) = \dfrac{10}{5 + j5}$.</li>
+        <li>Magnitude: $|G| = \dfrac{10}{\sqrt{25 + 25}} = \dfrac{10}{7.07} = 1.414$.</li>
+        <li>Phase: $\angle G = -\tan^{-1}(5/5) = -45°$.</li>
+        <li>So $c_{ss}(t) = 2 \times 1.414\sin(5t - 45°) = 2.83\sin(5t - 45°)$.</li>
+      </ol></div>
+      <p class="lx-check"><span class="lbl">Check</span>$\omega = 5$ is the corner frequency of $1/(s + 5)$. There the magnitude is $1/\sqrt{2}$ of the DC gain ($2/\sqrt{2} = 1.414$, i.e. $-3$ dB) and the phase is $-45°$, exactly as the Bode rules say.</p>
+    </div>
+    <div class="qc" data-type="num" data-id="6.1-b" data-answer="26.02" data-tol="2%" data-unit-label="dB">
+      <div class="qc-q">What is the asymptotic Bode magnitude of $G(s) = \dfrac{100(s + 2)}{s(s + 10)}$ at $\omega = 1$ rad/s, in dB?</div>
+      <ol class="qc-hints"><li>Time-constant form: $\dfrac{20(1 + s/2)}{s(1 + s/10)}$.</li><li>Below both corners the asymptote is $20/\omega$; at $\omega = 1$ it is $20\log 20$.</li></ol>
+      <div class="qc-ans">$20\log_{10}20 = 26$ dB (from the notes' exercise; the curve then flattens at 20 dB between 2 and 10 rad/s).</div>
+    </div>
+    <div class="qc" data-type="predict" data-id="6.1-c" data-answer="1">
+      <div class="qc-q">At the corner frequency of $1/(1 + 0.1s)$, what is the exact magnitude?</div>
+      <ol><li>$-3$ dB</li><li>0 dB</li><li>$-20$ dB</li></ol>
+      <div class="qc-ans">At $\omega = 1/T = 10$ rad/s, $|G| = 1/\sqrt{2}$, which is $-3$ dB. The straight-line asymptote says 0 dB, so the corner is where the asymptote is least accurate.</div>
+    </div>
+    </section>
+    <section class="lsec mc-try" id="try"><h2>Try it</h2>
     <p class="note">Change the input frequency and compare input and output sine waves.</p>
     <div class="sim" data-sim="frequency"></div>
+    </section>
+        <section class="lsec lx-wrap"><h2>Wrap-up</h2>
+    <div class="qc" data-type="words" data-id="6.1-d">
+      <div class="qc-q">In your own words, explain why logarithmic scales make Bode plots easy to sketch by hand.</div>
+      <div class="qc-key"><ul><li>$20\log|G_1G_2| = 20\log|G_1| + 20\log|G_2|$: products become sums.</li><li>Phases of factors also add.</li><li>So each factor (gain, integrator, pole, zero, quadratic) is drawn on its own and the plots are added.</li><li>On a log frequency axis each factor's asymptotes are straight lines.</li></ul></div>
+      <div class="qc-ans">Logs turn the product of factors into a sum, and phases add too. So you sketch each simple factor as straight-line asymptotes on a log frequency axis and add them up.</div>
+      <div class="qc-myth">“The phase of $1/(1 + sT)$ jumps from 0° to $-90°$ at the corner.” It changes smoothly over about two decades and is $-45°$ at the corner.</div>
+    </div>
+    <div class="lx-takeaways card"><h3>Key takeaways</h3><ul><li>Sine in, sine out: scaled by $|G(j\omega)|$, shifted by $\angle G(j\omega)$.</li><li>Bode: dB and degrees against $\log\omega$; factors add.</li><li>Each pole: $-20$ dB/decade after its corner; each zero: $+20$.</li><li>At a corner: $-3$ dB and $-45°$ for a simple pole.</li></ul></div>
+    <div class="lx-back"><b>Back to the question</b><p>$c_{ss}(t) = 2.83\sin(5t - 45°)$: the same frequency, scaled by $|G(j5)| = 1.414$ and delayed by $45°$.</p></div>
     </section>
     <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
     <div class="card"><ul>
@@ -104,6 +159,7 @@
 <script src="course.js"></script>
 <script src="../../assets/js/mooc-config.js"></script>
 <script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/mooc-learn.js"></script>
 <script src="../../assets/js/mooc-cloud.js"></script>
 <script src="../../assets/js/sims.js"></script>
 </body>

@@ -31,13 +31,22 @@
   <div class="course-head">
     <div class="eyebrow">Module 2 · Mechanical systems · Unit 2.2</div>
     <h1>The mass–spring–damper</h1>
-    <p>About 12 minutes · short notes, a live simulation, links to the full lesson and a 5-question quiz.</p>
+    <p>About 12 minutes · short notes, a worked example, quick checks, a live simulation, links to the full lesson and a 5-question quiz.</p>
   </div>
 </div></div>
 <main class="wrap lesson-layout">
   <aside class="lside" id="mc-side"></aside>
   <div class="lmain">
     <div class="mc-status" id="mc-status" data-unit="2.2"></div>
+    <!-- STUDY FEATURES (guide section 35): versions bar, the opening question and the unit facts -->
+    <div class="lx-formats" aria-label="Versions of this unit"><span class="lab">Versions</span><span class="on" aria-current="page">Interactive</span><button type="button" class="lx-print" title="Print this unit or save it as a PDF">PDF / print</button><a href="../../courses/linear-control-systems/02-mechanical-translational.html">Full lesson notes</a><a href="#try">Simulation</a></div>
+    <div class="lx-question"><b>The question</b><p>A door closer has a spring that shuts the door and a damper. Why both? What would the door do with the spring alone?</p></div>
+    <dl class="lx-front">
+      <dt>Prerequisites</dt><dd><a href="2-1-mechanical-elements.html">Unit 2.1 · Springs, dampers and masses</a></dd>
+      <dt>Simulation</dt><dd><a href="#try">Try it</a>, live on this page</dd>
+      <dt>Practice</dt><dd>4 quick checks (not graded) · <span id="lx-qc-line">0 of 4 done</span></dd>
+      <dt>Graded</dt><dd><a href="#quiz">Unit quiz</a>, 5 questions, one attempt</dd>
+    </dl>
     <div class="objectives card"><h3>In this unit you will</h3><ul><li>Derive the mass–spring–damper transfer function</li><li>Read $\omega_n$, $\zeta$ and the final displacement from it</li><li>See what a spring in series does</li></ul></div>
     <section class="lsec"><h2>Key ideas</h2>
     <!-- KEY IDEAS: one <li> per idea -->
@@ -51,10 +60,56 @@
       </ul>
       <figure class="diagram"><img src="../../assets/img/diagrams/mass-spring-damper.svg" alt="Mass, spring and damper: f = f_M + f_B + f_K." loading="lazy"><figcaption>Mass, spring and damper: $f = f_M + f_B + f_K$.</figcaption></figure>
     </article>
+        <!-- QUICK CHECK (practice, not graded; guide section 35). data-id must be unique and never change.
+       data-type="one"     multiple choice, data-answer = number of the right <li>
+       data-type="num"     number, data-answer + data-tol ("2%" or an absolute value) + optional data-unit-label
+       data-type="predict" choose, lock in, then reveal (data-answer as for "one")
+       data-type="words"   free text, then <div class="qc-key"> key points, <div class="qc-ans"> the notes' answer, <div class="qc-myth">
+       Optional: <ol class="qc-hints"> (shown one by one), <div class="qc-src"> link back to the full lesson. -->
+    <div class="qc" data-type="one" data-id="2.2-a" data-answer="1">
+      <div class="qc-q">Which single change makes a mass–spring–damper settle with less overshoot?</div>
+      <ol><li>Increase the damper coefficient $B$</li><li>Decrease $B$</li><li>Increase the mass $M$</li><li>Remove the damper</li></ol>
+      <div class="qc-ans">$\zeta = B/(2\sqrt{KM})$ grows with $B$. A larger mass lowers $\zeta$ and gives more overshoot.</div>
+      <div class="qc-src"><a href="../../courses/linear-control-systems/02-mechanical-translational.html#ex2">Lesson 2 · Example 2: mass, spring and damper</a></div>
+    </div>
     </section>
-    <section class="lsec mc-try"><h2>Try it</h2>
+    <section class="lsec lx-ex"><h2>Worked example</h2>
+    <!-- WORKED EXAMPLE: Problem, Solution steps (one <li> each), Check -->
+    <div class="lx-example card">
+      <div class="lx-ex-title">Example 2.2 · Read $\omega_n$, $\zeta$ and the final position</div>
+      <p><span class="lbl">Problem</span>A mass–spring–damper has $M = 2$ kg, $B = 4$ N·s/m and $K = 10$ N/m. Find $X(s)/F(s)$, $\omega_n$, $\zeta$ and the final displacement for a 1 N step force (an exercise from the notes).</p>
+      <div><span class="lbl">Solution</span><ol>
+        <li>$f = M\ddot{x} + B\dot{x} + Kx$, so $\dfrac{X}{F} = \dfrac{1}{2s^2 + 4s + 10} = \dfrac{0.5}{s^2 + 2s + 5}$.</li>
+        <li>Compare with $s^2 + 2\zeta\omega_n s + \omega_n^2$: $\omega_n^2 = 5$, so $\omega_n = 2.24$ rad/s.</li>
+        <li>$2\zeta\omega_n = 2$, so $\zeta = 1/2.24 = 0.447$ (underdamped: a small overshoot).</li>
+        <li>Final value: $x_{ss} = F/K = 1/10 = 0.1$ m.</li>
+      </ol></div>
+      <p class="lx-check"><span class="lbl">Check</span>The formula $\zeta = \dfrac{B}{2\sqrt{KM}} = \dfrac{4}{2\sqrt{20}} = 0.447$ agrees. Final value theorem: $\lim_{s\to0} s\cdot\dfrac{1}{s}\cdot\dfrac{0.5}{s^2 + 2s + 5} = 0.1$ m.</p>
+    </div>
+    <div class="qc" data-type="num" data-id="2.2-b" data-answer="0.2" data-tol="2%">
+      <div class="qc-q">$M = 1$ kg, $B = 2$ N·s/m and $K = 25$ N/m. Find the damping ratio $\zeta$.</div>
+      <ol class="qc-hints"><li>$\omega_n = \sqrt{K/M} = 5$ rad/s.</li><li>$2\zeta\omega_n = B/M = 2$.</li></ol>
+      <div class="qc-ans">$\zeta = \dfrac{B}{2\sqrt{KM}} = \dfrac{2}{2 \times 5} = 0.2$: lightly damped, about 53% overshoot.</div>
+    </div>
+    <div class="qc" data-type="predict" data-id="2.2-c" data-answer="1">
+      <div class="qc-q">A steady 50 N force pushes a mass held by a 500 N/m spring and a damper. Predict where the mass settles.</div>
+      <ol><li>At 0.1 m</li><li>It depends on the size of the damper</li><li>It never settles; it keeps moving</li></ol>
+      <div class="qc-ans">At rest the velocity and acceleration are zero, so only the spring holds the force: $x_{ss} = F/K = 50/500 = 0.1$ m. The damper only decides how the mass gets there.</div>
+    </div>
+    </section>
+    <section class="lsec mc-try" id="try"><h2>Try it</h2>
     <p class="note">Change the mass, damping and stiffness and watch the response.</p>
     <div class="sim" data-sim="spring"></div>
+    </section>
+        <section class="lsec lx-wrap"><h2>Wrap-up</h2>
+    <div class="qc" data-type="words" data-id="2.2-d">
+      <div class="qc-q">In your own words, explain why the final displacement of a mass–spring–damper does not depend on $M$ or $B$.</div>
+      <div class="qc-key"><ul><li>In steady state the mass is at rest.</li><li>Then $\dot{x} = 0$ and $\ddot{x} = 0$, so the damper and inertia forces vanish.</li><li>Only the spring balances the applied force: $Kx = F$.</li><li>$M$ and $B$ change the transient (speed, overshoot), not the end point.</li></ul></div>
+      <div class="qc-ans">Once the mass stops, the damper force $B\dot{x}$ and the inertia force $M\ddot{x}$ are both zero, so the spring alone holds the force and $x_{ss} = F/K$. Mass and damping only shape the journey.</div>
+      <div class="qc-myth">“A bigger damper makes the mass settle at a smaller displacement.” It settles more slowly and smoothly, but at the same $F/K$.</div>
+    </div>
+    <div class="lx-takeaways card"><h3>Key takeaways</h3><ul><li>$X/F = 1/(Ms^2 + Bs + K)$.</li><li>$\omega_n = \sqrt{K/M}$ and $\zeta = B/(2\sqrt{KM})$.</li><li>Final displacement for a step force: $F/K$.</li><li>A force through a spring onto a mass with friction gives $1/[s(Ms + B)]$: steady speed $F/B$.</li></ul></div>
+    <div class="lx-back"><b>Back to the question</b><p>With the spring alone the door would swing past and oscillate. The damper adds damping ($\zeta = B/2\sqrt{KM}$) so the door closes without bouncing, while the spring still decides where it ends up.</p></div>
     </section>
     <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
     <div class="card"><ul>
@@ -105,6 +160,7 @@
 <script src="course.js"></script>
 <script src="../../assets/js/mooc-config.js"></script>
 <script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/mooc-learn.js"></script>
 <script src="../../assets/js/mooc-cloud.js"></script>
 <script src="../../assets/js/sims.js"></script>
 </body>

@@ -31,13 +31,21 @@
   <div class="course-head">
     <div class="eyebrow">Module 1 · Control systems and models · Unit 1.4</div>
     <h1>Block diagrams and Mason's rule</h1>
-    <p>About 15 minutes · short notes, links to the full lesson and a 5-question quiz.</p>
+    <p>About 15 minutes · short notes, a worked example, quick checks, links to the full lesson and a 5-question quiz.</p>
   </div>
 </div></div>
 <main class="wrap lesson-layout">
   <aside class="lside" id="mc-side"></aside>
   <div class="lmain">
     <div class="mc-status" id="mc-status" data-unit="1.4"></div>
+    <!-- STUDY FEATURES (guide section 35): versions bar, the opening question and the unit facts -->
+    <div class="lx-formats" aria-label="Versions of this unit"><span class="lab">Versions</span><span class="on" aria-current="page">Interactive</span><button type="button" class="lx-print" title="Print this unit or save it as a PDF">PDF / print</button><a href="../../courses/linear-control-systems/01-transfer-functions.html">Full lesson notes</a></div>
+    <div class="lx-question"><b>The question</b><p>A loop has an inner feedback path around one block and an outer feedback path around everything. How do you get a single transfer function $C/R$ without solving simultaneous equations?</p></div>
+    <dl class="lx-front">
+      <dt>Prerequisites</dt><dd><a href="1-3-transfer-functions.html">Unit 1.3 · Transfer functions</a></dd>
+      <dt>Practice</dt><dd>4 quick checks (not graded) · <span id="lx-qc-line">0 of 4 done</span></dd>
+      <dt>Graded</dt><dd><a href="#quiz">Unit quiz</a>, 5 questions, one attempt</dd>
+    </dl>
     <div class="objectives card"><h3>In this unit you will</h3><ul><li>Reduce cascade, parallel and feedback blocks</li><li>Write the characteristic equation of a loop</li><li>Apply Mason's gain formula</li></ul></div>
     <section class="lsec"><h2>Key ideas</h2>
     <!-- KEY IDEAS: one <li> per idea -->
@@ -51,6 +59,52 @@
       </ul>
       <figure class="diagram"><img src="../../assets/img/diagrams/bd-canonical.svg" alt="The canonical feedback loop: forward path G, feedback path H." loading="lazy"><figcaption>The canonical feedback loop: forward path $G$, feedback path $H$.</figcaption></figure>
     </article>
+        <!-- QUICK CHECK (practice, not graded; guide section 35). data-id must be unique and never change.
+       data-type="one"     multiple choice, data-answer = number of the right <li>
+       data-type="num"     number, data-answer + data-tol ("2%" or an absolute value) + optional data-unit-label
+       data-type="predict" choose, lock in, then reveal (data-answer as for "one")
+       data-type="words"   free text, then <div class="qc-key"> key points, <div class="qc-ans"> the notes' answer, <div class="qc-myth">
+       Optional: <ol class="qc-hints"> (shown one by one), <div class="qc-src"> link back to the full lesson. -->
+    <div class="qc" data-type="one" data-id="1.4-a" data-answer="1">
+      <div class="qc-q">A <b>positive</b> feedback loop has forward path $G$ and feedback path $H$. It reduces to</div>
+      <ol><li>$\dfrac{G}{1 - GH}$</li><li>$\dfrac{G}{1 + GH}$</li><li>$\dfrac{GH}{1 - GH}$</li><li>$\dfrac{1}{1 - GH}$</li></ol>
+      <div class="qc-ans">The notes write $\dfrac{G}{1 \pm GH}$ with the upper sign for negative feedback, so positive feedback gives $\dfrac{G}{1 - GH}$.</div>
+      <div class="qc-src"><a href="../../courses/linear-control-systems/01-transfer-functions.html#bd">Lesson 1 · Block diagrams</a></div>
+    </div>
+    </section>
+    <section class="lsec lx-ex"><h2>Worked example</h2>
+    <!-- WORKED EXAMPLE: Problem, Solution steps (one <li> each), Check -->
+    <div class="lx-example card">
+      <div class="lx-ex-title">Example 1.4 · Inner loop, outer loop, and a Mason check</div>
+      <p><span class="lbl">Problem</span>$G_1$ and $G_2$ are in cascade. A negative feedback $H$ goes around $G_2$ only, and unity negative feedback goes around the whole forward path. Find $C/R$.</p>
+      <div><span class="lbl">Solution</span><ol>
+        <li>Inner loop: $\dfrac{G_2}{1 + G_2H}$.</li>
+        <li>Cascade with $G_1$: $\dfrac{G_1G_2}{1 + G_2H}$.</li>
+        <li>Outer unity loop: $\dfrac{C}{R} = \dfrac{\dfrac{G_1G_2}{1 + G_2H}}{1 + \dfrac{G_1G_2}{1 + G_2H}} = \dfrac{G_1G_2}{1 + G_2H + G_1G_2}$.</li>
+        <li>Characteristic equation: $1 + G_2H + G_1G_2 = 0$.</li>
+      </ol></div>
+      <p class="lx-check"><span class="lbl">Check</span>Mason: one forward path $P_1 = G_1G_2$; loops $L_1 = -G_2H$ and $L_2 = -G_1G_2$. They share $G_2$, so they touch: $\Delta = 1 + G_2H + G_1G_2$ and $\Delta_1 = 1$. Same result.</p>
+    </div>
+    <div class="qc" data-type="num" data-id="1.4-b" data-answer="0.5714" data-tol="2%">
+      <div class="qc-q">In the worked example take $G_1 = 4$, $G_2 = \dfrac{1}{s + 2}$ and $H = 1$. What is the closed-loop DC gain?</div>
+      <ol class="qc-hints"><li>Multiply top and bottom of $\dfrac{G_1G_2}{1 + G_2H + G_1G_2}$ by $(s + 2)$.</li><li>You should get $\dfrac{4}{s + 7}$; now set $s = 0$.</li></ol>
+      <div class="qc-ans">$\dfrac{C}{R} = \dfrac{4}{(s + 2) + 1 + 4} = \dfrac{4}{s + 7}$, so the DC gain is $4/7 = 0.571$.</div>
+    </div>
+    <div class="qc" data-type="predict" data-id="1.4-c" data-answer="2">
+      <div class="qc-q">Two loops of a signal flow graph share a node. Predict: does the product $L_1L_2$ appear in $\Delta$?</div>
+      <ol><li>Yes, as $+L_1L_2$</li><li>No, because the loops touch</li><li>Yes, as $-L_1L_2$</li></ol>
+      <div class="qc-ans">Products in $\Delta$ are taken only over loops that do not touch. Touching loops appear only in the single sum $-\sum L_i$.</div>
+    </div>
+    </section>
+        <section class="lsec lx-wrap"><h2>Wrap-up</h2>
+    <div class="qc" data-type="words" data-id="1.4-d">
+      <div class="qc-q">In your own words, explain why the characteristic equation $1 + G(s)H(s) = 0$ matters so much.</div>
+      <div class="qc-key"><ul><li>It is the denominator of the closed-loop transfer function set to zero.</li><li>Its roots are the closed-loop poles.</li><li>The poles decide stability and the shape of the transient.</li><li>So most of the course (Routh, root locus, Nyquist) studies this one equation.</li></ul></div>
+      <div class="qc-ans">Its roots are the closed-loop poles. Where those poles sit decides whether the loop is stable and how fast and how oscillatory its response is, so stability tests and design methods all work on this equation.</div>
+      <div class="qc-myth">“The characteristic equation comes from the numerator.” It comes from the denominator; the numerator gives the zeros.</div>
+    </div>
+    <div class="lx-takeaways card"><h3>Key takeaways</h3><ul><li>Cascade multiplies, parallel adds, a negative loop gives $G/(1 + GH)$.</li><li>Move summing and pick-off points to untangle overlapping loops.</li><li>Mason: $T = \frac{1}{\Delta}\sum P_k\Delta_k$, with products only of non-touching loops.</li><li>$1 + GH = 0$ gives the closed-loop poles.</li></ul></div>
+    <div class="lx-back"><b>Back to the question</b><p>Reduce from the inside out: close the inner loop with $G/(1 + GH)$, combine the cascade, then close the outer loop. Mason's rule gives the same answer in one step, which is a good way to check.</p></div>
     </section>
     <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
     <div class="card"><ul>
@@ -102,6 +156,7 @@
 <script src="course.js"></script>
 <script src="../../assets/js/mooc-config.js"></script>
 <script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/mooc-learn.js"></script>
 <script src="../../assets/js/mooc-cloud.js"></script>
 </body>
 </html>

@@ -31,13 +31,22 @@
   <div class="course-head">
     <div class="eyebrow">Module 5 · Root locus · Unit 5.3</div>
     <h1>Choosing a gain and root contours</h1>
-    <p>About 12 minutes · short notes, a live simulation, links to the full lesson and a 5-question quiz.</p>
+    <p>About 12 minutes · short notes, a worked example, quick checks, a live simulation, links to the full lesson and a 5-question quiz.</p>
   </div>
 </div></div>
 <main class="wrap lesson-layout">
   <aside class="lside" id="mc-side"></aside>
   <div class="lmain">
     <div class="mc-status" id="mc-status" data-unit="5.3"></div>
+    <!-- STUDY FEATURES (guide section 35): versions bar, the opening question and the unit facts -->
+    <div class="lx-formats" aria-label="Versions of this unit"><span class="lab">Versions</span><span class="on" aria-current="page">Interactive</span><button type="button" class="lx-print" title="Print this unit or save it as a PDF">PDF / print</button><a href="../../courses/linear-control-systems/05-root-locus.html">Full lesson notes</a><a href="#try">Simulation</a></div>
+    <div class="lx-question"><b>The question</b><p>A design asks for a damping ratio of 0.5 in the loop $K/[s(s + 4)]$. Which gain gives it, and what will the settling time be?</p></div>
+    <dl class="lx-front">
+      <dt>Prerequisites</dt><dd><a href="5-2-root-locus-rules.html">Unit 5.2 · Sketching rules</a></dd>
+      <dt>Simulation</dt><dd><a href="#try">Try it</a>, live on this page</dd>
+      <dt>Practice</dt><dd>4 quick checks (not graded) · <span id="lx-qc-line">0 of 4 done</span></dd>
+      <dt>Graded</dt><dd><a href="#quiz">Unit quiz</a>, 5 questions, one attempt</dd>
+    </dl>
     <div class="objectives card"><h3>In this unit you will</h3><ul><li>Pick a gain for a damping ratio</li><li>Explain what a larger gain does to the response</li><li>Draw a locus for a parameter other than $K$</li></ul></div>
     <section class="lsec"><h2>Key ideas</h2>
     <!-- KEY IDEAS: one <li> per idea -->
@@ -50,10 +59,56 @@
       </ul>
       <figure class="diagram"><img src="../../assets/img/diagrams/lcs-rl-tau.svg" alt="A root contour: the poles move round a circle as \tau grows." loading="lazy"><figcaption>A root contour: the poles move round a circle as $\tau$ grows.</figcaption></figure>
     </article>
+        <!-- QUICK CHECK (practice, not graded; guide section 35). data-id must be unique and never change.
+       data-type="one"     multiple choice, data-answer = number of the right <li>
+       data-type="num"     number, data-answer + data-tol ("2%" or an absolute value) + optional data-unit-label
+       data-type="predict" choose, lock in, then reveal (data-answer as for "one")
+       data-type="words"   free text, then <div class="qc-key"> key points, <div class="qc-ans"> the notes' answer, <div class="qc-myth">
+       Optional: <ol class="qc-hints"> (shown one by one), <div class="qc-src"> link back to the full lesson. -->
+    <div class="qc" data-type="one" data-id="5.3-a" data-answer="1">
+      <div class="qc-q">Which parameter can be studied with a root contour?</div>
+      <ol><li>Any parameter that enters the characteristic equation linearly</li><li>Only the controller gain $K$</li><li>Only a time delay</li><li>Only parameters of the sensor</li></ol>
+      <div class="qc-ans">Rewrite the characteristic equation as $1 + \tau F(s) = 0$ and draw a locus in $\tau$, as in the notes' example with the zero's time constant.</div>
+      <div class="qc-src"><a href="../../courses/linear-control-systems/05-root-locus.html#contour">Lesson 5 · Root contours</a></div>
+    </div>
     </section>
-    <section class="lsec mc-try"><h2>Try it</h2>
+    <section class="lsec lx-ex"><h2>Worked example</h2>
+    <!-- WORKED EXAMPLE: Problem, Solution steps (one <li> each), Check -->
+    <div class="lx-example card">
+      <div class="lx-ex-title">Example 5.3 · Choosing a gain for a damping ratio</div>
+      <p><span class="lbl">Problem</span>For $\dfrac{K}{s(s + 4)}$ with unity feedback, find the gain that gives $\zeta = 0.5$, using the root locus.</p>
+      <div><span class="lbl">Solution</span><ol>
+        <li>The locus: poles 0 and $-4$ meet at $-2$ ($K = 4$), then go straight up and down the line $\text{Re}\,s = -2$.</li>
+        <li>Draw the $\zeta = 0.5$ line from the origin at $\theta = \cos^{-1}0.5 = 60°$ from the negative real axis.</li>
+        <li>It meets $\text{Re}\,s = -2$ at $s = -2 \pm j2\tan 60° = -2 \pm j3.46$.</li>
+        <li>Magnitude condition: $K = |s|\,|s + 4| = 4 \times 4 = 16$ (both distances are $\sqrt{4 + 12} = 4$).</li>
+      </ol></div>
+      <p class="lx-check"><span class="lbl">Check</span>$s^2 + 4s + 16$: $\omega_n = 4$, $2\zeta\omega_n = 4$ gives $\zeta = 0.5$. The overshoot is 16.3%.</p>
+    </div>
+    <div class="qc" data-type="num" data-id="5.3-b" data-answer="0.4325" data-tol="2%">
+      <div class="qc-q">For the root contour in the notes, $s^2 + 2s + 10 + 10\tau s = 0$, what value of $\tau$ makes the two roots meet on the real axis (critical damping)?</div>
+      <ol class="qc-hints"><li>Equal roots need the discriminant to be zero: $(2 + 10\tau)^2 = 40$.</li><li>$2 + 10\tau = \sqrt{40} = 6.32$.</li></ol>
+      <div class="qc-ans">$\tau = (6.325 - 2)/10 = 0.43$, matching the break-in at $s = -3.16$ in the notes.</div>
+    </div>
+    <div class="qc" data-type="predict" data-id="5.3-c" data-answer="1">
+      <div class="qc-q">For $\dfrac{K}{s(s + 4)}$, $K$ is raised from 16 to 64. Predict the 2% settling time.</div>
+      <ol><li>It stays about the same (2 s)</li><li>It halves</li><li>It doubles</li></ol>
+      <div class="qc-ans">For $K > 4$ the poles stay at real part $-2$, so $t_s = 4/2 = 2$ s is unchanged. Only the overshoot grows ($\zeta$ falls to 0.25).</div>
+    </div>
+    </section>
+    <section class="lsec mc-try" id="try"><h2>Try it</h2>
     <p class="note">Move $K$ and watch how the damping of the closed-loop poles changes along the locus.</p>
     <div class="sim" data-sim="root-locus"></div>
+    </section>
+        <section class="lsec lx-wrap"><h2>Wrap-up</h2>
+    <div class="qc" data-type="words" data-id="5.3-d">
+      <div class="qc-q">In your own words, explain why changing the gain alone is sometimes not enough to meet a design.</div>
+      <div class="qc-key"><ul><li>Changing $K$ only moves the poles along the existing locus.</li><li>If the locus never passes through the desired pole positions, no gain can put the poles there.</li><li>Example: for $K/[s(s + 2)]$ the real part is stuck at $-1$, so the settling time cannot be shortened.</li><li>Then a compensator (extra poles and zeros) is needed to reshape the locus.</li></ul></div>
+      <div class="qc-ans">A gain change only slides the poles along the locus. If the speed or damping you need lies off the locus (for $K/[s(s + 2)]$ the real part never moves past $-1$), you must add poles and zeros, a compensator, to bend the locus through the desired point.</div>
+      <div class="qc-myth">“A higher gain always makes the response faster.” Here the settling time does not change; only the overshoot grows.</div>
+    </div>
+    <div class="lx-takeaways card"><h3>Key takeaways</h3><ul><li>For a damping ratio: draw the $\cos^{-1}\zeta$ line and find where it meets the locus.</li><li>Use the magnitude condition for $K$ there.</li><li>Root contours handle any parameter that enters linearly.</li><li>If the locus misses the target, add a compensator.</li></ul></div>
+    <div class="lx-back"><b>Back to the question</b><p>$K = 16$. The poles are then $-2 \pm j3.46$ with $\omega_n = 4$ rad/s, and the 2% settling time is $4/(\zeta\omega_n) = 4/2 = 2$ s.</p></div>
     </section>
     <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
     <div class="card"><ul>
@@ -103,6 +158,7 @@
 <script src="course.js"></script>
 <script src="../../assets/js/mooc-config.js"></script>
 <script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/mooc-learn.js"></script>
 <script src="../../assets/js/mooc-cloud.js"></script>
 <script src="../../assets/js/sims.js"></script>
 </body>

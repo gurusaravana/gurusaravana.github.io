@@ -31,13 +31,22 @@
   <div class="course-head">
     <div class="eyebrow">Module 3 · Time response · Unit 3.3</div>
     <h1>Steady-state error</h1>
-    <p>About 12 minutes · short notes, a live simulation, links to the full lesson and a 5-question quiz.</p>
+    <p>About 12 minutes · short notes, a worked example, quick checks, a live simulation, links to the full lesson and a 5-question quiz.</p>
   </div>
 </div></div>
 <main class="wrap lesson-layout">
   <aside class="lside" id="mc-side"></aside>
   <div class="lmain">
     <div class="mc-status" id="mc-status" data-unit="3.3"></div>
+    <!-- STUDY FEATURES (guide section 35): versions bar, the opening question and the unit facts -->
+    <div class="lx-formats" aria-label="Versions of this unit"><span class="lab">Versions</span><span class="on" aria-current="page">Interactive</span><button type="button" class="lx-print" title="Print this unit or save it as a PDF">PDF / print</button><a href="../../courses/linear-control-systems/03-time-domain-analysis.html">Full lesson notes</a><a href="#try">Simulation</a></div>
+    <div class="lx-question"><b>The question</b><p>The loop $G(s) = \dfrac{100(0.3s + 1)}{(0.5s + 1)(s^2 + 2s + 5)}$ with unity feedback is asked to follow a unit step. Does the output reach 1? If not, how far off is it?</p></div>
+    <dl class="lx-front">
+      <dt>Prerequisites</dt><dd><a href="3-2-second-order-response.html">Unit 3.2 · Second-order systems and specifications</a></dd>
+      <dt>Simulation</dt><dd><a href="#try">Try it</a>, live on this page</dd>
+      <dt>Practice</dt><dd>4 quick checks (not graded) · <span id="lx-qc-line">0 of 4 done</span></dd>
+      <dt>Graded</dt><dd><a href="#quiz">Unit quiz</a>, 5 questions, one attempt</dd>
+    </dl>
     <div class="objectives card"><h3>In this unit you will</h3><ul><li>Find the type of a unity-feedback loop</li><li>Compute $K_p$, $K_v$ and $K_a$</li><li>Use the error table, after checking stability</li></ul></div>
     <section class="lsec"><h2>Key ideas</h2>
     <!-- KEY IDEAS: one <li> per idea -->
@@ -51,10 +60,57 @@
       </ul>
       <figure class="diagram"><img src="../../assets/img/diagrams/sse-loops.svg" alt="e_{ss} = \lim_{s\to0} sE(s)." loading="lazy"><figcaption>$e_{ss} = \lim_{s\to0} sE(s)$.</figcaption></figure>
     </article>
+        <!-- QUICK CHECK (practice, not graded; guide section 35). data-id must be unique and never change.
+       data-type="one"     multiple choice, data-answer = number of the right <li>
+       data-type="num"     number, data-answer + data-tol ("2%" or an absolute value) + optional data-unit-label
+       data-type="predict" choose, lock in, then reveal (data-answer as for "one")
+       data-type="words"   free text, then <div class="qc-key"> key points, <div class="qc-ans"> the notes' answer, <div class="qc-myth">
+       Optional: <ol class="qc-hints"> (shown one by one), <div class="qc-src"> link back to the full lesson. -->
+    <div class="qc" data-type="one" data-id="3.3-a" data-answer="1">
+      <div class="qc-q">What is the type of $G(s) = \dfrac{10}{s(s + 1)(s + 5)}$?</div>
+      <ol><li>Type 1</li><li>Type 0</li><li>Type 2</li><li>Type 3</li></ol>
+      <div class="qc-ans">One open-loop pole at the origin (one integrator), so type 1.</div>
+      <div class="qc-src"><a href="../../courses/linear-control-systems/03-time-domain-analysis.html#sse">Lesson 3 · Steady-state error</a></div>
+    </div>
     </section>
-    <section class="lsec mc-try"><h2>Try it</h2>
+    <section class="lsec lx-ex"><h2>Worked example</h2>
+    <!-- WORKED EXAMPLE: Problem, Solution steps (one <li> each), Check -->
+    <div class="lx-example card">
+      <div class="lx-ex-title">Example 3.3 · The class example: stability first, then the error</div>
+      <p><span class="lbl">Problem</span>Unity feedback with $G(s) = \dfrac{100(0.3s + 1)}{(0.5s + 1)(s^2 + 2s + 5)}$. Find the steady-state errors for a unit step and a unit ramp.</p>
+      <div><span class="lbl">Solution</span><ol>
+        <li><b>Stability first.</b> Characteristic polynomial: $(0.5s + 1)(s^2 + 2s + 5) + 100(0.3s + 1) = 0.5s^3 + 2s^2 + 34.5s + 105$.</li>
+        <li>All coefficients are positive and $2 \times 34.5 = 69 > 0.5 \times 105 = 52.5$, so the closed loop is stable and the final value theorem may be used.</li>
+        <li>No pole at the origin: <b>type 0</b>. $K_p = G(0) = 100/5 = 20$.</li>
+        <li>Step: $e_{ss} = \dfrac{1}{1 + K_p} = \dfrac{1}{21} = 0.0476$.</li>
+        <li>Ramp: $K_v = \lim_{s\to0} sG(s) = 0$, so $e_{ss} = \infty$.</li>
+      </ol></div>
+      <p class="lx-check"><span class="lbl">Check</span>The output settles at $1 - 1/21 = 20/21$, which is also the closed-loop DC gain $\dfrac{G(0)}{1 + G(0)} = \dfrac{20}{21}$.</p>
+    </div>
+    <div class="qc" data-type="num" data-id="3.3-b" data-answer="0.5" data-tol="2%">
+      <div class="qc-q">Unity feedback, $G(s) = \dfrac{10}{s(s + 1)(s + 5)}$, unit ramp input. Find $e_{ss}$ (the loop is stable).</div>
+      <ol class="qc-hints"><li>$K_v = \lim_{s\to0} sG(s)$.</li><li>$K_v = 10/(1 \times 5) = 2$, and $e_{ss} = 1/K_v$.</li></ol>
+      <div class="qc-ans">$K_v = 2$, so $e_{ss} = 0.5$. Stability check: $s^3 + 6s^2 + 5s + 10$ has $6 \times 5 = 30 > 10$.</div>
+    </div>
+    <div class="qc" data-type="predict" data-id="3.3-c" data-answer="2">
+      <div class="qc-q">An integrator is added to the class example: $G(s) = \dfrac{100(0.3s + 1)}{s(0.5s + 1)(s^2 + 2s + 5)}$. Predict what happens.</div>
+      <ol><li>Every error improves and the loop is still fine</li><li>The step error should vanish, but the loop becomes unstable</li><li>Nothing changes</li></ol>
+      <div class="qc-ans">On paper the step error becomes 0 and the ramp error 0.05. But the new characteristic polynomial $0.5s^4 + 2s^3 + 4.5s^2 + 35s + 100$ has two sign changes in its Routh column: the loop is unstable, so those errors mean nothing. (Exercise 5 in the notes.)</div>
+    </div>
+    </section>
+    <section class="lsec mc-try" id="try"><h2>Try it</h2>
     <p class="note">Change the loop and the input and watch the error settle (or grow).</p>
     <div class="sim" data-sim="steady-state-error"></div>
+    </section>
+        <section class="lsec lx-wrap"><h2>Wrap-up</h2>
+    <div class="qc" data-type="words" data-id="3.3-d">
+      <div class="qc-q">In your own words, explain why you must check stability before using $e_{ss} = \lim_{s\to0} sE(s)$.</div>
+      <div class="qc-key"><ul><li>The final value theorem assumes the signal actually settles.</li><li>An unstable loop has a growing response, so there is no final value.</li><li>The formula would still return a number, but it would be wrong.</li><li>So check with Routh (or the cubic rule) first.</li></ul></div>
+      <div class="qc-ans">The final value theorem only holds when the closed loop is stable. If it is unstable, the error grows without bound, yet the limit still produces a tidy number that means nothing.</div>
+      <div class="qc-myth">“More integrators always make a better controller.” Each integrator removes one kind of error, but it also adds phase lag and pushes the loop toward instability.</div>
+    </div>
+    <div class="lx-takeaways card"><h3>Key takeaways</h3><ul><li>$e_{ss} = \lim_{s\to0} sR(s)/(1 + G(s))$, only for a stable loop.</li><li>Type = number of open-loop poles at the origin.</li><li>Step $1/(1 + K_p)$, ramp $1/K_v$, parabola $1/K_a$.</li><li>Integrators remove error but threaten stability.</li></ul></div>
+    <div class="lx-back"><b>Back to the question</b><p>No. It is stable and type 0 with $K_p = 20$, so it settles at $20/21$ with a steady-state error of $1/21 = 0.0476$, about 4.8%.</p></div>
     </section>
     <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
     <div class="card"><ul>
@@ -103,6 +159,7 @@
 <script src="course.js"></script>
 <script src="../../assets/js/mooc-config.js"></script>
 <script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/mooc-learn.js"></script>
 <script src="../../assets/js/mooc-cloud.js"></script>
 <script src="../../assets/js/sims.js"></script>
 </body>

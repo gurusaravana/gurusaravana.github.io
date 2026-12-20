@@ -31,13 +31,22 @@
   <div class="course-head">
     <div class="eyebrow">Module 3 · Time response · Unit 3.2</div>
     <h1>Second-order systems and specifications</h1>
-    <p>About 15 minutes · short notes, a live simulation, links to the full lesson and a 5-question quiz.</p>
+    <p>About 15 minutes · short notes, a worked example, quick checks, a live simulation, links to the full lesson and a 5-question quiz.</p>
   </div>
 </div></div>
 <main class="wrap lesson-layout">
   <aside class="lside" id="mc-side"></aside>
   <div class="lmain">
     <div class="mc-status" id="mc-status" data-unit="3.2"></div>
+    <!-- STUDY FEATURES (guide section 35): versions bar, the opening question and the unit facts -->
+    <div class="lx-formats" aria-label="Versions of this unit"><span class="lab">Versions</span><span class="on" aria-current="page">Interactive</span><button type="button" class="lx-print" title="Print this unit or save it as a PDF">PDF / print</button><a href="../../courses/linear-control-systems/03-time-domain-analysis.html">Full lesson notes</a><a href="#try">Simulation</a></div>
+    <div class="lx-question"><b>The question</b><p>A positioning loop has $\dfrac{C}{R} = \dfrac{25}{s^2 + 6s + 25}$. Will it overshoot the target, by how much, and how long until it settles?</p></div>
+    <dl class="lx-front">
+      <dt>Prerequisites</dt><dd><a href="3-1-first-order-response.html">Unit 3.1 · Test signals and first-order systems</a></dd>
+      <dt>Simulation</dt><dd><a href="#try">Try it</a>, live on this page</dd>
+      <dt>Practice</dt><dd>4 quick checks (not graded) · <span id="lx-qc-line">0 of 4 done</span></dd>
+      <dt>Graded</dt><dd><a href="#quiz">Unit quiz</a>, 5 questions, one attempt</dd>
+    </dl>
     <div class="objectives card"><h3>In this unit you will</h3><ul><li>Read $\omega_n$ and $\zeta$ from a transfer function</li><li>Name the four damping cases</li><li>Compute $t_r$, $t_p$, $M_p$ and $t_s$</li></ul></div>
     <section class="lsec"><h2>Key ideas</h2>
     <!-- KEY IDEAS: one <li> per idea -->
@@ -51,10 +60,58 @@
       </ul>
       <figure class="diagram"><img src="../../assets/img/diagrams/tr-specs.svg" alt="Rise, peak and settling times and the maximum overshoot." loading="lazy"><figcaption>Rise, peak and settling times and the maximum overshoot.</figcaption></figure>
     </article>
+        <!-- QUICK CHECK (practice, not graded; guide section 35). data-id must be unique and never change.
+       data-type="one"     multiple choice, data-answer = number of the right <li>
+       data-type="num"     number, data-answer + data-tol ("2%" or an absolute value) + optional data-unit-label
+       data-type="predict" choose, lock in, then reveal (data-answer as for "one")
+       data-type="words"   free text, then <div class="qc-key"> key points, <div class="qc-ans"> the notes' answer, <div class="qc-myth">
+       Optional: <ol class="qc-hints"> (shown one by one), <div class="qc-src"> link back to the full lesson. -->
+    <div class="qc" data-type="one" data-id="3.2-a" data-answer="1">
+      <div class="qc-q">Closed-loop poles at $-2 \pm j3$. The step response is</div>
+      <ol><li>Underdamped: it overshoots and rings</li><li>Overdamped</li><li>Critically damped</li><li>Undamped: it oscillates for ever</li></ol>
+      <div class="qc-ans">Complex poles with a negative real part mean $0 < \zeta < 1$: a decaying oscillation.</div>
+      <div class="qc-src"><a href="../../courses/linear-control-systems/03-time-domain-analysis.html#second">Lesson 3 · Second-order systems</a></div>
+    </div>
     </section>
-    <section class="lsec mc-try"><h2>Try it</h2>
+    <section class="lsec lx-ex"><h2>Worked example</h2>
+    <!-- WORKED EXAMPLE: Problem, Solution steps (one <li> each), Check -->
+    <div class="lx-example card">
+      <div class="lx-ex-title">Example 3.2 · All the specifications from one transfer function</div>
+      <p><span class="lbl">Problem</span>For $\dfrac{C}{R} = \dfrac{25}{s^2 + 6s + 25}$ find $\omega_n$, $\zeta$, $t_r$, $t_p$, $M_p$ and $t_s$ (the worked example in the notes).</p>
+      <div><span class="lbl">Solution</span><ol>
+        <li>$\omega_n^2 = 25$, so $\omega_n = 5$ rad/s. $2\zeta\omega_n = 6$, so $\zeta = 0.6$.</li>
+        <li>$\omega_d = \omega_n\sqrt{1 - \zeta^2} = 5 \times 0.8 = 4$ rad/s and $\theta = \cos^{-1}0.6 = 0.927$ rad.</li>
+        <li>Rise time $t_r = \dfrac{\pi - \theta}{\omega_d} = \dfrac{3.1416 - 0.927}{4} = 0.554$ s.</li>
+        <li>Peak time $t_p = \pi/\omega_d = 0.785$ s.</li>
+        <li>Overshoot $M_p = e^{-\zeta\pi/\sqrt{1 - \zeta^2}} = e^{-0.6\pi/0.8} = 9.48\%$.</li>
+        <li>Settling time (2%) $t_s = 4/(\zeta\omega_n) = 4/3 = 1.33$ s.</li>
+      </ol></div>
+      <p class="lx-check"><span class="lbl">Check</span>The order makes sense: $t_r < t_p < t_s$. The poles are $-3 \pm j4$: real part 3 sets $t_s$, imaginary part 4 sets $t_p$.</p>
+    </div>
+    <div class="qc" data-type="num" data-id="3.2-b" data-answer="0.559" data-tol="2%" data-unit-label="s">
+      <div class="qc-q">For $\dfrac{36}{s^2 + 4.2s + 36}$, find the peak time $t_p$.</div>
+      <ol class="qc-hints"><li>$\omega_n = 6$ and $\zeta = 4.2/12 = 0.35$.</li><li>$\omega_d = 6\sqrt{1 - 0.35^2} = 5.62$ rad/s; $t_p = \pi/\omega_d$.</li></ol>
+      <div class="qc-ans">$t_p = \pi/5.62 = 0.559$ s (from the exercise in the notes; the overshoot there is 30.9%).</div>
+    </div>
+    <div class="qc" data-type="predict" data-id="3.2-c" data-answer="1">
+      <div class="qc-q">$\omega_n$ is doubled while $\zeta$ stays the same. Predict the percent overshoot.</div>
+      <ol><li>Unchanged</li><li>Doubled</li><li>Halved</li></ol>
+      <div class="qc-ans">$M_p$ depends only on $\zeta$. Doubling $\omega_n$ makes everything twice as fast ($t_p$ and $t_s$ halve) but the shape, and so the overshoot, is the same.</div>
+    </div>
+    </section>
+    <section class="lsec mc-try" id="try"><h2>Try it</h2>
     <p class="note">Set $\zeta$ and $\omega_n$ and read the overshoot and settling time.</p>
     <div class="sim" data-sim="second-order"></div>
+    </section>
+        <section class="lsec lx-wrap"><h2>Wrap-up</h2>
+    <div class="qc" data-type="words" data-id="3.2-d">
+      <div class="qc-q">In your own words, explain how the position of the poles $-\zeta\omega_n \pm j\omega_d$ sets the shape of the step response.</div>
+      <div class="qc-key"><ul><li>The real part $\zeta\omega_n$ sets the decay envelope $e^{-\zeta\omega_n t}$, so the settling time.</li><li>The imaginary part $\omega_d$ sets the ripple frequency, so the peak time.</li><li>The angle of the poles from the negative real axis ($\theta = \cos^{-1}\zeta$) sets the overshoot.</li><li>So you can read the transient straight from the pole positions.</li></ul></div>
+      <div class="qc-ans">In the derivation, $c(t) = 1 - \dfrac{e^{-\zeta\omega_n t}}{\sqrt{1 - \zeta^2}}\sin(\omega_d t + \theta)$: the real part of the poles gives the envelope (settling), the imaginary part gives the ringing frequency (peak time), and their angle gives $\zeta$ and hence the overshoot.</div>
+      <div class="qc-myth">“A higher natural frequency means more overshoot.” Overshoot depends only on $\zeta$; $\omega_n$ only changes the speed.</div>
+    </div>
+    <div class="lx-takeaways card"><h3>Key takeaways</h3><ul><li>Standard form $\omega_n^2/(s^2 + 2\zeta\omega_n s + \omega_n^2)$.</li><li>$t_p = \pi/\omega_d$, $t_r = (\pi - \theta)/\omega_d$, $t_s = 4/(\zeta\omega_n)$.</li><li>$M_p = e^{-\zeta\pi/\sqrt{1 - \zeta^2}}$ depends only on $\zeta$.</li><li>Four cases: undamped, underdamped, critically damped, overdamped.</li></ul></div>
+    <div class="lx-back"><b>Back to the question</b><p>Yes: $\zeta = 0.6$ gives about 9.5% overshoot at $t_p = 0.785$ s, and the 2% settling time is $4/(\zeta\omega_n) = 1.33$ s.</p></div>
     </section>
     <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
     <div class="card"><ul>
@@ -104,6 +161,7 @@
 <script src="course.js"></script>
 <script src="../../assets/js/mooc-config.js"></script>
 <script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/mooc-learn.js"></script>
 <script src="../../assets/js/mooc-cloud.js"></script>
 <script src="../../assets/js/sims.js"></script>
 </body>
