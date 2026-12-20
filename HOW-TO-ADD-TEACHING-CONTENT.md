@@ -779,3 +779,38 @@ Real Julia notebooks with sliders, made with **Pluto.jl** and **ControlSystems.j
 - Do not commit anything in `_pluto/`; the website makes it by itself.
 - The `.jl` file you put in the repository does not need package versions; the published download includes them.
 - Keep slider grids small: a 6 × 11 grid (66 step responses) adds about 0.2 MB to the page.
+
+## 35. Study features on the self-paced unit pages (question, worked example, quick checks, PDF)
+
+Added 2026-12-20 to the 19 unit pages of `mooc/linear-control-systems/`, using ideas from the layout of open online textbooks (opening question, numbered sections, practice checks with hints). All the text comes from your EACT533 lecture notes; nothing is copied from another book. The script is `assets/js/mooc-learn.js`; styles are at the end of `assets/css/mooc.css`.
+
+Each unit page now has, in this order:
+1. **Versions bar**: Interactive (this page) · PDF / print (the browser's print dialog; choose "Save as PDF"; menus and the graded quiz are left out of the print) · Full lesson notes · Simulation (only if the unit has one).
+2. **The question**: `<div class="lx-question">`, a short real problem in italics. It is answered at the end in **Back to the question** (`<div class="lx-back">`).
+3. **Unit facts** (`<dl class="lx-front">`): prerequisites, simulation, practice count, graded quiz.
+4. Goals and **Key ideas** (unchanged), then quick check **a**.
+5. **Worked example** (`<div class="lx-example">`): Problem, Solution (one `<li>` per step) and a green Check box. Then quick checks **b** and **c**.
+6. Try it (simulation, unchanged; it now has `id="try"`).
+7. **Wrap-up**: quick check **d** ("in your own words"), Key takeaways, Back to the question.
+8. Go deeper and the graded Unit quiz (unchanged).
+
+Section headings are numbered automatically (3.2.1, 3.2.2 ...) and listed in the **On this page** box above the unit menu, with a bar showing how many quick checks the learner has done.
+
+**Quick checks** are practice only: unlimited tries, hints, and they never change the quiz score or the certificate. Progress is kept in the learner's browser (key `mooc-checks:lcs`). Write one like this:
+
+```html
+<div class="qc" data-type="one" data-id="3.2-a" data-answer="1">
+  <div class="qc-q">Closed-loop poles at $-2 \pm j3$. The step response is</div>
+  <ol><li>Underdamped</li><li>Overdamped</li><li>Critically damped</li></ol>
+  <ol class="qc-hints"><li>Look at the imaginary part.</li></ol>   <!-- optional, shown one at a time -->
+  <div class="qc-ans">Complex poles with negative real part: a decaying oscillation.</div>
+  <div class="qc-src"><a href="../../courses/linear-control-systems/03-time-domain-analysis.html#second">Lesson 3 · Second-order systems</a></div>  <!-- optional -->
+</div>
+```
+
+- `data-type="one"`: multiple choice; `data-answer` = number of the right `<li>` as written (options are shuffled on screen).
+- `data-type="num"`: number; `data-answer="0.559" data-tol="2%"` (or an absolute tolerance like `0.01`), optional `data-unit-label="s"`. No `<ol>` of options.
+- `data-type="predict"`: the learner picks, locks in the prediction, then presses Reveal.
+- `data-type="words"`: a text box; after writing, the learner sees `<div class="qc-key"><ul>…</ul></div>` (key points), `<div class="qc-ans">` (the notes' answer) and `<div class="qc-myth">` (a common misconception).
+- `data-id` must be unique and should not change, because progress is saved under it.
+- After two wrong tries a "Show the answer" button appears.

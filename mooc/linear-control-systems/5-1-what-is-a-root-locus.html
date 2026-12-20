@@ -31,13 +31,22 @@
   <div class="course-head">
     <div class="eyebrow">Module 5 · Root locus · Unit 5.1</div>
     <h1>What a root locus shows</h1>
-    <p>About 10 minutes · short notes, a live simulation, links to the full lesson and a 5-question quiz.</p>
+    <p>About 10 minutes · short notes, a worked example, quick checks, a live simulation, links to the full lesson and a 5-question quiz.</p>
   </div>
 </div></div>
 <main class="wrap lesson-layout">
   <aside class="lside" id="mc-side"></aside>
   <div class="lmain">
     <div class="mc-status" id="mc-status" data-unit="5.1"></div>
+    <!-- STUDY FEATURES (guide section 35): versions bar, the opening question and the unit facts -->
+    <div class="lx-formats" aria-label="Versions of this unit"><span class="lab">Versions</span><span class="on" aria-current="page">Interactive</span><button type="button" class="lx-print" title="Print this unit or save it as a PDF">PDF / print</button><a href="../../courses/linear-control-systems/05-root-locus.html">Full lesson notes</a><a href="#try">Simulation</a></div>
+    <div class="lx-question"><b>The question</b><p>For the loop $K/[s(s + 2)]$, can any gain make it unstable? And what does turning $K$ up do to the response?</p></div>
+    <dl class="lx-front">
+      <dt>Prerequisites</dt><dd><a href="4-3-routh-special-cases-and-design.html">Unit 4.3 · Rows of zeros and design with Routh</a></dd>
+      <dt>Simulation</dt><dd><a href="#try">Try it</a>, live on this page</dd>
+      <dt>Practice</dt><dd>4 quick checks (not graded) · <span id="lx-qc-line">0 of 4 done</span></dd>
+      <dt>Graded</dt><dd><a href="#quiz">Unit quiz</a>, 5 questions, one attempt</dd>
+    </dl>
     <div class="objectives card"><h3>In this unit you will</h3><ul><li>Explain what the root locus plots</li><li>Use the angle and magnitude conditions</li><li>Find the gain for a chosen pole position</li></ul></div>
     <section class="lsec"><h2>Key ideas</h2>
     <!-- KEY IDEAS: one <li> per idea -->
@@ -51,10 +60,56 @@
       </ul>
       <figure class="diagram"><img src="../../assets/img/diagrams/rl-example.svg" alt="A root locus: the closed-loop poles move as the gain rises." loading="lazy"><figcaption>A root locus: the closed-loop poles move as the gain rises.</figcaption></figure>
     </article>
+        <!-- QUICK CHECK (practice, not graded; guide section 35). data-id must be unique and never change.
+       data-type="one"     multiple choice, data-answer = number of the right <li>
+       data-type="num"     number, data-answer + data-tol ("2%" or an absolute value) + optional data-unit-label
+       data-type="predict" choose, lock in, then reveal (data-answer as for "one")
+       data-type="words"   free text, then <div class="qc-key"> key points, <div class="qc-ans"> the notes' answer, <div class="qc-myth">
+       Optional: <ol class="qc-hints"> (shown one by one), <div class="qc-src"> link back to the full lesson. -->
+    <div class="qc" data-type="one" data-id="5.1-a" data-answer="1">
+      <div class="qc-q">How many branches does the root locus of $\dfrac{K(s + 1)}{s(s + 2)(s + 5)}$ have?</div>
+      <ol><li>3</li><li>1</li><li>2</li><li>4</li></ol>
+      <div class="qc-ans">One branch per open-loop pole: three poles, three branches. One ends at the zero $-1$, two go to infinity.</div>
+      <div class="qc-src"><a href="../../courses/linear-control-systems/05-root-locus.html#first">Lesson 5 · A first example</a></div>
+    </div>
     </section>
-    <section class="lsec mc-try"><h2>Try it</h2>
+    <section class="lsec lx-ex"><h2>Worked example</h2>
+    <!-- WORKED EXAMPLE: Problem, Solution steps (one <li> each), Check -->
+    <div class="lx-example card">
+      <div class="lx-ex-title">Example 5.1 · Is a point on the locus, and what gain puts the poles there?</div>
+      <p><span class="lbl">Problem</span>For $G(s)H(s) = \dfrac{K}{s(s + 2)}$, is $s_1 = -1 + j2$ on the root locus? If so, find $K$ there.</p>
+      <div><span class="lbl">Solution</span><ol>
+        <li>Angle from the pole at 0 to $s_1$: $180° - \tan^{-1}(2/1) = 116.6°$.</li>
+        <li>Angle from the pole at $-2$ to $s_1$: $\tan^{-1}(2/1) = 63.4°$.</li>
+        <li>$\angle GH(s_1) = -(116.6° + 63.4°) = -180°$, an odd multiple of $180°$: <b>on the locus</b>.</li>
+        <li>Magnitude condition: $K = |s_1|\,|s_1 + 2| = \sqrt{5}\cdot\sqrt{5} = 5$.</li>
+      </ol></div>
+      <p class="lx-check"><span class="lbl">Check</span>With $K = 5$ the characteristic equation is $s^2 + 2s + 5 = 0$, whose roots are $-1 \pm j2$.</p>
+    </div>
+    <div class="qc" data-type="num" data-id="5.1-b" data-answer="13" data-tol="1%">
+      <div class="qc-q">For $\dfrac{K}{s(s + 4)}$, what gain puts the closed-loop poles at $-2 \pm j3$?</div>
+      <ol class="qc-hints"><li>Magnitude condition: $K = |s_1|\,|s_1 + 4|$.</li><li>$|-2 + j3| = |2 + j3| = \sqrt{13}$.</li></ol>
+      <div class="qc-ans">$K = \sqrt{13}\cdot\sqrt{13} = 13$. Check: $s^2 + 4s + 13 = 0$ gives $-2 \pm j3$.</div>
+    </div>
+    <div class="qc" data-type="predict" data-id="5.1-c" data-answer="2">
+      <div class="qc-q">Is the point $s = -3$ on the real axis part of the root locus of $\dfrac{K}{s(s + 2)}$?</div>
+      <ol><li>Yes</li><li>No</li></ol>
+      <div class="qc-ans">To the right of $-3$ there are two real poles (0 and $-2$), an even number, so it is not on the locus. The real-axis locus is only the segment between 0 and $-2$.</div>
+    </div>
+    </section>
+    <section class="lsec mc-try" id="try"><h2>Try it</h2>
     <p class="note">Drag the gain and watch the closed-loop poles move along the locus.</p>
     <div class="sim" data-sim="root-locus"></div>
+    </section>
+        <section class="lsec lx-wrap"><h2>Wrap-up</h2>
+    <div class="qc" data-type="words" data-id="5.1-d">
+      <div class="qc-q">In your own words, explain the jobs of the angle condition and the magnitude condition.</div>
+      <div class="qc-key"><ul><li>Both come from $KG(s)H(s) = -1$.</li><li>The angle condition decides whether a point is on the locus (angle an odd multiple of $180°$).</li><li>It does not involve $K$.</li><li>The magnitude condition then gives the gain $K$ that puts a pole at that point.</li></ul></div>
+      <div class="qc-ans">The angle condition, $\angle GH = (2k + 1)180°$, picks out the points that can be closed-loop poles for some positive gain. The magnitude condition, $K = \prod|s + p_j| / \prod|s + z_i|$, then tells you which gain that is.</div>
+      <div class="qc-myth">“Branches start at the zeros and end at the poles.” They start at the open-loop poles ($K = 0$) and end at the zeros or at infinity.</div>
+    </div>
+    <div class="lx-takeaways card"><h3>Key takeaways</h3><ul><li>The root locus is the path of the closed-loop poles as $K$ goes from 0 to $\infty$.</li><li>Angle condition: odd multiple of $180°$.</li><li>Magnitude condition gives $K$ at a point.</li><li>Branches start at poles and end at zeros or infinity.</li></ul></div>
+    <div class="lx-back"><b>Back to the question</b><p>No gain makes it unstable: the poles are $-1 \pm \sqrt{1 - K}$. Above $K = 1$ they stay on the line $\text{Re}\,s = -1$, so the settling time stays the same while the overshoot grows.</p></div>
     </section>
     <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
     <div class="card"><ul>
@@ -104,6 +159,7 @@
 <script src="course.js"></script>
 <script src="../../assets/js/mooc-config.js"></script>
 <script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/mooc-learn.js"></script>
 <script src="../../assets/js/mooc-cloud.js"></script>
 <script src="../../assets/js/sims.js"></script>
 </body>

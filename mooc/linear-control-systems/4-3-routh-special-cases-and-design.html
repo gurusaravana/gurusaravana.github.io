@@ -31,13 +31,22 @@
   <div class="course-head">
     <div class="eyebrow">Module 4 · Stability · Unit 4.3</div>
     <h1>Rows of zeros and design with Routh</h1>
-    <p>About 15 minutes · short notes, a live simulation, links to the full lesson and a 5-question quiz.</p>
+    <p>About 15 minutes · short notes, a worked example, quick checks, a live simulation, links to the full lesson and a 5-question quiz.</p>
   </div>
 </div></div>
 <main class="wrap lesson-layout">
   <aside class="lside" id="mc-side"></aside>
   <div class="lmain">
     <div class="mc-status" id="mc-status" data-unit="4.3"></div>
+    <!-- STUDY FEATURES (guide section 35): versions bar, the opening question and the unit facts -->
+    <div class="lx-formats" aria-label="Versions of this unit"><span class="lab">Versions</span><span class="on" aria-current="page">Interactive</span><button type="button" class="lx-print" title="Print this unit or save it as a PDF">PDF / print</button><a href="../../courses/linear-control-systems/04-stability-routh-hurwitz.html">Full lesson notes</a><a href="#try">Simulation</a></div>
+    <div class="lx-question"><b>The question</b><p>A loop has the characteristic equation $s^3 + 9s^2 + (20 + 8k_2)s + 8k_1 = 0$. How do you choose $k_1$ and $k_2$ so that it oscillates at exactly 9 rad/s?</p></div>
+    <dl class="lx-front">
+      <dt>Prerequisites</dt><dd><a href="4-2-routh-array.html">Unit 4.2 · The Routh array</a></dd>
+      <dt>Simulation</dt><dd><a href="#try">Try it</a>, live on this page</dd>
+      <dt>Practice</dt><dd>4 quick checks (not graded) · <span id="lx-qc-line">0 of 4 done</span></dd>
+      <dt>Graded</dt><dd><a href="#quiz">Unit quiz</a>, 5 questions, one attempt</dd>
+    </dl>
     <div class="objectives card"><h3>In this unit you will</h3><ul><li>Use the auxiliary polynomial for a row of zeros</li><li>Find the critical gain and oscillation frequency</li><li>Choose gains with the Routh array</li></ul></div>
     <section class="lsec"><h2>Key ideas</h2>
     <!-- KEY IDEAS: one <li> per idea -->
@@ -51,10 +60,57 @@
       </ul>
       <figure class="diagram"><img src="../../assets/img/diagrams/lcs-sfg-k1k2.svg" alt="Choosing two gains with the Routh array." loading="lazy"><figcaption>Choosing two gains with the Routh array.</figcaption></figure>
     </article>
+        <!-- QUICK CHECK (practice, not graded; guide section 35). data-id must be unique and never change.
+       data-type="one"     multiple choice, data-answer = number of the right <li>
+       data-type="num"     number, data-answer + data-tol ("2%" or an absolute value) + optional data-unit-label
+       data-type="predict" choose, lock in, then reveal (data-answer as for "one")
+       data-type="words"   free text, then <div class="qc-key"> key points, <div class="qc-ans"> the notes' answer, <div class="qc-myth">
+       Optional: <ol class="qc-hints"> (shown one by one), <div class="qc-src"> link back to the full lesson. -->
+    <div class="qc" data-type="one" data-id="4.3-a" data-answer="1">
+      <div class="qc-q">A whole $s^1$ row of zeros appears in a third-order Routh array. The auxiliary polynomial comes from</div>
+      <ol><li>The $s^2$ row, just above the zeros</li><li>The $s^0$ row</li><li>The $s^3$ row</li><li>The original polynomial</li></ol>
+      <div class="qc-ans">$U(s)$ is formed from the row just above the row of zeros; then $dU/ds$ replaces the zero row.</div>
+      <div class="qc-src"><a href="../../courses/linear-control-systems/04-stability-routh-hurwitz.html#case3">Lesson 4 · Case III: a row of zeros</a></div>
+    </div>
     </section>
-    <section class="lsec mc-try"><h2>Try it</h2>
+    <section class="lsec lx-ex"><h2>Worked example</h2>
+    <!-- WORKED EXAMPLE: Problem, Solution steps (one <li> each), Check -->
+    <div class="lx-example card">
+      <div class="lx-ex-title">Example 4.3 · Design with the Routh array (the design problem in the notes)</div>
+      <p><span class="lbl">Problem</span>For $s^3 + 9s^2 + (20 + 8k_2)s + 8k_1 = 0$, find $k_1$ and $k_2$ so the system oscillates at $\omega_c = 9$ rad/s.</p>
+      <div><span class="lbl">Solution</span><ol>
+        <li>Routh rows: $s^3$: $1,\ 20 + 8k_2$; $s^2$: $9,\ 8k_1$; $s^1$: $\dfrac{180 + 72k_2 - 8k_1}{9}$; $s^0$: $8k_1$.</li>
+        <li>Sustained oscillation needs the $s^1$ row to be zero.</li>
+        <li>The row above gives the auxiliary equation $9s^2 + 8k_1 = 0$, so $\omega_c^2 = 8k_1/9$.</li>
+        <li>$\omega_c = 9$: $8k_1/9 = 81$, so $k_1 = 91.125$.</li>
+        <li>Then $180 + 72k_2 - 8(91.125) = 0$, so $k_2 = 549/72 = 7.625$.</li>
+      </ol></div>
+      <p class="lx-check"><span class="lbl">Check</span>With these values $20 + 8k_2 = 81$ and $8k_1 = 729$, so the polynomial is $s^3 + 9s^2 + 81s + 729 = (s + 9)(s^2 + 81)$: roots $-9$ and $\pm j9$, exactly as designed.</p>
+    </div>
+    <div class="qc" data-type="num" data-id="4.3-b" data-answer="64" data-tol="0.5%">
+      <div class="qc-q">For $s^3 + 4s^2 + 16s + K$, find the critical gain $K$.</div>
+      <ol class="qc-hints"><li>Use the cubic rule: stable while $a_2a_1 > a_0a_3$.</li><li>$4 \times 16 = K \times 1$ at the limit.</li></ol>
+      <div class="qc-ans">$K = 4 \times 16 = 64$; the $s^1$ row $(64 - K)/4$ is zero there.</div>
+    </div>
+    <div class="qc" data-type="predict" data-id="4.3-c" data-answer="1">
+      <div class="qc-q">At that critical gain, at what frequency does the system oscillate?</div>
+      <ol><li>4 rad/s</li><li>16 rad/s</li><li>8 rad/s</li><li>64 rad/s</li></ol>
+      <div class="qc-ans">Auxiliary equation from the $s^2$ row: $4s^2 + 64 = 0$, so $s^2 = -16$ and $s = \pm j4$.</div>
+    </div>
+    </section>
+    <section class="lsec mc-try" id="try"><h2>Try it</h2>
     <p class="note">Choose $K/[s(s+1)(s+2)]$ and slide $K$ to 6: the $s^1$ row becomes zero and two poles reach the $j\omega$ axis.</p>
     <div class="sim" data-sim="routh"></div>
+    </section>
+        <section class="lsec lx-wrap"><h2>Wrap-up</h2>
+    <div class="qc" data-type="words" data-id="4.3-d">
+      <div class="qc-q">In your own words, explain what a row of zeros in a Routh array means and how the auxiliary polynomial helps.</div>
+      <div class="qc-key"><ul><li>It means the polynomial has an even factor: roots placed symmetrically about the origin.</li><li>Often this is a pair on the $j\omega$ axis (the edge of stability).</li><li>The auxiliary polynomial $U(s)$, from the row above, contains those roots.</li><li>Replace the zero row by $dU/ds$ to finish counting the other roots.</li></ul></div>
+      <div class="qc-ans">A zero row signals symmetric roots, typically a $j\omega$ pair. The auxiliary polynomial from the row above holds exactly those roots, so solving $U(s) = 0$ gives the oscillation frequency, and differentiating it lets you complete the table.</div>
+      <div class="qc-myth">“A row of zeros always means marginal stability.” In Example 11 of the notes there are also two right-half-plane roots, so the system is unstable.</div>
+    </div>
+    <div class="lx-takeaways card"><h3>Key takeaways</h3><ul><li>Row of zeros: build $U(s)$ from the row above, replace with $dU/ds$.</li><li>Roots of $U(s)$ are roots of the original polynomial.</li><li>Critical gain makes a row vanish; $U(s) = 0$ gives the frequency.</li><li>Repeated $j\omega$ roots mean instability.</li></ul></div>
+    <div class="lx-back"><b>Back to the question</b><p>Make the $s^1$ row vanish and use the $s^2$ row as the auxiliary equation: $9s^2 + 8k_1 = 0$ at $\omega = 9$ gives $k_1 = 91.125$, and the vanishing $s^1$ row then gives $k_2 = 7.625$.</p></div>
     </section>
     <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
     <div class="card"><ul>
@@ -105,6 +161,7 @@
 <script src="course.js"></script>
 <script src="../../assets/js/mooc-config.js"></script>
 <script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/mooc-learn.js"></script>
 <script src="../../assets/js/mooc-cloud.js"></script>
 <script src="../../assets/js/sims.js"></script>
 </body>

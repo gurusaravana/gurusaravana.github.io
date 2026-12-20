@@ -31,13 +31,21 @@
   <div class="course-head">
     <div class="eyebrow">Module 4 · Stability · Unit 4.1</div>
     <h1>Poles and stability</h1>
-    <p>About 8 minutes · short notes, links to the full lesson and a 5-question quiz.</p>
+    <p>About 8 minutes · short notes, a worked example, quick checks, links to the full lesson and a 5-question quiz.</p>
   </div>
 </div></div>
 <main class="wrap lesson-layout">
   <aside class="lside" id="mc-side"></aside>
   <div class="lmain">
     <div class="mc-status" id="mc-status" data-unit="4.1"></div>
+    <!-- STUDY FEATURES (guide section 35): versions bar, the opening question and the unit facts -->
+    <div class="lx-formats" aria-label="Versions of this unit"><span class="lab">Versions</span><span class="on" aria-current="page">Interactive</span><button type="button" class="lx-print" title="Print this unit or save it as a PDF">PDF / print</button><a href="../../courses/linear-control-systems/04-stability-routh-hurwitz.html">Full lesson notes</a></div>
+    <div class="lx-question"><b>The question</b><p>Two systems have the same poles, but one has a zero at $+2$ and the other at $-2$. Is the one with the right-half-plane zero unstable?</p></div>
+    <dl class="lx-front">
+      <dt>Prerequisites</dt><dd><a href="3-3-steady-state-error.html">Unit 3.3 · Steady-state error</a></dd>
+      <dt>Practice</dt><dd>4 quick checks (not graded) · <span id="lx-qc-line">0 of 4 done</span></dd>
+      <dt>Graded</dt><dd><a href="#quiz">Unit quiz</a>, 5 questions, one attempt</dd>
+    </dl>
     <div class="objectives card"><h3>In this unit you will</h3><ul><li>Decide stability from pole positions</li><li>Spot marginal stability</li><li>Know that zeros do not affect stability</li></ul></div>
     <section class="lsec"><h2>Key ideas</h2>
     <!-- KEY IDEAS: one <li> per idea -->
@@ -51,6 +59,51 @@
       </ul>
       <figure class="diagram"><img src="../../assets/img/diagrams/lcs-stability-regions.svg" alt="Stability is decided by where the closed-loop poles sit." loading="lazy"><figcaption>Stability is decided by where the closed-loop poles sit.</figcaption></figure>
     </article>
+        <!-- QUICK CHECK (practice, not graded; guide section 35). data-id must be unique and never change.
+       data-type="one"     multiple choice, data-answer = number of the right <li>
+       data-type="num"     number, data-answer + data-tol ("2%" or an absolute value) + optional data-unit-label
+       data-type="predict" choose, lock in, then reveal (data-answer as for "one")
+       data-type="words"   free text, then <div class="qc-key"> key points, <div class="qc-ans"> the notes' answer, <div class="qc-myth">
+       Optional: <ol class="qc-hints"> (shown one by one), <div class="qc-src"> link back to the full lesson. -->
+    <div class="qc" data-type="one" data-id="4.1-a" data-answer="1">
+      <div class="qc-q">Closed-loop poles at $-1$, $-4$ and $+0.5$. The system is</div>
+      <ol><li>Unstable</li><li>Stable</li><li>Marginally stable</li><li>Stable, because most poles are on the left</li></ol>
+      <div class="qc-ans">One right-half-plane pole is enough: its term $e^{0.5t}$ grows without bound.</div>
+      <div class="qc-src"><a href="../../courses/linear-control-systems/04-stability-routh-hurwitz.html#fig-regions">Lesson 4 · Stability from the poles</a></div>
+    </div>
+    </section>
+    <section class="lsec lx-ex"><h2>Worked example</h2>
+    <!-- WORKED EXAMPLE: Problem, Solution steps (one <li> each), Check -->
+    <div class="lx-example card">
+      <div class="lx-ex-title">Example 4.1 · Stability straight from the poles (the class table)</div>
+      <p><span class="lbl">Problem</span>Decide the stability of (a) $\dfrac{5}{(s - 2)(s^2 + 3)}$, (b) $\dfrac{s^2 + 2}{(s + 1)(s^2 - s + 1)}$ and (c) $\dfrac{5}{(s + 2)(s^2 + 1)^2}$.</p>
+      <div><span class="lbl">Solution</span><ol>
+        <li>(a) Poles $+2$ and $\pm j1.73$. One pole in the right half-plane: <b>unstable</b>.</li>
+        <li>(b) $s^2 - s + 1 = 0$ gives $0.5 \pm j0.87$: two poles with positive real part: <b>unstable</b>. (The zeros at $\pm j1.41$ do not matter.)</li>
+        <li>(c) Poles $-2$ and $\pm j$, each twice. Repeated poles on the $j\omega$ axis give terms like $t\sin t$ that grow: <b>unstable</b>.</li>
+      </ol></div>
+      <p class="lx-check"><span class="lbl">Check</span>Compare (c) with a system that has simple poles at $\pm j$: that one is only marginally stable. The repetition is what tips it over.</p>
+    </div>
+    <div class="qc" data-type="num" data-id="4.1-b" data-answer="1" data-tol="0">
+      <div class="qc-q">How many poles of $\dfrac{1}{(s^2 - 1)(s + 1)}$ are in the right half-plane?</div>
+      <ol class="qc-hints"><li>Factor $s^2 - 1$.</li><li>$s^2 - 1 = (s - 1)(s + 1)$.</li></ol>
+      <div class="qc-ans">The poles are $+1$ and $-1$ (twice). One pole, $+1$, is in the right half-plane, so the system is unstable.</div>
+    </div>
+    <div class="qc" data-type="predict" data-id="4.1-c" data-answer="1">
+      <div class="qc-q">A system has simple poles at $-3$ and $\pm j2$. Predict its impulse response after a long time.</div>
+      <ol><li>It keeps oscillating at 2 rad/s with constant amplitude</li><li>It dies away to zero</li><li>It grows without bound</li></ol>
+      <div class="qc-ans">The $-3$ term decays, but the simple $\pm j2$ pair gives a sine of constant amplitude: marginally stable.</div>
+    </div>
+    </section>
+        <section class="lsec lx-wrap"><h2>Wrap-up</h2>
+    <div class="qc" data-type="words" data-id="4.1-d">
+      <div class="qc-q">In your own words, explain what marginal stability is, and why repeated poles on the $j\omega$ axis are unstable.</div>
+      <div class="qc-key"><ul><li>Marginal: the natural response neither decays nor grows; it stays constant or oscillates.</li><li>It happens with simple poles on the $j\omega$ axis and none on the right.</li><li>Repeated $j\omega$ poles give terms like $t\sin\omega t$.</li><li>The factor $t$ makes the amplitude grow, so the system is unstable.</li></ul></div>
+      <div class="qc-ans">A simple pair on the $j\omega$ axis gives a steady oscillation, which neither decays nor grows: marginal stability. A repeated pair gives $t\sin\omega t$, whose amplitude grows linearly with time, so it is unstable.</div>
+      <div class="qc-myth">“A right-half-plane zero makes a system unstable.” Only poles decide stability. Zeros change the shape of the response.</div>
+    </div>
+    <div class="lx-takeaways card"><h3>Key takeaways</h3><ul><li>Stable: all closed-loop poles in the left half-plane.</li><li>One right-half-plane pole means unstable.</li><li>Simple $j\omega$ poles: marginal. Repeated $j\omega$ poles: unstable.</li><li>Zeros do not affect stability.</li></ul></div>
+    <div class="lx-back"><b>Back to the question</b><p>No. Stability depends only on the closed-loop poles. Both systems in the notes' table have poles $-1$ and $-0.5 \pm j0.87$, so both are stable; the zero only changes the shape of the response.</p></div>
     </section>
     <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
     <div class="card"><ul>
@@ -101,6 +154,7 @@
 <script src="course.js"></script>
 <script src="../../assets/js/mooc-config.js"></script>
 <script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/mooc-learn.js"></script>
 <script src="../../assets/js/mooc-cloud.js"></script>
 </body>
 </html>

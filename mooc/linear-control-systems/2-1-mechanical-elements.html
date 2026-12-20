@@ -31,13 +31,21 @@
   <div class="course-head">
     <div class="eyebrow">Module 2 · Mechanical systems · Unit 2.1</div>
     <h1>Springs, dampers and masses</h1>
-    <p>About 10 minutes · short notes, links to the full lesson and a 5-question quiz.</p>
+    <p>About 10 minutes · short notes, a worked example, quick checks, links to the full lesson and a 5-question quiz.</p>
   </div>
 </div></div>
 <main class="wrap lesson-layout">
   <aside class="lside" id="mc-side"></aside>
   <div class="lmain">
     <div class="mc-status" id="mc-status" data-unit="2.1"></div>
+    <!-- STUDY FEATURES (guide section 35): versions bar, the opening question and the unit facts -->
+    <div class="lx-formats" aria-label="Versions of this unit"><span class="lab">Versions</span><span class="on" aria-current="page">Interactive</span><button type="button" class="lx-print" title="Print this unit or save it as a PDF">PDF / print</button><a href="../../courses/linear-control-systems/02-mechanical-translational.html">Full lesson notes</a></div>
+    <div class="lx-question"><b>The question</b><p>A 1000 kg mass rests on a 2000 N/m spring on a frictionless surface. If you give it a push, does it ever stop moving?</p></div>
+    <dl class="lx-front">
+      <dt>Prerequisites</dt><dd><a href="1-4-block-diagrams-and-mason.html">Unit 1.4 · Block diagrams and Mason's rule</a></dd>
+      <dt>Practice</dt><dd>4 quick checks (not graded) · <span id="lx-qc-line">0 of 4 done</span></dd>
+      <dt>Graded</dt><dd><a href="#quiz">Unit quiz</a>, 5 questions, one attempt</dd>
+    </dl>
     <div class="objectives card"><h3>In this unit you will</h3><ul><li>Write the force law and impedance of each element</li><li>Use a free-body diagram and Newton's law</li><li>Model a mass on a spring</li></ul></div>
     <section class="lsec"><h2>Key ideas</h2>
     <!-- KEY IDEAS: one <li> per idea -->
@@ -50,6 +58,52 @@
       </ul>
       <figure class="diagram"><img src="../../assets/img/diagrams/lcs-mech-elements.svg" alt="The three translational elements and their impedances." loading="lazy"><figcaption>The three translational elements and their impedances.</figcaption></figure>
     </article>
+        <!-- QUICK CHECK (practice, not graded; guide section 35). data-id must be unique and never change.
+       data-type="one"     multiple choice, data-answer = number of the right <li>
+       data-type="num"     number, data-answer + data-tol ("2%" or an absolute value) + optional data-unit-label
+       data-type="predict" choose, lock in, then reveal (data-answer as for "one")
+       data-type="words"   free text, then <div class="qc-key"> key points, <div class="qc-ans"> the notes' answer, <div class="qc-myth">
+       Optional: <ol class="qc-hints"> (shown one by one), <div class="qc-src"> link back to the full lesson. -->
+    <div class="qc" data-type="one" data-id="2.1-a" data-answer="1">
+      <div class="qc-q">A spring of stiffness $K$ connects two points with displacements $x_1$ and $x_2$. The spring force is</div>
+      <ol><li>$K(x_1 - x_2)$</li><li>$K(x_1 + x_2)$</li><li>$K\dot{x}_1$</li><li>$M\ddot{x}_1$</li></ol>
+      <div class="qc-ans">A spring responds to how much it is stretched, the relative displacement of its two ends.</div>
+      <div class="qc-src"><a href="../../courses/linear-control-systems/02-mechanical-translational.html#method">Lesson 2 · The three elements</a></div>
+    </div>
+    </section>
+    <section class="lsec lx-ex"><h2>Worked example</h2>
+    <!-- WORKED EXAMPLE: Problem, Solution steps (one <li> each), Check -->
+    <div class="lx-example card">
+      <div class="lx-ex-title">Example 2.1 · A mass on a spring (Example 1 in the notes)</div>
+      <p><span class="lbl">Problem</span>A force $f(t)$ pushes a mass $M = 1000$ kg held by a spring $K = 2000$ N/m on a frictionless surface. Find $X(s)/F(s)$ and its poles.</p>
+      <div><span class="lbl">Solution</span><ol>
+        <li>Free-body diagram: imagine the mass moving right. Opposing forces: $f_M = M\ddot{x}$ (inertia) and $f_K = Kx$ (spring).</li>
+        <li>Applied = opposing: $f = M\ddot{x} + Kx$.</li>
+        <li>Laplace, zero initial conditions: $F(s) = (Ms^2 + K)X(s)$, so $\dfrac{X(s)}{F(s)} = \dfrac{1}{Ms^2 + K}$.</li>
+        <li>Numbers: $\dfrac{1}{1000s^2 + 2000} = \dfrac{0.001}{s^2 + 2}$; poles at $s = \pm j\sqrt{2} = \pm j1.41$.</li>
+      </ol></div>
+      <p class="lx-check"><span class="lbl">Check</span>Units: $K/M$ is in N/(m·kg) $= 1/\text{s}^2$, so $\sqrt{K/M}$ is in rad/s, as a frequency should be.</p>
+    </div>
+    <div class="qc" data-type="num" data-id="2.1-b" data-answer="20" data-tol="1%" data-unit-label="rad/s">
+      <div class="qc-q">A 0.5 kg mass hangs on a 200 N/m spring with no damping. What is its natural frequency?</div>
+      <ol class="qc-hints"><li>$\omega_n = \sqrt{K/M}$.</li><li>$200/0.5 = 400$.</li></ol>
+      <div class="qc-ans">$\omega_n = \sqrt{200/0.5} = \sqrt{400} = 20$ rad/s.</div>
+    </div>
+    <div class="qc" data-type="predict" data-id="2.1-c" data-answer="1">
+      <div class="qc-q">The spring is replaced by one four times stiffer. Predict the new oscillation frequency.</div>
+      <ol><li>It doubles</li><li>It becomes four times higher</li><li>It halves</li></ol>
+      <div class="qc-ans">$\omega_n = \sqrt{K/M}$, so four times the stiffness gives $\sqrt{4} = 2$ times the frequency.</div>
+    </div>
+    </section>
+        <section class="lsec lx-wrap"><h2>Wrap-up</h2>
+    <div class="qc" data-type="words" data-id="2.1-d">
+      <div class="qc-q">In your own words, describe how you would write the equation of motion of a single mass from a free-body diagram.</div>
+      <div class="qc-key"><ul><li>Imagine the mass moving in the positive direction.</li><li>Draw every force: applied forces and the forces that oppose motion (spring, damper, inertia).</li><li>Write sum of applied forces = sum of opposing forces.</li><li>Laplace transform with zero initial conditions and solve for the ratio needed.</li></ul></div>
+      <div class="qc-ans">Picture the mass moving in the positive direction, draw the applied force and every opposing force ($Kx$, $B\dot{x}$, $M\ddot{x}$), set applied equal to opposing, then transform and solve for $X(s)/F(s)$.</div>
+      <div class="qc-myth">“The spring and damper forces act in the direction of motion.” They oppose the motion; that is why they go on the opposing side.</div>
+    </div>
+    <div class="lx-takeaways card"><h3>Key takeaways</h3><ul><li>Spring $K$, damper $Bs$, mass $Ms^2$: the impedances $F(s)/X(s)$.</li><li>Springs and masses store energy; dampers dissipate it.</li><li>Free-body diagram, then applied forces = opposing forces.</li><li>Mass and spring alone: $\omega_n = \sqrt{K/M}$, oscillating for ever.</li></ul></div>
+    <div class="lx-back"><b>Back to the question</b><p>No. $X(s)/F(s) = 1/(Ms^2 + K)$ has poles at $\pm j\sqrt{2}$, right on the imaginary axis, so the mass oscillates for ever at 1.41 rad/s. A real system needs a damper (Unit 2.2) to settle.</p></div>
     </section>
     <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
     <div class="card"><ul>
@@ -100,6 +154,7 @@
 <script src="course.js"></script>
 <script src="../../assets/js/mooc-config.js"></script>
 <script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/mooc-learn.js"></script>
 <script src="../../assets/js/mooc-cloud.js"></script>
 </body>
 </html>

@@ -37,8 +37,8 @@
   var side = document.getElementById('mc-side');
   function drawSide() {
     if (!side) return;
-    var wasOpen = side.querySelector('details') ? side.querySelector('details').open : innerWidth >= 900;
-    var h = '<details open><summary>Course units</summary>';
+    var wasOpen = side.querySelector('details.units') ? side.querySelector('details.units').open : innerWidth >= 900;
+    var h = '<details class="units" open><summary>Course units</summary>';
     C.modules.forEach(function (m) {
       h += '<div class="mod"><div class="modname">Module ' + m.n + ' · ' + esc(m.title) + '</div><ol>';
       m.units.forEach(function (u) { h += '<li' + (u.file === here ? ' class="on"' : '') + '><a href="' + u.file + '">' + icon(rec(u.id)) + '<span class="n">' + u.id + '</span>' + esc(u.title) + '</a></li>'; });
@@ -46,8 +46,11 @@
     });
     h += '<div class="mod"><div class="modname">Finish</div><ol><li' + (C.final.file === here ? ' class="on"' : '') + '><a href="' + C.final.file + '">' + icon(rec('final')) + '<span class="n">★</span>' + esc(C.final.title) + '</a></li>' +
       '<li><a href="index.html#progress"><i class="st st-n">★</i><span class="n"></span>My progress and certificate</a></li></ol></div></details>';
+    /* keep the "On this page" box (added by mooc-learn.js) above the unit menu */
+    var toc = document.getElementById('mc-toc');
     side.innerHTML = h;
-    side.querySelector('details').open = wasOpen;
+    if (toc) side.insertBefore(toc, side.firstChild);
+    side.querySelector('details.units').open = wasOpen;
   }
   drawSide();
 

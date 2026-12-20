@@ -31,13 +31,22 @@
   <div class="course-head">
     <div class="eyebrow">Module 6 · Frequency response · Unit 6.3</div>
     <h1>Polar plots and the Nyquist criterion</h1>
-    <p>About 15 minutes · short notes, a live simulation, links to the full lesson and a 5-question quiz.</p>
+    <p>About 15 minutes · short notes, a worked example, quick checks, a live simulation, links to the full lesson and a 5-question quiz.</p>
   </div>
 </div></div>
 <main class="wrap lesson-layout">
   <aside class="lside" id="mc-side"></aside>
   <div class="lmain">
     <div class="mc-status" id="mc-status" data-unit="6.3"></div>
+    <!-- STUDY FEATURES (guide section 35): versions bar, the opening question and the unit facts -->
+    <div class="lx-formats" aria-label="Versions of this unit"><span class="lab">Versions</span><span class="on" aria-current="page">Interactive</span><button type="button" class="lx-print" title="Print this unit or save it as a PDF">PDF / print</button><a href="../../courses/linear-control-systems/06-frequency-response.html">Full lesson notes</a><a href="#try">Simulation</a></div>
+    <div class="lx-question"><b>The question</b><p>Is $G(s) = \dfrac{500}{(s + 1)(s + 3)(s + 10)}$ stable with unity feedback, and how much room is there to raise the gain?</p></div>
+    <dl class="lx-front">
+      <dt>Prerequisites</dt><dd><a href="6-2-gain-and-phase-margins.html">Unit 6.2 · Gain and phase margins</a></dd>
+      <dt>Simulation</dt><dd><a href="#try">Try it</a>, live on this page</dd>
+      <dt>Practice</dt><dd>4 quick checks (not graded) · <span id="lx-qc-line">0 of 4 done</span></dd>
+      <dt>Graded</dt><dd><a href="#quiz">Unit quiz</a>, 5 questions, one attempt</dd>
+    </dl>
     <div class="objectives card"><h3>In this unit you will</h3><ul><li>Sketch where a polar plot starts and ends</li><li>Read the gain margin from a polar plot</li><li>Apply $Z = N + P$</li></ul></div>
     <section class="lsec"><h2>Key ideas</h2>
     <!-- KEY IDEAS: one <li> per idea -->
@@ -51,10 +60,58 @@
       </ul>
       <figure class="diagram"><img src="../../assets/img/diagrams/lcs-nyquist-ex.svg" alt="Nyquist plot of 500/[(s + 1)(s + 3)(s + 10)]: it crosses at -0.874." loading="lazy"><figcaption>Nyquist plot of $500/[(s + 1)(s + 3)(s + 10)]$: it crosses at $-0.874$.</figcaption></figure>
     </article>
+        <!-- QUICK CHECK (practice, not graded; guide section 35). data-id must be unique and never change.
+       data-type="one"     multiple choice, data-answer = number of the right <li>
+       data-type="num"     number, data-answer + data-tol ("2%" or an absolute value) + optional data-unit-label
+       data-type="predict" choose, lock in, then reveal (data-answer as for "one")
+       data-type="words"   free text, then <div class="qc-key"> key points, <div class="qc-ans"> the notes' answer, <div class="qc-myth">
+       Optional: <ol class="qc-hints"> (shown one by one), <div class="qc-src"> link back to the full lesson. -->
+    <div class="qc" data-type="one" data-id="6.3-a" data-answer="1">
+      <div class="qc-q">Where does the polar plot of a type 0 system start (at $\omega = 0$)?</div>
+      <ol><li>On the positive real axis, at the DC gain</li><li>At infinity along $-90°$</li><li>At the origin</li><li>At infinity along $-180°$</li></ol>
+      <div class="qc-ans">Type 0 has no integrator, so $G(j0)$ is the finite DC gain $K$. Type 1 starts at infinity along $-90°$, type 2 along $-180°$.</div>
+      <div class="qc-src"><a href="../../courses/linear-control-systems/06-frequency-response.html#polar">Lesson 6 · Polar plots</a></div>
+    </div>
     </section>
-    <section class="lsec mc-try"><h2>Try it</h2>
+    <section class="lsec lx-ex"><h2>Worked example</h2>
+    <!-- WORKED EXAMPLE: Problem, Solution steps (one <li> each), Check -->
+    <div class="lx-example card">
+      <div class="lx-ex-title">Example 6.3 · A Nyquist stability check (the worked example in the notes)</div>
+      <p><span class="lbl">Problem</span>Use the Nyquist criterion to decide the closed-loop stability of $G(s) = \dfrac{500}{(s + 1)(s + 3)(s + 10)}$.</p>
+      <div><span class="lbl">Solution</span><ol>
+        <li>The open loop is stable: $P = 0$.</li>
+        <li>$\omega = 0$: $G = 500/30 = 16.67$ on the positive real axis.</li>
+        <li>Expand: $G(j\omega) = \dfrac{500}{(30 - 14\omega^2) + j\omega(43 - \omega^2)}$.</li>
+        <li>Real-axis crossing where $43 - \omega^2 = 0$: $\omega = 6.56$ rad/s, $G = 500/(30 - 602) = -0.874$.</li>
+        <li>$\omega \to \infty$: $G \to 0$, arriving at $-270°$.</li>
+        <li>The crossing $-0.874$ is to the right of $-1$: no encirclement, $N = 0$, so $Z = N + P = 0$. <b>Stable</b>.</li>
+      </ol></div>
+      <p class="lx-check"><span class="lbl">Check</span>$GM = 1/0.874 = 1.14$, so $K = 500 \times 1.14 = 572$ is the limit. Routh agrees: $s^3 + 14s^2 + 43s + 30 + K$ needs $14 \times 43 > 30 + K$, i.e. $K < 572$.</p>
+    </div>
+    <div class="qc" data-type="num" data-id="6.3-b" data-answer="1.5" data-tol="2%">
+      <div class="qc-q">For $G(s) = \dfrac{20}{s(s + 1)(s + 5)}$, the polar plot crosses the negative real axis where $\omega^2 = 5$. Find the gain margin as a ratio.</div>
+      <ol class="qc-hints"><li>The denominator is $j\omega(5 - \omega^2) - 6\omega^2$.</li><li>At $\omega^2 = 5$ it equals $-30$, so $G = 20/(-30)$.</li></ol>
+      <div class="qc-ans">$G = -0.667$, so $GM = 1/0.667 = 1.5$ (3.5 dB). With 10 in the numerator, as in the notes, $GM = 3$.</div>
+    </div>
+    <div class="qc" data-type="predict" data-id="6.3-c" data-answer="1">
+      <div class="qc-q">The open loop has two right-half-plane poles ($P = 2$) and the Nyquist plot circles $-1$ twice counter-clockwise. Predict the closed loop.</div>
+      <ol><li>Stable</li><li>Unstable with two right-half-plane poles</li><li>Unstable with four right-half-plane poles</li></ol>
+      <div class="qc-ans">Counter-clockwise encirclements count negative: $N = -2$, so $Z = N + P = -2 + 2 = 0$. Feedback has stabilised an unstable plant.</div>
+    </div>
+    </section>
+    <section class="lsec mc-try" id="try"><h2>Try it</h2>
     <p class="note">Raise the gain until the plot reaches $-1$.</p>
     <div class="sim" data-sim="nyquist"></div>
+    </section>
+        <section class="lsec lx-wrap"><h2>Wrap-up</h2>
+    <div class="qc" data-type="words" data-id="6.3-d">
+      <div class="qc-q">In your own words, explain what each letter in $Z = N + P$ means and how you use it.</div>
+      <div class="qc-key"><ul><li>$P$: open-loop poles in the right half-plane (known from $G(s)H(s)$).</li><li>$N$: clockwise encirclements of $-1$ by the Nyquist plot (counter-clockwise negative).</li><li>$Z$: closed-loop poles in the right half-plane, the unknown.</li><li>Stable when $Z = 0$; with $P = 0$ the plot must not encircle $-1$.</li></ul></div>
+      <div class="qc-ans">$P$ is what we know about the open loop, $N$ is what we read off the plot, and $Z$ is what we want: the number of unstable closed-loop poles. The closed loop is stable when $Z = 0$.</div>
+      <div class="qc-myth">“If the open loop is unstable, the closed loop must be unstable too.” Feedback can stabilise it, when the plot circles $-1$ counter-clockwise $P$ times.</div>
+    </div>
+    <div class="lx-takeaways card"><h3>Key takeaways</h3><ul><li>A polar plot draws $G(j\omega)$ for $\omega$ from 0 to $\infty$.</li><li>Start set by the type; end at the origin along $-90°(n - m)$.</li><li>Negative real-axis crossing at $-a$ gives $GM = 1/a$.</li><li>Nyquist: $Z = N + P$; stable when $Z = 0$.</li></ul></div>
+    <div class="lx-back"><b>Back to the question</b><p>Stable: the polar plot crosses the negative real axis at $-0.874$, to the right of $-1$, so $N = 0$ and $Z = 0$. The gain margin is only 1.14; a gain of 572 would put the crossing on $-1$.</p></div>
     </section>
     <section class="lsec mc-ref"><h2>Go deeper in the full lesson</h2>
     <div class="card"><ul>
@@ -104,6 +161,7 @@
 <script src="course.js"></script>
 <script src="../../assets/js/mooc-config.js"></script>
 <script src="../../assets/js/mooc.js"></script>
+<script src="../../assets/js/mooc-learn.js"></script>
 <script src="../../assets/js/mooc-cloud.js"></script>
 <script src="../../assets/js/sims.js"></script>
 </body>
