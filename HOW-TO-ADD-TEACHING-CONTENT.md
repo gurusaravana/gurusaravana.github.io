@@ -814,3 +814,14 @@ Section headings are numbered automatically (3.2.1, 3.2.2 ...) and listed in the
 - `data-type="words"`: a text box; after writing, the learner sees `<div class="qc-key"><ul>…</ul></div>` (key points), `<div class="qc-ans">` (the notes' answer) and `<div class="qc-myth">` (a common misconception).
 - `data-id` must be unique and should not change, because progress is saved under it.
 - After two wrong tries a "Show the answer" button appears.
+
+---
+
+## 36. Add a student achievement (About page)
+
+1. Upload the photos to `assets/gallery` (see section 6, Step 1).
+2. Open `about.html`, click the **pencil icon** and search for `HOW TO ADD A STUDENT ACHIEVEMENT`.
+3. Copy one whole block, from `<article class="card achieve">` to its `</article>`, and paste it just below that comment so the newest is first.
+4. Change the date, prize, project title, team names, photo names and captions, then click **Commit changes**.
+
+To show only one photo, delete the second `<figure class="gitem">` block. To remove an achievement, delete its whole `<article>` block.
