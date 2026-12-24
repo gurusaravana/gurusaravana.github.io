@@ -4,3 +4,4 @@ slides/.quarto/
 
 # Pluto notebook pages (the website builds them by itself)
 _pluto/
+__pycache__/
