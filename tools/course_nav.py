@@ -57,6 +57,7 @@ LESSONS = [(f, t) for _, _, ls in MODULES for f, t, _ in ls]
 # (page path from repo root, label, short description) for each menu
 SIMS = [
     (C + ".html#sims", "Lesson simulations", "Live models used inside the lessons"),
+    (C + ".html#helicopter", "Helicopter trainer in 3D", "Fly a beam with PID, explore the parts and wiring"),
     (C + "/problem-labs.html", "Problem labs", "Problems to solve, then check in a simulator"),
     (C + "/pid-applications.html", "PID applications", "Ball and beam, maglev, pendulum on a cart"),
     (C + "/industrial-simulations.html", "Industrial simulations", "Tank level, temperature, conveyor, PID tuning"),
@@ -80,7 +81,7 @@ FORMULAS = C + "/formula-sheet.html"
 # Sections listed under "On this page" for pages that have them
 ON_PAGE = {
     C + ".html": [("#start", "Start here"), ("#slides", "Lecture slides"), ("#map", "Course map"), ("#lessons", "Lessons"),
-                  ("#figures", "Figures"), ("#sims", "Simulations"), ("#about-course", "About this course")],
+                  ("#figures", "Figures"), ("#helicopter", "3D helicopter trainer"), ("#sims", "Simulations"), ("#about-course", "About this course")],
     C + "/formula-sheet.html": [("#m1", "Module 1"), ("#m2", "Module 2"), ("#m3", "Module 3"), ("#m4", "Module 4")],
     C + "/industrial-simulations.html": [("#tank", "Tank level"), ("#two-tank", "Two tanks"),
                                          ("#temperature", "Temperature"), ("#conveyor", "Conveyor"),

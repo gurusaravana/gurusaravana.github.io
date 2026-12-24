@@ -154,3 +154,8 @@ q.oninput=run;btns.forEach(function(b){b.onclick=function(){btns.forEach(functio
   document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});
 })();
+
+/* 3D helicopter trainer: open the model inside the course page when there is room for it (phones follow the link) */
+(function(){var box=document.querySelector('.heli3d'),a=box&&box.querySelector('.heli3d-start');if(!a)return;
+a.addEventListener('click',function(e){if(box.clientWidth<900||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
+var f=document.createElement('iframe');f.src=a.href;f.title='Helicopter trainer in 3D';f.allow='fullscreen';box.replaceChildren(f);f.focus()})})();

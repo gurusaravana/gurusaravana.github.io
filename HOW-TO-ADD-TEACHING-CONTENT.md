@@ -825,3 +825,14 @@ Section headings are numbered automatically (3.2.1, 3.2.2 ...) and listed in the
 4. Change the date, prize, project title, team names, photo names and captions, then click **Commit changes**.
 
 To show only one photo, delete the second `<figure class="gitem">` block. To remove an achievement, delete its whole `<article>` block.
+
+---
+
+## 37. The 3D helicopter trainer (Control System Engineering)
+
+The model is one page, `courses/control-system-engineering/helicopter-trainer.html`. The course page shows a picture of it in the section `id="helicopter"`; **Start the 3D model** opens it there on a computer, and as its own page on a phone.
+
+- To change the words, open the model page, click the **pencil icon** and search for `const tour=` (guided tour), `const PL=` (parts list) or `const W=` (cables). Change only the text between the quotes. Write an apostrophe as ’ and not as \'.
+- The picture on the course page is `assets/img/helicopter-trainer.jpg` (1600 × 900).
+- The circuit board picture is inside `assets/js/helicopter-board.js`. The 3D library is `assets/vendor/three/three-r128.min.js`; the robotics page uses a different version, so keep both files.
+- When the trainer is built, update the "No unit has been built yet" line in the model page and the note under the picture on the course page.
