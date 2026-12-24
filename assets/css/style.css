@@ -1084,3 +1084,12 @@ footer.site-foot{padding:36px 0 30px}
 .ach-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:860px){.achieve{grid-template-columns:1fr}}
 @media(max-width:520px){.ach-photos{grid-template-columns:1fr}}
+
+/* ---------- 3D helicopter trainer (course page, section id=helicopter) ---------- */
+.heli3d{margin:16px 0 12px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.heli3d-start{position:relative;display:block}
+.heli3d-start img{display:block;width:100%;height:auto}
+.heli3d-start .btnlink{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);white-space:nowrap}
+@media (max-width:640px){.heli3d-start{text-align:center;background:#fff;padding-bottom:18px}.heli3d-start .btnlink{position:static;transform:none}}
+.heli3d iframe{display:block;width:100%;height:min(82vh,760px);min-height:560px;border:0}
+@media print{.heli3d iframe{display:none}}
