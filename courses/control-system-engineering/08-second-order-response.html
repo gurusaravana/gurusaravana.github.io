@@ -82,7 +82,7 @@
 <p><b>Step 2.</b> Compare with $s^2 + 2\zeta\omega_n s + \omega_n^2$: $\omega_n^2 = 25 \Rightarrow \omega_n = 5$ rad/s, and $2\zeta\omega_n = 6 \Rightarrow \zeta = 0.6$.</p>
 <p><b>Step 3.</b> Since $0 &lt; \zeta &lt; 1$ the system is <b>underdamped</b>. Then $\omega_d = 5\sqrt{1 - 0.36} = 4$ rad/s and $\theta = \cos^{-1}0.6 = 0.927$ rad, so</p>
 <p class="eq">$$t_r = \frac{\pi - 0.927}{4} = 0.554\ \text{s},\quad t_p = \frac{\pi}{4} = 0.785\ \text{s},\quad \%OS = 100e^{-0.6\pi/0.8} = 9.5\,\%,\quad t_s = \frac{4}{3} = 1.33\ \text{s}$$</p>
-<h3>Case study: theory into practice</h3>
+<h3 id="case-study-theory-into-practice">Case study: theory into practice</h3>
 <p>Given $G(s) = \dfrac{100}{s^2 + 15s + 100}$: $\omega_n^2 = 100 \Rightarrow \omega_n = 10$ rad/s and $2\zeta(10) = 15 \Rightarrow \zeta = 0.75$ (underdamped). Then</p>
 <p class="eq">$$T_p = \frac{\pi}{10\sqrt{1 - 0.75^2}} = 0.475\ \text{s},\qquad \%OS = 100e^{-0.75\pi/\sqrt{1 - 0.75^2}} = 2.84\,\%,\qquad T_s \approx \frac{4}{0.75 \times 10} = 0.533\ \text{s}$$</p>
 <p>By matching the standard form, the transient response is predicted without running a simulation. (A simulation gives $T_p = 0.475$ s and 2.84 % exactly; the 2 % settling time comes out at 0.57 s, because $4/\zeta\omega_n$ is an envelope approximation.)</p>

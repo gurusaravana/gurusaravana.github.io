@@ -836,3 +836,13 @@ The model is one page, `courses/control-system-engineering/helicopter-trainer.ht
 - The picture on the course page is `assets/img/helicopter-trainer.jpg` (1600 × 900).
 - The circuit board picture is inside `assets/js/helicopter-board.js`. The 3D library is `assets/vendor/three/three-r128.min.js`; the robotics page uses a different version, so keep both files.
 - When the trainer is built, update the "No unit has been built yet" line in the model page and the note under the picture on the course page.
+
+## 38. Course page layout and search (Control System Engineering)
+
+The course page `courses/control-system-engineering.html` has four parts: the search box, the **Lessons**, six **Study tools** cards, and **More to explore**, where each part (simulations, slides, helicopter trainer, figures, course map, documents) stays closed until a student opens it.
+
+- **Search:** students can search lessons, topics inside lessons, simulations, slides, formulas, exercises, lab experiments, the syllabus and the schedule. It works inside the browser; nothing a student types is sent anywhere.
+- **Nothing to do after editing a lesson:** the search list is made again each time the website is published. To refresh it on your own computer, run `python3 tools/course_search.py` from the top folder of the site.
+- **Add a simulation:** find `id="sims"` in the course page and copy one `<li>...</li>` line. It appears in the search too. Slide decks (`id="slides"`) and documents (`id="docs"`) work the same way.
+- **Add other words students may type** (for example a short form such as "SFG"): edit the `ALSO` list at the top of `tools/course_search.py`.
+- **Link to a search:** `control-system-engineering.html?q=bode` opens the page with that search done. Links such as `#sims` or `#map` open that part by themselves.

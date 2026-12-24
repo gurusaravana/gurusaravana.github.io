@@ -44,25 +44,25 @@
     <section class="lsec"><h2>Notes</h2>
     <article class="notes">
 <p>Control is everywhere, from the cosmos to our cells. Process plants and factories, aircraft and spacecraft, our own bodies (insulin and glucagon keep blood sugar steady) and our eyes following a moving object are all control systems. They are the hidden mechanisms that make sure we get the outcome we want.</p>
-<h3>What is a control system?</h3>
+<h3 id="what-is-a-control-system">What is a control system?</h3>
 <p>A <b>system</b> is an organized collection of parts that work together to reach a goal. A <b>control system</b> is put together to obtain a desired output for a given input. It manages, commands, directs or regulates the behaviour of other devices or systems: the speed of a motor, the voltage of a generator, the temperature of an oven or the angle of a robot joint.</p>
 <p>In its simplest form it is one block: the <b>input</b> is the desired response and the <b>output</b> is the actual response.</p>
 <figure class="diagram"><img src="../../assets/img/diagrams/cs-system-block.svg" alt="A control system drawn as one block: the input is the desired response and the output is the actual response" loading="lazy"><figcaption>A control system in its simplest form. A good control system makes the actual response follow the desired response.</figcaption></figure>
-<h3>A short history of automatic control</h3>
+<h3 id="a-short-history-of-automatic-control">A short history of automatic control</h3>
 <table class="tbl"><tr><th>When</th><th>Invention</th><th>Why it matters</th></tr>
 <tr><td>About 300 BC</td><td>Water clock of Ktesibios</td><td>One of the first known feedback devices. A float valve held the water level constant, so the clock kept accurate time.</td></tr>
 <tr><td>1788</td><td>James Watt's fly-ball governor</td><td>Spinning balls fly outward as a steam engine speeds up and close the steam valve. It regulated engine speed automatically and became a cornerstone of the Industrial Revolution.</td></tr>
 <tr><td>1922</td><td>PID controller</td><td>The proportional-integral-derivative controller became the workhorse of industrial process control for the next century (see Lesson 10).</td></tr></table>
-<h3>Two core philosophies: open loop and closed loop</h3>
+<h3 id="two-core-philosophies-open-loop-and">Two core philosophies: open loop and closed loop</h3>
 <p>Every control system makes one choice: does it act on a pre-set plan, or does it adapt to the actual result? An <b>open-loop</b> system is like a chef who follows a recipe exactly without ever tasting the food. A <b>closed-loop</b> (feedback) system is like a chef who keeps tasting and adjusting the seasoning until the flavour is right. The critical difference is one question: <b>does the system use feedback?</b> Open loop acts without checking; closed loop acts, measures and corrects.</p>
-<h3>Open loop: "fire and forget"</h3>
+<h3 id="open-loop-fire-and-forget">Open loop: "fire and forget"</h3>
 <figure class="diagram"><img src="../../assets/img/diagrams/cs-open-loop.svg" alt="Open-loop block diagram: input transducer, controller, disturbance 1 added before the process or plant, disturbance 2 added after it, and the output, with no sensor and no feedback path" loading="lazy"><figcaption>Open-loop control. The control action does not depend on the output. A disturbance enters at a summing junction and changes the output, and nothing corrects it. Compare it with the closed-loop diagram below: the only new parts there are the sensor and the comparing junction.</figcaption></figure>
 <p>The control action is completely independent of the output. The system follows its instructions whatever the outcome, so it cannot correct errors or adapt to unexpected changes. Everyday examples:</p>
 <ul><li><b>Toaster</b>: runs for a pre-set time, however brown the toast actually is.</li>
 <li><b>Washing machine</b>: follows a pre-programmed cycle, however clean the clothes are.</li>
 <li><b>Hand dryer</b>: blows hot air while hands are present, not until they are dry.</li></ul>
 <p>Open-loop systems are simple, inexpensive and reliable when the task is predictable and precision is not critical.</p>
-<h3>Closed loop: the power of feedback</h3>
+<h3 id="closed-loop-the-power-of-feedback">Closed loop: the power of feedback</h3>
 <figure class="diagram"><img src="../../assets/img/diagrams/cs-closed-loop.svg" alt="Closed-loop block diagram: input transducer, summing junction producing the error signal, controller, two disturbances added before and after the plant, and an output sensor in the feedback path" loading="lazy"><figcaption>Closed-loop control. The sensor measures the output, the summing junction compares it with the reference, and the controller acts on the error.</figcaption></figure>
 <p>The system measures its own output and compares it with the desired input to keep the error small all the time. This loop lets it correct itself and stay accurate even when unexpected disturbances act on it. Feedback does three jobs:</p>
 <ol><li><b>Rejecting disturbances</b>: a home thermostat holds 21 °C by fighting outside changes such as a cold draft through a window.</li>
@@ -73,7 +73,7 @@
 <tr><td>Human body</td><td>37 °C body temperature</td><td>Cold weather</td><td>High activity or exercise</td></tr>
 <tr><td>Industrial robot</td><td>A given (x, y) position</td><td>Physical obstruction</td><td>Wear and tear on joints</td></tr>
 <tr><td>Drone</td><td>"Stay level"</td><td>Gust of wind</td><td>Battery voltage dropping</td></tr></table>
-<h3>Anatomy of a feedback system</h3>
+<h3 id="anatomy-of-a-feedback-system">Anatomy of a feedback system</h3>
 <figure class="diagram"><img src="../../assets/img/diagrams/cs-feedback-anatomy.svg" alt="Feedback loop with labelled setpoint SP, error, controller, manipulated variable MV, process, controlled variable CV, sensor and process variable PV" loading="lazy"><figcaption>The names used for the signals and parts of a feedback loop.</figcaption></figure>
 <ul><li><b>Setpoint (SP)</b>: the desired value or target we want to achieve.</li>
 <li><b>Process variable (PV)</b>: the actual measured output of the system.</li>
@@ -82,7 +82,7 @@
 <li><b>Manipulated variable (MV)</b>: the quantity the controller adjusts to influence the process (for example, a valve opening).</li>
 <li><b>Controlled variable (CV)</b>: the output of the process that we want to control.</li>
 <li><b>Sensor (output transducer)</b>: the device that measures the process variable.</li></ul>
-<h3>Head to head: open loop vs closed loop</h3>
+<h3 id="head-to-head-open-loop-vs">Head to head: open loop vs closed loop</h3>
 <table class="tbl"><tr><th></th><th>Open loop</th><th>Closed loop (feedback)</th></tr>
 <tr><td>Feedback</td><td>No</td><td>Yes, the output is measured and compared with the reference</td></tr>
 <tr><td>Accuracy</td><td>Low, sensitive to disturbances</td><td>High, rejects disturbances</td></tr>
@@ -93,7 +93,7 @@
 <p>For a closed loop with forward path $G(s)$ and feedback $H(s)$, the closed-loop transfer function is</p>
 <p class="eq">$$\frac{C(s)}{R(s)} = \frac{G(s)}{1 + G(s)H(s)}$$</p>
 <figure class="diagram"><img src="../../assets/img/diagrams/tank-level-control.svg" alt="Water tank with a level transmitter, a level controller and an inlet control valve forming a feedback loop" loading="lazy"><figcaption>A closed-loop level control system. The level transmitter (LT) measures the water level, the controller (LC) compares it with the setpoint, and the control valve changes the inflow until the error is zero.</figcaption></figure>
-<h3>Tying it together: a home thermostat</h3>
+<h3 id="tying-it-together-a-home-thermostat">Tying it together: a home thermostat</h3>
 <p>One of the most common closed-loop systems. Its goal is simple: keep a comfortable room temperature despite changes in the outside world.</p>
 <figure class="diagram"><img src="../../assets/img/diagrams/cs-thermostat.svg" alt="Home heating block diagram: desired temperature into the thermostat, gas valve, furnace producing heat Q in, heat loss Q out subtracted, house, and room temperature fed back to the thermostat" loading="lazy"><figcaption>Home heating as a feedback loop. Heat lost to the cold outside air, $Q_{out}$, is the disturbance.</figcaption></figure>
 <ul><li><b>Setpoint</b>: the temperature you dial in.</li>
@@ -102,7 +102,7 @@
 <li><b>Disturbance</b>: cold outside air constantly lowers the room temperature through the heat loss $Q_{out}$.</li>
 <li><b>Process variable</b>: the actual room air temperature, fed back to the thermostat.</li></ul>
 <p><b>Control in action.</b> Watch this system over 16 hours while the outside temperature slowly drops from about 55 °F to 50 °F (the disturbance). The room temperature oscillates slightly around the setpoint, and the furnace switches on more and more often to correct the error between desired and actual temperature.</p>
-<h3>How does an everyday object "think"? The electric iron</h3>
+<h3 id="how-does-an-everyday-object-think">How does an everyday object "think"? The electric iron</h3>
 <p>An electric iron holds a set temperature without anyone watching it. How does it know when it is hot enough, and when to switch the heating element back on? This automatic decision-making is the essence of a control system, and in a simple iron it is done by a <b>bimetallic strip</b>.</p>
 <figure class="diagram"><img src="../../assets/img/diagrams/cs-bimetallic-strip.svg" alt="Bimetallic strip of brass on steel: straight at normal temperature, bent one way when heated and the other way when cooled; in an iron the bent strip breaks the heater contact" loading="lazy"><figcaption>The bimetallic strip. Brass expands more than steel, so the bonded strip bends when its temperature changes; in an iron that bend works as a switch.</figcaption></figure>
 <p><b>The principle.</b> Two different metals (for example steel and brass) are bonded together. Each has a different coefficient of thermal expansion, and brass expands more than steel when heated, so the strip bends when its temperature changes.</p>
@@ -110,9 +110,9 @@
 <ol><li><b>Heating</b>: current flows, the strip heats up and begins to bend.</li>
 <li><b>Contact break</b>: at the set temperature the strip has bent enough to break the electrical contact, switching the heating element off.</li>
 <li><b>Cooling</b>: the strip cools, straightens and makes contact again, turning the heater back on.</li></ol>
-<h3>Effects of feedback</h3>
+<h3 id="effects-of-feedback">Effects of feedback</h3>
 <ul><li>Reduces the sensitivity of the output to changes in $G(s)$.</li><li>Reduces the effect of disturbances and noise inside the loop.</li><li>Changes the speed of response and the bandwidth.</li><li>Reduces the overall gain, and can cause instability.</li></ul>
-<h3>Classification of control systems</h3>
+<h3 id="classification-of-control-systems">Classification of control systems</h3>
 <p>The bimetallic strip is an elegant solution, but engineering more complex systems, from aerospace guidance to industrial automation, needs a precise shared vocabulary. To analyse, design and predict a system's behaviour we first classify it. Any control system can be described by a combination of these classes, and the class tells the engineer which tools to use.</p>
 <figure class="diagram"><img src="../../assets/img/diagrams/cs-classification.svg" alt="Tree of control systems: natural or man-made, man-made into manual or automatic, automatic into open-loop or closed-loop, plus six pairs of classes that apply to every system" loading="lazy"><figcaption>A map of control systems.</figcaption></figure>
 <h4>1. Linear vs nonlinear (mathematical behaviour)</h4>
@@ -141,13 +141,13 @@
 <h4>6. SISO vs MIMO (inputs and outputs)</h4>
 <p>A <b>SISO</b> (single-input, single-output) system has one input and one output, for example an electric iron (input: temperature setting; output: actual temperature). A <b>MIMO</b> (multi-input, multi-output) system has more than one of each, for example a modern aircraft (inputs: pilot commands for rudder, ailerons and thrust; outputs: altitude, speed and heading).</p>
 <p>Systems are also <b>natural or man-made</b>, and man-made systems are <b>manual or automatic</b>; automatic systems are open-loop or closed-loop.</p>
-<h3>Beyond classification: what is the system's goal?</h3>
+<h3 id="beyond-classification-what-is-the-system">Beyond classification: what is the system's goal?</h3>
 <table class="tbl"><tr><th></th><th>Regulation (regulator)</th><th>Servo control (servomechanism)</th></tr>
 <tr><td>Problem</td><td>The controlled variable (CV) drifts from the setpoint (SP) because of disturbances</td><td>The controlled variable (CV) must follow changes in the setpoint (SP)</td></tr>
 <tr><td>Goal</td><td>Hold the quantity at a desired value whatever the outside influences</td><td>Make the output track a changing reference as closely as possible</td></tr>
 <tr><td>Core task</td><td>Disturbance rejection</td><td>Setpoint tracking</td></tr>
 <tr><td>Example</td><td>A home thermostat holding 22 °C as the outside temperature drops</td><td>A radar antenna tracking a moving aircraft</td></tr></table>
-<h3>From theory to practice: the control system design process</h3>
+<h3 id="from-theory-to-practice-the-control">From theory to practice: the control system design process</h3>
 <p>Classification is not just an academic exercise. It is a prerequisite for the design workflow, especially for modelling and analysis.</p>
 <ol><li>Define the requirements and specifications.</li>
 <li>Create a functional block diagram.</li>

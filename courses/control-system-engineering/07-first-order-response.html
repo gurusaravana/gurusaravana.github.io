@@ -51,13 +51,13 @@
 <ul><li><b>Transient response</b> $c_{tr}(t)$: the initial, dynamic reaction as the system tries to reach the desired output. It varies strongly with time and dies away in a stable system.</li>
 <li><b>Steady-state response</b> $c_{ss}(t)$: the long-term behaviour after the transient oscillations have completely decayed.</li></ul>
 <figure class="diagram"><img src="../../assets/img/diagrams/tr-transient-steady.svg" alt="A decaying oscillation that settles at 1, with a dashed line separating the transient part from the steady-state part" loading="lazy"><figcaption>The transient part decides speed and stability; the steady-state part decides accuracy.</figcaption></figure>
-<h3>Poles, zeros and the characteristic equation</h3>
+<h3 id="poles-zeros-and-the-characteristic-equation">Poles, zeros and the characteristic equation</h3>
 <p>Write a transfer function as $G(s) = N(s)/D(s)$.</p>
 <ul><li><b>Zeros</b> are the roots of the numerator $N(s)$.</li>
 <li><b>Poles</b> are the roots of the denominator $D(s)$. Setting the closed-loop denominator to zero gives the <b>characteristic equation</b>; its roots are the closed-loop poles.</li>
 <li>The number of closed-loop poles (the highest power of $s$ in the denominator) is the <b>order</b> of the system.</li></ul>
 <p class="key">The roots of the characteristic equation are the poles of the system. They act as the "DNA" of its time response: from their positions alone you can predict speed, overshoot and stability.</p>
-<h3>System order versus system type</h3>
+<h3 id="system-order-versus-system-type">System order versus system type</h3>
 <table class="tbl"><tr><th>System order</th><th>System type</th></tr>
 <tr><td>The highest power of $s$ in the denominator of the <b>closed-loop</b> transfer function.</td><td>The number of poles exactly at the origin ($s = 0$) in the <b>open-loop</b> transfer function.</td></tr>
 <tr><td>Equals the number of closed-loop poles.</td><td>Decides how well the system can track different inputs.</td></tr>

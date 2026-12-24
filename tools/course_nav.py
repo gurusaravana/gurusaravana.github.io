@@ -80,8 +80,9 @@ FORMULAS = C + "/formula-sheet.html"
 
 # Sections listed under "On this page" for pages that have them
 ON_PAGE = {
-    C + ".html": [("#start", "Start here"), ("#slides", "Lecture slides"), ("#map", "Course map"), ("#lessons", "Lessons"),
-                  ("#figures", "Figures"), ("#helicopter", "3D helicopter trainer"), ("#sims", "Simulations"), ("#about-course", "About this course")],
+    C + ".html": [("#search", "Search"), ("#lessons", "Lessons"), ("#start", "Study tools"), ("#sims", "Simulations"),
+                  ("#slides", "Lecture slides"), ("#helicopter", "3D helicopter trainer"), ("#figures", "Figures"),
+                  ("#map", "Course map"), ("#docs", "Course documents"), ("#about-course", "About this course")],
     C + "/formula-sheet.html": [("#m1", "Module 1"), ("#m2", "Module 2"), ("#m3", "Module 3"), ("#m4", "Module 4")],
     C + "/industrial-simulations.html": [("#tank", "Tank level"), ("#two-tank", "Two tanks"),
                                          ("#temperature", "Temperature"), ("#conveyor", "Conveyor"),

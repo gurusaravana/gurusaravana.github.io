@@ -43,24 +43,24 @@
     <p class="lesson-files"><a class="btnlink" href="module-1-notes.pdf" target="_blank">📄 Module 1 lecture notes and tutorial (PDF)</a> </p>
     <section class="lsec"><h2>Notes</h2>
     <article class="notes">
-<h3>Translational elements</h3>
+<h3 id="translational-elements">Translational elements</h3>
 <table class="tbl"><tr><th>Element</th><th>Force</th><th>Laplace form</th></tr>
 <tr><td>Mass $M$</td><td>$M\,\ddot x$</td><td>$Ms^2X(s)$</td></tr><tr><td>Damper $B$</td><td>$B\,\dot x$</td><td>$BsX(s)$</td></tr><tr><td>Spring $K$</td><td>$Kx$</td><td>$KX(s)$</td></tr></table>
 <p>For a damper or spring <b>between</b> two masses, use the relative motion: $B(\dot x_1 - \dot x_2)$ and $K(x_1 - x_2)$ on mass 1, and the opposite sign on mass 2.</p>
-<h3>Method (D'Alembert's principle)</h3>
+<h3 id="method-d-alembert-s-principle">Method (D'Alembert's principle)</h3>
 <ol><li>Draw a free-body diagram for each mass (node), with the inertial force $M\ddot x$ opposing positive motion.</li>
 <li>Write the force balance: sum of opposing forces = applied force.</li>
 <li>Take Laplace transforms with zero initial conditions.</li>
 <li>Solve the simultaneous equations for the output you want.</li></ol>
 <p>A quick check: in the $s$-domain each equation reads (sum of impedances on this mass) × $X_k$ − (impedances shared with the other mass) × $X_j$ = applied force, just like mesh analysis.</p>
 
-<h3>Worked example 1: single mass–spring–damper</h3>
+<h3 id="worked-example-1-single-mass-spring">Worked example 1: single mass–spring–damper</h3>
 <figure class="diagram"><img src="../../assets/img/diagrams/mass-spring-damper.svg" alt="A block of mass M on rollers, tied to a wall by a spring K and a damper B, pushed to the right by force f(t)" loading="lazy"><figcaption>Mass–spring–damper. The spring force $Kx$ and the damper force $B\dot x$ both oppose the motion $x(t)$ caused by the applied force $f(t)$.</figcaption></figure>
 
 <p class="eq">$$M\ddot x + B\dot x + Kx = f(t) \quad\Rightarrow\quad \frac{X(s)}{F(s)} = \frac{1}{Ms^2 + Bs + K}$$</p>
 <p class="tip">In the <a href="#sim-spring">mass–spring–damper animation</a>, set damping to zero for undamped oscillation, then raise it until the mass returns without overshoot: critical damping is $B = 2\sqrt{MK}$.</p>
 
-<h3>Worked example 2: two masses coupled by a spring and a damper</h3>
+<h3 id="worked-example-2-two-masses-coupled">Worked example 2: two masses coupled by a spring and a damper</h3>
 <p>$M_1$ is tied to the wall by $K_1$ and $B_1$, coupled to $M_2$ by $K$ and $B$; $M_2$ has friction $B_2$ and is pushed by $f(t)$. Find $X(s)/F(s)$ for the displacement $x$ of $M_2$.</p>
 
 <figure class="diagram"><img src="../../assets/img/diagrams/two-mass-system.svg" alt="Two masses on rollers: M1 tied to the wall by K1 and B1, coupled to M2 by K and B; M2 is pushed by f(t)" loading="lazy"><figcaption>Two-mass system of worked example 2. Each mass is one node: write one force balance for $M_1$ and one for $M_2$.</figcaption></figure>
@@ -71,20 +71,20 @@
 <p class="eq">$$\frac{X(s)}{F(s)} = \frac{M_1s^2 + (B + B_1)s + (K_1 + K)}{\left[M_1s^2 + (B + B_1)s + (K_1 + K)\right]\left[M_2s^2 + (B + B_2)s + K\right] - (Bs + K)^2}$$</p>
 <p class="tip">This is the system in the <a href="#sim-two-mass">two-mass simulation</a>. Press Play: $M_2$ moves first and drags $M_1$ through the coupling. Make $K$ very stiff and the two masses move almost as one.</p>
 
-<h3>Worked example 3: vertical two-mass system</h3>
+<h3 id="worked-example-3-vertical-two-mass">Worked example 3: vertical two-mass system</h3>
 <p>$M_1$ hangs from $K_1$ with damper $B$ and carries force $f(t)$; $M_2$ hangs from $M_1$ by spring $K_2$. Find $Y_2(s)/F(s)$.</p>
 <p>Node 1: $M_1\ddot y_1 + B\dot y_1 + K_1y_1 + K_2(y_1 - y_2) = f(t)$. Node 2: $M_2\ddot y_2 + K_2(y_2 - y_1) = 0$.</p>
 <p>From node 2, $Y_1 = \dfrac{M_2s^2 + K_2}{K_2}Y_2$. Substituting into node 1:</p>
 <p class="eq">$$\frac{Y_2(s)}{F(s)} = \frac{K_2}{\left[M_1s^2 + Bs + (K_1 + K_2)\right](M_2s^2 + K_2) - K_2^2}$$</p>
 
-<h3>Worked example 4: masses coupled only by a damper</h3>
+<h3 id="worked-example-4-masses-coupled-only">Worked example 4: masses coupled only by a damper</h3>
 <p>$M_1$ (with $B_1$, $K_1$ to ground) carries $f(t)$; $M_2$ (with $B_2$, $K_2$ to ground) is linked to $M_1$ by damper $B_{12}$. Find $X_1/F$ and $X_2/F$.</p>
 <p class="eq">$$\begin{aligned}\left[M_1s^2 + (B_1 + B_{12})s + K_1\right]X_1 - B_{12}sX_2 &= F\\ -B_{12}sX_1 + \left[M_2s^2 + (B_2 + B_{12})s + K_2\right]X_2 &= 0\end{aligned}$$</p>
 <p>With the determinant</p><p class="eq">$$\Delta = \left[M_1s^2 + (B_1 + B_{12})s + K_1\right]\left[M_2s^2 + (B_2 + B_{12})s + K_2\right] - (B_{12}s)^2$$</p>
 <p class="eq">$$\frac{X_1(s)}{F(s)} = \frac{M_2s^2 + (B_2 + B_{12})s + K_2}{\Delta}, \qquad \frac{X_2(s)}{F(s)} = \frac{B_{12}s}{\Delta}$$</p>
 <p>Note the $s$ in the numerator of $X_2/F$: a damper passes on only <i>changes</i>, so in steady state $M_2$ returns to rest.</p>
 
-<h3>Rotational systems and analogies</h3>
+<h3 id="rotational-systems-and-analogies">Rotational systems and analogies</h3>
 <p>Inertia $J\ddot\theta$, rotational damping $B\dot\theta$ and torsional spring $K\theta$ play the same roles, with torque in place of force.</p>
 <table class="tbl"><tr><th>Mechanical</th><th>Force–voltage</th><th>Force–current</th></tr>
 <tr><td>Force $f$</td><td>Voltage $v$</td><td>Current $i$</td></tr><tr><td>Mass $M$</td><td>Inductance $L$</td><td>Capacitance $C$</td></tr>

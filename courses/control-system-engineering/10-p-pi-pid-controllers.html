@@ -106,7 +106,7 @@
 <figure class="diagram" id="fig-opamp"><img src="../../assets/img/diagrams/pid-opamp-pi.svg" alt="Op-amp PI controller: inverting amplifier, integrator and summing amplifier" loading="lazy"><figcaption>Electronic PI controller. A derivative stage (capacitor at the input, resistor in the feedback) can be added in the same way to make a full PID circuit.</figcaption></figure>
 <p class="eq">$$V_{out} = \underbrace{\frac{R_f}{R_{s1}}\frac{R_p}{R_1}}_{K_p}V_e + \underbrace{\frac{R_f}{R_{s2}}\frac{1}{R_iC_i}}_{K_i}\int V_e\,dt$$</p>
 <p>In a temperature loop this output drives the steam valve of a heated tank, so the electronic PI controller continuously adjusts the heat input to hold the tank at its setpoint.</p>
-<h3>Pneumatic controllers</h3>
+<h3 id="pneumatic-controllers">Pneumatic controllers</h3>
 <p>Before electronics, and still in hazardous areas, controllers ran on 3–15 psi air. A <b>flapper (baffle) and nozzle</b> detects tiny movements of a lever. The process variable and setpoint act on opposing <b>bellows</b>; any imbalance tilts the beam about its <b>fulcrum</b>, changing how much the flapper blocks the nozzle. The nozzle back-pressure, boosted by a relay, becomes the output to the control valve. A <b>feedback bellows</b> pushes back on the beam until the forces balance again: this <b>force-balance</b> principle gives proportional action, and restrictors in the feedback line add integral and derivative action.</p>
 <h3 id="tuning">Tuning: finding the gains in practice</h3>
 <p>Perfect mathematical models of real plants are rarely available. Engineers use empirical rules, first published in the 1940s and 1950s, to get starting values of $K_p$, $T_i$ and $T_d$ from simple experiments on the plant.</p>
