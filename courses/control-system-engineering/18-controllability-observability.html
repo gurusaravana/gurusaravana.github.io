@@ -44,11 +44,11 @@
     <section class="lsec"><h2>Notes</h2>
     <article class="notes">
 <p>A system is <b>controllable</b> if some input can move the state from any initial value to any final value in finite time. It is <b>observable</b> if the initial state can be found from the output measured over a finite time.</p>
-<h3>Kalman's tests (for an $n$-th order system)</h3>
+<h3 id="kalman-s-tests-for-an-n">Kalman's tests (for an $n$-th order system)</h3>
 <p class="eq">$$Q_c = \begin{bmatrix}B & AB & A^2B & \cdots & A^{n-1}B\end{bmatrix},\qquad \text{rank}(Q_c) = n$$</p>
 <p class="eq">$$Q_o = \begin{bmatrix}C \\ CA \\ \vdots \\ CA^{n-1}\end{bmatrix},\qquad \text{rank}(Q_o) = n$$</p>
 <p>For a single-input or single-output system, check that the determinant of the square test matrix is not zero.</p>
-<h3>Why they matter</h3>
+<h3 id="why-they-matter">Why they matter</h3>
 <ul><li>State feedback can place every pole only if the system is controllable.</li><li>An observer (state estimator) can rebuild every state only if the system is observable.</li>
 <li>A pole–zero cancellation in the transfer function hides an uncontrollable or unobservable mode.</li></ul>
 </article></section>

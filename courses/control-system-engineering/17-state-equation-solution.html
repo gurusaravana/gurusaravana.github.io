@@ -44,10 +44,10 @@
     <section class="lsec"><h2>Notes</h2>
     <article class="notes">
 <p>A <b>state diagram</b> is a block diagram or signal flow graph built from integrators: each state variable is the output of an integrator whose input is its derivative.</p>
-<h3>State transition matrix</h3>
+<h3 id="state-transition-matrix">State transition matrix</h3>
 <p class="eq">$$\phi(t) = e^{At} = \mathcal L^{-1}\left[(sI - A)^{-1}\right]$$</p>
 <p>Properties: $\phi(0) = I$, $\phi^{-1}(t) = \phi(-t)$, $\phi(t_1 + t_2) = \phi(t_1)\phi(t_2)$.</p>
-<h3>Solution</h3>
+<h3 id="solution">Solution</h3>
 <p class="eq">$$\mathbf x(t) = \phi(t)\mathbf x(0) + \int_0^t \phi(t - \tau)B\mathbf u(\tau)\,d\tau$$</p>
 <p>The first term is the zero-input (free) response; the second is the zero-state (forced) response.</p>
 </article></section>

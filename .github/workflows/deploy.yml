@@ -33,6 +33,11 @@ jobs:
         continue-on-error: ${{ github.event_name != 'pull_request' }}
         run: |
           julia -e 'import Pkg; Pkg.activate(temp=true); Pkg.add(name="Pluto", version="1"); include("tools/export_pluto.jl")' _pluto
+      - name: Refresh the course search list
+        # Reads the lessons and rewrites assets/js/cse-search.json, so search matches the latest text.
+        # If it fails, the list saved in the repository is published instead.
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        run: python3 tools/course_search.py
       - name: Collect site files
         run: |
           mkdir _site

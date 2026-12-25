@@ -44,25 +44,25 @@
     <section class="lsec"><h2>Notes</h2>
     <article class="notes">
 <p>A <b>block diagram</b> is a pictorial representation of the functions performed by each component and the flow of signals in a system. It shows how motors, sensors and circuits relate to each other. In this lesson we define the parts of a block diagram, construct one from a physical system, and reduce it to a single transfer function.</p>
-<h3>Why block diagrams?</h3>
+<h3 id="why-block-diagrams">Why block diagrams?</h3>
 <p>Modern systems, such as a self-driving car with its lidar, cameras, radar, sensor-fusion unit, data bus and steering actuator, are multidisciplinary. Electronic circuits, fluid dynamics and mechanical kinematics do not share a common language, and analysing such a system line by line through its differential equations hides the overall behaviour and overloads the analyst. A block diagram gives one common language.</p>
 <table class="tbl"><tr><th></th><th>Physical schematics</th><th>Functional block diagrams</th></tr>
 <tr><td>Domain</td><td>Restricted (electrical, mechanical, ...)</td><td>Agnostic (universal)</td></tr>
 <tr><td>Focus</td><td>Components (resistors, valves, gears)</td><td>Causality (cause and effect)</td></tr>
 <tr><td>Mechanics</td><td>Raw physics and conservation laws</td><td>Mathematical operators (s-domain)</td></tr>
 <tr><td>Outcome</td><td>Component-level analysis</td><td>System-level dynamics</td></tr></table>
-<h3>The visual language of control</h3>
+<h3 id="the-visual-language-of-control">The visual language of control</h3>
 <figure class="diagram"><img src="../../assets/img/diagrams/bd-motor-gears.svg" alt="Voltage V(s) into a motor block G(s), torque T(s) into a gears block H(s), speed omega(s) out" loading="lazy"><figcaption>A motor driving a gearbox, drawn as blocks.</figcaption></figure>
 <p>In the Laplace domain we must keep apart two different kinds of function:</p>
 <ol><li><b>Signals</b> (input, output, error): Laplace transforms of time-varying quantities such as a voltage or a motion. They travel along the arrows.</li>
 <li><b>Transfer functions</b> ($G(s)$, $H(s)$): the characteristics of the system objects, such as an inertia or a circuit. They sit inside the blocks.</li></ol>
-<h3>The elements of a block diagram</h3>
+<h3 id="the-elements-of-a-block-diagram">The elements of a block diagram</h3>
 <figure class="diagram"><img src="../../assets/img/diagrams/bd-elements.svg" alt="Signal arrow X(s); block G(s) with input A and output B equal to A times G; summing junction giving A minus B; take-off point copying A to two branches" loading="lazy"><figcaption>Signals, blocks, summing junctions and take-off points.</figcaption></figure>
 <ul><li><b>Signal (flow line)</b>: a directed line carrying a variable in the Laplace domain.</li>
 <li><b>Block</b>: a transfer function that multiplies the incoming signal, $B = A \cdot G(s)$.</li>
 <li><b>Summing junction</b>: adds or subtracts signals according to the signs at its inputs, output $= A - B$.</li>
 <li><b>Take-off (branch, pick-off) point</b>: sends the same signal to several places without changing it; all branches carry $A$.</li></ul>
-<h3>From physics to diagram: the RLC circuit</h3>
+<h3 id="from-physics-to-diagram-the-rlc">From physics to diagram: the RLC circuit</h3>
 <p>The path is always physical system → time-domain equations → s-domain equations → block diagram.</p>
 <figure class="diagram"><img src="../../assets/img/diagrams/rlc-series.svg" alt="Series RLC circuit: voltage source, resistor R, inductor L and capacitor C in one loop, with the output voltage across the capacitor" loading="lazy"><figcaption>Series RLC circuit. The input is $v_i(t) = v(t)$ and the output is the capacitor voltage $v_o(t) = v_C(t)$.</figcaption></figure>
 <ol><li>Time domain (KVL): $v_i = Ri + L\dfrac{di}{dt} + v_o$.</li>
@@ -71,14 +71,14 @@ $I(s) = \dfrac{1}{R + sL}\left[V_i(s) - V_o(s)\right]$ and $V_o(s) = \dfrac{1}{s
 <li>Each equation becomes a part of the diagram: a summing junction forms $V_i - V_o$, one block gives $I(s)$ and a second gives $V_o(s)$, which is fed back.</li></ol>
 <figure class="diagram"><img src="../../assets/img/diagrams/bd-rlc.svg" alt="Block diagram of the RLC circuit: summing junction forming Vi minus Vo, block 1 over R plus sL giving I(s), block 1 over sC giving Vo(s), with Vo fed back" loading="lazy"><figcaption>Block diagram of the series RLC circuit.</figcaption></figure>
 <p>Reducing it with the feedback formula below ($G = \dfrac{1}{(R+sL)sC}$, $H = 1$) gives $\dfrac{V_o(s)}{V_i(s)} = \dfrac{1}{LCs^2 + RCs + 1}$, the same result as Lesson 3.</p>
-<h3>The fundamental theorem: the closed loop</h3>
+<h3 id="the-fundamental-theorem-the-closed-loop">The fundamental theorem: the closed loop</h3>
 <figure class="diagram"><img src="../../assets/img/diagrams/bd-canonical.svg" alt="Canonical feedback loop: R(s) minus B(s) gives E(s), block G(s) gives C(s), and block H(s) gives the feedback signal B(s)" loading="lazy"><figcaption>The canonical feedback loop. Eliminating loops like this one is the main goal of reduction.</figcaption></figure>
 <ol><li>Forward path: $C = E\,G$.</li>
 <li>Error junction: $E = R - B = R - C\,H$.</li>
 <li>Substitute: $C = (R - CH)G = RG - CGH$, so $C + CGH = RG$ and $C(1 + GH) = RG$.</li></ol>
 <p class="eq">$$T(s) = \frac{C(s)}{R(s)} = \frac{G(s)}{1 + G(s)H(s)}$$</p>
 <p>For positive feedback the sign in the denominator changes: $\dfrac{G}{1 - GH}$. <b>Reduction in practice:</b> two cascaded blocks $G_1$, $G_2$ in a unity feedback loop first merge into $G_1G_2$, and the loop then reduces to $\dfrac{G_1G_2}{1 + G_1G_2}$.</p>
-<h3>Reduction rules</h3>
+<h3 id="reduction-rules">Reduction rules</h3>
 <figure class="diagram"><img src="../../assets/img/diagrams/bd-rules-series-parallel.svg" alt="Rule 1: G1 and G2 in series become G1 G2. Rule 2: G1 and G2 in parallel become G1 plus or minus G2" loading="lazy"><figcaption>Rules 1 and 2: blocks in series multiply, blocks in parallel add.</figcaption></figure>
 <figure class="diagram"><img src="../../assets/img/diagrams/bd-rules-takeoff.svg" alt="Rule 3: a take-off point moved after block G needs 1 over G in the branch. Rule 4: a take-off point moved before block G needs G in the branch" loading="lazy"><figcaption>Rules 3 and 4: moving a take-off point needs a compensating block so the branch signal does not change.</figcaption></figure>
 <figure class="diagram"><img src="../../assets/img/diagrams/bd-rules-summing.svg" alt="Rule 5: a summing point moved after block G needs G in the added input. Rule 6: a summing point moved before block G needs 1 over G in the added input" loading="lazy"><figcaption>Rules 5 and 6: moving a summing point changes the gain needed on the added input.</figcaption></figure>
@@ -92,17 +92,17 @@ $I(s) = \dfrac{1}{R + sL}\left[V_i(s) - V_o(s)\right]$ and $V_o(s) = \dfrac{1}{s
 <tr><td>6. Move a summing point ahead of (before) a block $G$</td><td>Put $1/G$ in the added input</td></tr>
 <tr><td>7. Interchange neighbouring summing points</td><td>No change: $A + B - C = A - C + B$</td></tr>
 <tr><td>8 and 9. Split or combine summing points</td><td>No change: $A + B - C$ either way</td></tr></table>
-<h3>The reduction strategy</h3>
+<h3 id="the-reduction-strategy">The reduction strategy</h3>
 <ol><li><b>Scan and reduce cascades</b>: combine any series blocks at once ($G_1 \times G_2$).</li>
 <li><b>Reduce parallel paths</b>: combine them ($G_1 + G_2$).</li>
 <li><b>Collapse internal loops</b>: apply the fundamental theorem $G/(1 + GH)$ to minor feedback loops, working from the inside out.</li>
 <li><b>Unlock and isolate</b>: if loops overlap or are nested, shift summing points (usually to the left) or take-off points (usually to the right) to separate them into distinct inner loops.</li>
 <li><b>Repeat</b> steps 1 to 4 until a single transfer function $C(s)/R(s)$ remains.</li></ol>
-<h3>The superposition principle (more than one input)</h3>
+<h3 id="the-superposition-principle-more-than-one">The superposition principle (more than one input)</h3>
 <figure class="diagram"><img src="../../assets/img/diagrams/bd-superposition.svg" alt="Feedback loop with reference R(s), controller, a disturbance D(s) added before the plant, plant output C(s) and a sensor in the feedback path" loading="lazy"><figcaption>A loop with a command $R(s)$ and a disturbance $D(s)$.</figcaption></figure>
 <p>In a linear system we solve one input at a time. Find the response to the command with $D(s) = 0$, find the response to the disturbance with $R(s) = 0$, and add them:</p>
 <p class="eq">$$C(s) = C_R(s) + C_D(s)$$</p>
-<h3>Case study: untangling a knot</h3>
+<h3 id="case-study-untangling-a-knot">Case study: untangling a knot</h3>
 <p><b>Problem:</b> find the closed-loop transfer function $C/R$.</p>
 <figure class="diagram"><img src="../../assets/img/diagrams/bd-knot.svg" alt="Block diagram with three summing points, G1 and G2 in series, G3 to the output, G4 feeding forward from just after the third summing point, H1 feeding back from after G2, and H2 feeding the output back to the first two summing points" loading="lazy"><figcaption>The feed-forward branch $G_4$ starts inside the $H_1$ loop, so the loops are tangled.</figcaption></figure>
 <ol><li><b>Move the take-off point</b> of $G_4$ past $G_1G_2$ (Rule 3). The branch now starts after $G_2$ and becomes $\dfrac{G_4}{G_1G_2}$, so it no longer cuts through the inner loop.</li>
