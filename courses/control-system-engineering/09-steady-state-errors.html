@@ -46,11 +46,11 @@
     <article class="notes">
 <p><b>Steady-state error</b> is the measure of a system's accuracy. Ideally the output matches the reference input exactly as time goes to infinity; the error should be as small as possible. It depends on only two things: the <b>type of reference input</b> and the <b>type of the system</b>.</p>
 <figure class="diagram" id="fig-loops"><img src="../../assets/img/diagrams/sse-loops.svg" alt="Unity feedback loop and non-unity feedback loop with H(s)" loading="lazy"><figcaption>The error is the gap between the reference and the output: $e_{ss} = \lim_{t\to\infty}[r(t) - c(t)]$.</figcaption></figure>
-<h3>The final value theorem</h3>
+<h3 id="the-final-value-theorem">The final value theorem</h3>
 <p>We do not need a full inverse Laplace transform to find where the error settles. Multiply the s-domain error by $s$ and let $s \to 0$:</p>
 <p class="eq">$$e_{ss} = \lim_{t\to\infty}e(t) = \lim_{s\to0}sE(s), \qquad E(s) = \frac{R(s)}{1 + G(s)}\ \text{(unity feedback)}$$</p>
 <p class="warn">The final value theorem only holds when the closed loop is <b>stable</b>. Always check stability (Lesson 11) before quoting a steady-state error; an unstable loop has no steady state.</p>
-<h3>The magic of integrators and system type</h3>
+<h3 id="the-magic-of-integrators-and-system">The magic of integrators and system type</h3>
 <p>A plain gain $K$ in the loop leaves a permanent step error $e_{ss} = r_{ss}/(1 + K)$. Adding a single integrator ($K/s$, a pole at the origin) acts as an accumulator in the forward path: it keeps pushing until the step error is exactly zero. The number of integrators in the open-loop forward path is the <b>system type</b>:</p>
 <table class="tbl"><tr><th>Type 0 (no integrator)</th><th>Type 1 (one integrator)</th><th>Type 2 (two integrators)</th></tr>
 <tr><td>$\dfrac{s + 4}{(s + 6)(s^2 + 4s + 8)}$</td><td>$\dfrac{15}{s(s^2 + 3s + 12)}$</td><td>$\dfrac{s + 5}{s^2(s + 3)(s + 7)}$</td></tr></table>
@@ -68,10 +68,10 @@
 <tr><td>2</td><td>$\infty$</td><td>$\infty$</td><td>constant</td><td>0</td><td>0</td><td>$\dfrac{1}{K_a}$</td></tr>
 <tr><td>3</td><td>$\infty$</td><td>$\infty$</td><td>$\infty$</td><td>0</td><td>0</td><td>0</td></tr></table>
 <p>Notice the diagonal staircase: the order of the input polynomial dictates the system type needed for a finite error. For inputs of size $A$, multiply the errors by $A$.</p>
-<h3>Breaking the unity rule</h3>
+<h3 id="breaking-the-unity-rule">Breaking the unity rule</h3>
 <p>The shortcut "count the integrators" works for unity feedback. If sensors, filters or other dynamics put an $H(s)$ in the feedback path, use the closed-loop transfer function $T(s)$ instead:</p>
 <p class="eq">$$E(s) = R(s)\,[1 - T(s)], \qquad T(s) = \frac{G_1(s)G_2(s)}{1 + G_1(s)G_2(s)H(s)}, \qquad e_{ss} = \lim_{s\to0}sR(s)[1 - T(s)]$$</p>
-<h3>The engineer's toolkit and dilemma</h3>
+<h3 id="the-engineer-s-toolkit-and-dilemma">The engineer's toolkit and dilemma</h3>
 <ul><li><b>The engine</b>: the final value theorem, $e_{ss} = \lim_{s\to0}sE(s)$.</li>
 <li><b>The rule of thumb</b>: match the system type to the target (type 0 for position, type 1 for velocity, type 2 for acceleration); add an integrator to remove a constant error.</li>
 <li><b>The failsafe</b>: when in doubt (non-unity feedback, disturbances), use $E(s) = R(s)[1 - T(s)]$.</li></ul>

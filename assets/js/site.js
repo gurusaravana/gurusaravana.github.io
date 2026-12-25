@@ -88,6 +88,7 @@ q.oninput=run;btns.forEach(function(b){b.onclick=function(){btns.forEach(functio
     document.querySelectorAll('.rv-count').forEach(function(el){el.textContent=txt});
     document.querySelectorAll('.rv-bar i').forEach(function(el){el.style.width=(100*c/TOTAL)+'%'});
     document.querySelectorAll('.cm-prog,.review').forEach(function(el){el.hidden=false});
+    var rs=document.querySelector('.rv-reset');if(rs)rs.hidden=!c;
     /* ticks next to lesson links: menu, course home list and the lesson sidebar */
     document.querySelectorAll('.cm-mod li[data-lesson]').forEach(function(li){li.classList.toggle('rv-done',!!done[li.dataset.lesson])});
     document.querySelectorAll('ul.lessons li a, .lside li a').forEach(function(a){var n=lessonOf(a);if(n)a.classList.toggle('rv-done',!!done[n])});

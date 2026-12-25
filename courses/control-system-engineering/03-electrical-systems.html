@@ -47,7 +47,7 @@
 <table class="tbl"><tr><th>Element</th><th>Voltage–current law</th><th>Impedance $Z(s)$</th></tr>
 <tr><td>Resistor</td><td>$v = Ri$</td><td>$R$</td></tr><tr><td>Inductor</td><td>$v = L\,di/dt$</td><td>$Ls$</td></tr><tr><td>Capacitor</td><td>$v = \frac{1}{C}\int i\,dt$</td><td>$1/(Cs)$</td></tr></table>
 
-<h3>Worked example 1: series RLC circuit (classical method)</h3>
+<h3 id="worked-example-1-series-rlc-circuit">Worked example 1: series RLC circuit (classical method)</h3>
 <p>Find $V_C(s)/V(s)$ for a series RLC circuit driven by $v(t)$.</p>
 <figure class="diagram"><img src="../../assets/img/diagrams/rlc-series.svg" alt="Series RLC circuit: voltage source v(t), resistor R, inductor L and capacitor C in one loop, with output voltage v_C across the capacitor" loading="lazy"><figcaption>Series RLC circuit. One loop current $i(t)$ flows through $R$, $L$ and $C$; the output is the capacitor voltage $v_C(t)$.</figcaption></figure>
 
@@ -56,25 +56,25 @@
 <li>Use $q = Cv_C$: $LC\ddot v_C + RC\dot v_C + v_C = v(t)$.</li>
 <li>Laplace transform with zero initial conditions: $(LCs^2 + RCs + 1)V_C(s) = V(s)$.</li></ol>
 <p class="eq">$$G(s) = \frac{V_C(s)}{V(s)} = \frac{1}{LCs^2 + RCs + 1} = \frac{1/LC}{s^2 + \frac RL s + \frac1{LC}}$$</p>
-<h3>The same circuit by the impedance method</h3>
+<h3 id="the-same-circuit-by-the-impedance">The same circuit by the impedance method</h3>
 <ol><li>Impedances: $Z_R = R$, $Z_L = Ls$, $Z_C = 1/(Cs)$.</li>
 <li>Mesh equation by inspection: $\left(Ls + R + \frac1{Cs}\right)I(s) = V(s)$.</li>
 <li>Output: $V_C = I\cdot\frac1{Cs}$, so $I(s) = CsV_C(s)$.</li>
 <li>Substitute: $(LCs^2 + RCs + 1)V_C(s) = V(s)$, the same result with no calculus.</li></ol>
 <p class="tip">Open the <a href="#sim-rlc">RLC circuit simulation</a>. Set $R = 4\,\Omega$, $L = 1$ H, $C = 0.25$ F: then $\omega_n = 2$ rad/s and $\zeta = 1$. Lower $R$ and watch the response start to ring. Switch the output to $V_R$ or $V_L$ for Exercise Problems 2 and 3.</p>
 
-<h3>Mesh analysis by inspection</h3>
+<h3 id="mesh-analysis-by-inspection">Mesh analysis by inspection</h3>
 <p>For each mesh, write</p>
 <p class="eq">$$\left[\begin{smallmatrix}\text{sum of impedances}\\\text{around this mesh}\end{smallmatrix}\right]I_k - \sum\left[\begin{smallmatrix}\text{impedances common}\\\text{to mesh } k \text{ and } j\end{smallmatrix}\right]I_j = \left[\begin{smallmatrix}\text{sum of applied voltages}\\\text{around this mesh}\end{smallmatrix}\right]$$</p>
 <p>then solve the simultaneous equations with Cramer's rule.</p>
 
-<h3>Worked example 2: two-loop RL–RC circuit</h3>
+<h3 id="worked-example-2-two-loop-rl">Worked example 2: two-loop RL–RC circuit</h3>
 <p>Loop 1 has $R_1$ and $L$; loop 2 has $R_2$ and $C$; the inductor is shared. Find $G(s) = I_2(s)/V(s)$.</p>
 <p class="eq">$$(R_1 + Ls)I_1 - LsI_2 = V, \qquad -LsI_1 + \left(Ls + R_2 + \tfrac1{Cs}\right)I_2 = 0$$</p>
 <p>By Cramer's rule, $I_2 = \dfrac{LsV}{\Delta}$ with $\Delta = (R_1 + Ls)\left(Ls + R_2 + \frac1{Cs}\right) - L^2s^2 = (R_1 + R_2)Ls + R_1R_2 + \dfrac{R_1}{Cs} + \dfrac LC$. Multiplying top and bottom by $Cs$:</p>
 <p class="eq">$$G(s) = \frac{I_2(s)}{V(s)} = \frac{LCs^2}{(R_1 + R_2)LCs^2 + (R_1R_2C + L)s + R_1}$$</p>
 
-<h3>Worked example 3: two-loop RC network</h3>
+<h3 id="worked-example-3-two-loop-rc">Worked example 3: two-loop RC network</h3>
 <p>Two RC sections in cascade: $R_1$ then $C_1$ to ground, then $R_2$ then $C_2$ to ground, with $E_o$ across $C_2$.</p>
 <p class="eq">$$\left(R_1 + \tfrac1{C_1s}\right)I_1 - \tfrac1{C_1s}I_2 = E_i, \qquad -\tfrac1{C_1s}I_1 + \left(R_2 + \tfrac1{C_1s} + \tfrac1{C_2s}\right)I_2 = 0, \qquad E_o = \tfrac{I_2}{C_2s}$$</p>
 <p>Solving with Cramer's rule and clearing fractions:</p>
@@ -82,12 +82,12 @@
 <p>The extra $R_1C_2s$ term is the <b>loading effect</b>: the second stage draws current from the first, so the network is <i>not</i> just two first-order lags multiplied together.</p>
 <p class="tip">See it in the <a href="#sim-rc-ladder">two-loop RC network simulation</a>: the gap between the two curves is the loading effect.</p>
 
-<h3>Worked example 4: three-loop network by inspection</h3>
+<h3 id="worked-example-4-three-loop-network">Worked example 4: three-loop network by inspection</h3>
 <p>For the three-loop network in the notes, with clockwise loop currents, inspection gives</p>
 <p class="eq">$$\begin{aligned}(2s + 2)I_1 - (2s + 1)I_2 - I_3 &= V\\ -(2s + 1)I_1 + (9s + 1)I_2 - 4sI_3 &= 0\\ -I_1 - 4sI_2 + \left(4s + 1 + \tfrac1s\right)I_3 &= 0\end{aligned}$$</p>
 <p>Completing the solution with Cramer's rule is Exercise 3 below.</p>
 
-<h3>Armature-controlled DC motor</h3>
+<h3 id="armature-controlled-dc-motor">Armature-controlled DC motor</h3>
 <p class="eq">$$\frac{\Omega(s)}{V_a(s)} = \frac{K_t}{(L_as + R_a)(Js + B) + K_tK_b}$$</p>
 </article></section>
     <!-- REAL-WORLD EXAMPLES: to add one, copy a <div class="card">...</div> block and change the text. -->

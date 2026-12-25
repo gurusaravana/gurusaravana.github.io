@@ -44,21 +44,21 @@
         
     <section class="lsec"><h2>Notes</h2>
     <article class="notes">
-<h3>What stability means</h3>
+<h3 id="what-stability-means">What stability means</h3>
 <ul><li>A linear, time-invariant system is <b>stable</b> if its natural response decays to zero as time goes to infinity.</li>
 <li>It is <b>unstable</b> if the natural response grows without bound.</li>
 <li>It is <b>marginally stable</b> if the natural response neither decays nor grows, but stays constant or oscillates.</li>
 <li><b>BIBO stability</b>: every bounded input gives a bounded output.</li></ul>
 <p>In terms of poles: a system is stable when <b>every closed-loop pole lies in the left half of the s-plane</b> (negative real part). Any pole in the right half-plane makes it unstable; simple (non-repeated) poles on the $j\omega$ axis give marginal stability.</p>
-<h3>The Routh–Hurwitz criterion</h3>
+<h3 id="the-routh-hurwitz-criterion">The Routh–Hurwitz criterion</h3>
 <p>The number of roots of the characteristic equation with positive real parts equals the number of <b>sign changes in the first column</b> of the Routh array. We learn how many poles are unstable without solving for them.</p>
 <p>For $a_0s^n + a_1s^{n-1} + \dots + a_n = 0$, write the first two rows from alternate coefficients, then</p>
 <p class="eq">$$b_1 = \frac{a_1a_2 - a_0a_3}{a_1},\qquad b_2 = \frac{a_1a_4 - a_0a_5}{a_1},\ \dots$$</p>
 <p>A whole row may be multiplied or divided by a positive number to keep the arithmetic simple; this does not change any signs. A quick first check: if any coefficient is missing or has a different sign from the others, the system cannot be stable.</p>
-<h3>Special cases</h3>
+<h3 id="special-cases">Special cases</h3>
 <ul><li><b>Zero in the first column</b> (rest of the row not zero): replace it with a small $\varepsilon &gt; 0$, finish the array, then let $\varepsilon \to 0^+$.</li>
 <li><b>Whole row of zeros</b>: there are roots placed symmetrically about the origin (for example a pair on the $j\omega$ axis). Form the auxiliary polynomial $A(s)$ from the row above, replace the zero row with the coefficients of $dA/ds$, and continue. The roots of $A(s)$ are among the system's roots.</li></ul>
-<h3>Range of $K$</h3>
+<h3 id="range-of-k">Range of $K$</h3>
 <p>Keep $K$ as a symbol, require every first-column entry to be positive, and solve. The boundary value is the <b>marginal (critical) gain</b>; the auxiliary equation then gives the frequency of oscillation. This is exactly how the Ziegler–Nichols critical gain was found in Lesson 10.</p>
 
 <h3 id="pb1">Practice problem 1: a simple case</h3>

@@ -45,7 +45,7 @@
     <article class="notes">
 <p>The unilateral Laplace transform turns linear differential equations in time into algebraic equations in the complex frequency $s = \sigma + j\omega$:</p>
 <p class="eq">$$\mathcal L\{f(t)\} = F(s) = \int_{0^-}^{\infty} f(t)e^{-st}\,dt$$</p>
-<h3>Common transforms</h3>
+<h3 id="common-transforms">Common transforms</h3>
 <table class="tbl"><tr><th>$f(t)$</th><th>$F(s)$</th><th>Converges for</th></tr>
 <tr><td>$\delta(t)$, unit impulse</td><td>$1$</td><td>all $s$</td></tr>
 <tr><td>$u(t)$, unit step</td><td>$1/s$</td><td>$\text{Re}(s) &gt; 0$</td></tr>
@@ -54,7 +54,7 @@
 <tr><td>$e^{-at}u(t)$</td><td>$1/(s+a)$</td><td>$\text{Re}(s) &gt; -a$</td></tr>
 <tr><td>$\sin(\omega t)\,u(t)$</td><td>$\omega/(s^2+\omega^2)$</td><td>$\text{Re}(s) &gt; 0$</td></tr>
 <tr><td>$\cos(\omega t)\,u(t)$</td><td>$s/(s^2+\omega^2)$</td><td>$\text{Re}(s) &gt; 0$</td></tr></table>
-<h3>Essential theorems</h3>
+<h3 id="essential-theorems">Essential theorems</h3>
 <table class="tbl"><tr><th>Theorem</th><th>Time domain</th><th>$s$-domain</th></tr>
 <tr><td>Linearity</td><td>$k_1f_1(t) + k_2f_2(t)$</td><td>$k_1F_1(s) + k_2F_2(s)$</td></tr>
 <tr><td>Frequency shift</td><td>$e^{-at}f(t)$</td><td>$F(s+a)$</td></tr>
@@ -65,14 +65,14 @@
 <tr><td>Integration</td><td>$\int_{0^-}^t f(\tau)d\tau$</td><td>$F(s)/s$</td></tr>
 <tr><td>Initial value</td><td>$f(0^+)$</td><td>$\lim_{s\to\infty} sF(s)$</td></tr>
 <tr><td>Final value</td><td>$f(\infty)$</td><td>$\lim_{s\to0} sF(s)$</td></tr></table>
-<h3>Partial-fraction expansion</h3>
+<h3 id="partial-fraction-expansion">Partial-fraction expansion</h3>
 <p>To invert $F(s) = N(s)/D(s)$ with the degree of $N$ less than that of $D$ (otherwise divide first), split it into simple terms.</p>
 <p><b>Case 1: real and distinct roots.</b> $F(s) = \dfrac{K_1}{s+p_1} + \dots + \dfrac{K_n}{s+p_n}$ with $K_i = \lim_{s\to-p_i}(s+p_i)F(s)$.</p>
 <p><b>Case 2: a repeated real root</b> $-p_1$ of multiplicity $r$: include $\dfrac{K_1}{(s+p_1)^r} + \dfrac{K_2}{(s+p_1)^{r-1}} + \dots + \dfrac{K_r}{s+p_1}$, with</p>
 <p class="eq">$$K_i = \frac{1}{(i-1)!}\lim_{s\to-p_1}\frac{d^{\,i-1}}{ds^{\,i-1}}\left[(s+p_1)^rF(s)\right]$$</p>
 <p><b>Case 3: complex-conjugate roots</b> from $s^2 + as + b$: use $\dfrac{K_2s + K_3}{s^2+as+b}$ and balance coefficients, or complex residues $K_2$, $K_2^*$. The pair inverts to a damped sinusoid $Ce^{-\alpha t}\cos(\beta t - \phi)$.</p>
 <p class="tip">Use the <a href="#sim-laplace">partial fractions explorer</a> below: switch between the three cases and watch how each term adds up to $f(t)$.</p>
-<h3>Worked example: transfer function from a differential equation</h3>
+<h3 id="worked-example-transfer-function-from-a">Worked example: transfer function from a differential equation</h3>
 <p>Find the transfer function of $\dfrac{dc(t)}{dt} + 2c(t) = r(t)$, where $c$ is the output and $r$ the input.</p>
 <ol><li>The transfer function is $G(s) = C(s)/R(s)$ with all initial conditions zero.</li>
 <li>Transform both sides and use linearity: $\mathcal L\{dc/dt\} + 2C(s) = R(s)$.</li>
