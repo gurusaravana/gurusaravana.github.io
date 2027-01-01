@@ -477,7 +477,7 @@ The styles are in `assets/css/style.css` under "Course menu", and the small scri
 
 ## 25. Home page top area and "Research in motion"
 
-The top of the home page has your name, a rotating "Research on ..." line, your photo inside a phase-portrait drawing, and three small badges (Senior Member IEEE, 18+ years, 32 papers).
+The top of the home page has your name, a rotating "Research on ..." line, your photo inside a phase-portrait drawing, and three small badges (Senior Member IEEE, 19+ years, 33 papers).
 
 - **To change a badge:** open `index.html`, search for `h-badge`, and edit the words between `<b>` and `</b>` (big text) and after it (small text). Update the paper count when it grows.
 - **To change the rotating research phrases:** open `assets/js/home-demos.js` and edit the list that starts with `var list=[`. Keep each phrase in quotes, separated by commas.
@@ -546,7 +546,7 @@ Since December 2026 the site has separate pages instead of one long page. The to
 
 Every one of these pages has the same footer with your email and profile links. Course pages keep their own menus, and their "All courses" link opens `teaching.html`.
 
-- **Add a publication:** open `publications.html`, copy one `<li class="pub" ...> ... </li>` block under the right year and change the words. Update the counts in the sentence and buttons at the top of the list, and the "32 papers" on the home page (`index.html`, search for `h-badge` and `Explore`).
+- **Add a publication:** open `publications.html`, copy one `<li class="pub" ...> ... </li>` block under the right year and change the words. Update the counts in the sentence and buttons at the top of the list, and the "33 papers" on the home page (`index.html`, search for `h-badge` and `Explore`).
 - **Add a course to the Teaching page:** open `teaching.html`. Each subject (Control systems, Process control, Automation and robotics, Instrumentation and measurement, Circuits, electronics and research methods) is one `<div class="spane">` block; the subject tabs on the left are made from these blocks automatically, with the course counts. Copy one line that starts with `<a class="card pc"` inside the right subject and change the link, name and details. Set `data-level="ug"`, `"pg"` or `"ug pg"`; `data-rich="1"` if the course has lessons or simulations online (it then shows under the filter "With lessons or simulations"); `data-now="1"` if you teach it now (current courses stay bright and outlined; all others, `data-now="0"`, are shown faded until a visitor points at them). To add a new subject, copy a whole `<div class="spane">` block and give it a new `id`. A link like `teaching.html#process` opens that subject's tab.
 - **Change the current courses:** at the top of `teaching.html` each current course is one coloured card (`<a class="card fcard"`); edit its code, name and badge. Also update the *Now teaching* card on the home page (`index.html`).
 - **Add a simulation to the Simulations page:** open `simulations.html` and copy one `<a class="card xcard" ...> ... </a>` line into the right group, then change the link and the words.
